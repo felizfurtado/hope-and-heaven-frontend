@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 import Header from "../components/layout/Header";
@@ -7,7 +6,7 @@ import EmotionPicker from "../components/home/EmotionPicker";
 import VerseCard from "../components/home/VerseCard";
 import QuickActions from "../components/home/QuickActions";
 import BottomNav from "../components/common/BottomNav";
-import { apiUrl } from "../services/api";
+import { apiFetch, apiUrl } from "../services/api";
 
 export default function HomePage({ user, onNavigate }) {
   const [toast, setToast] = useState("");
@@ -55,15 +54,10 @@ export default function HomePage({ user, onNavigate }) {
   // Fetch saved verse count
   const fetchSavedCount = async () => {
     try {
-      const token = localStorage.getItem("access");
+      if (!localStorage.getItem("access")) return;
 
-      if (!token) return;
-
-      const response = await fetch(apiUrl("saved-verses/"), {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      // apiFetch adds the token and refreshes it if it has expired
+      const response = await apiFetch("saved-verses/");
 
       if (!response.ok) {
         throw new Error("Failed to fetch saved verses");
@@ -169,6 +163,7 @@ export default function HomePage({ user, onNavigate }) {
           verse={dailyVerse}
           loading={verseLoading}
           onToast={showToast}
+          onSavedChange={fetchSavedCount}
         />
       </div>
 

@@ -1,36 +1,75 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import BottomNav from "../components/common/BottomNav";
-import emotionData from "../data/emotionData.json";
+import { apiFetch } from "../services/api";
 import emotionStyles from "../data/emotionStyles.json";
 import InnerPageHeader from "../components/layout/InnerPageHeader";
 
 export default function QuestionsPage({
   feeling,
-  subtopic,
+  situation,
   onNavigate,
 }) {
-  const [selectedQuestion, setSelectedQuestion] = useState("");
+  const [questions, setQuestions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
 
   const emotionName = feeling?.name || "Sadness";
-  const subtopicName = subtopic || "";
+  const subtopicName = situation?.title || "";
+  const situationId = situation?.id;
 
   const style = emotionStyles[emotionName] || {
     icon: "fa-solid fa-leaf",
     color: "bg-[#E6EEE7] text-[#416C4B]",
   };
 
-  const questions = useMemo(() => {
-  return emotionData[emotionName]?.[subtopicName] || [];
-}, [emotionName, subtopicName]);
+  useEffect(() => {
+    if (!situationId) return;
 
-  const handleContinue = () => {
-    if (!selectedQuestion) return;
+    let cancelled = false;
 
+    const fetchQuestions = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await apiFetch(
+          `situations/${situationId}/questions/`
+        );
+
+        if (!response.ok) {
+          throw new Error("Unable to load questions.");
+        }
+
+        const data = await response.json();
+
+        if (!cancelled) {
+          setQuestions(data);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err.message || "Something went wrong.");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    fetchQuestions();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [situationId, reloadKey]);
+
+  const handleSelect = (question) => {
     onNavigate?.("reflection", {
-      feeling,
-      subtopic: subtopicName,
-      question: selectedQuestion,
+      feelingId: feeling?.id,
+      feelingName: emotionName,
+      situationId,
+      situationTitle: subtopicName,
+      questionId: question.id,
     });
   };
 
@@ -49,7 +88,7 @@ export default function QuestionsPage({
       {/* Page heading */}
       <section className="hh-title relative px-[22px] pb-5 pt-5">
         <span className="mb-[10px] block text-[10.5px] font-semibold uppercase tracking-[2px] text-[#174735]">
-          {emotionName} / Reflection
+          {emotionName} / Your situation
         </span>
 
         <div className="mb-5 flex items-center gap-3">
@@ -77,7 +116,7 @@ export default function QuestionsPage({
         </h2>
 
         <p className="mt-3 text-[13.5px] leading-[1.65] text-[#77766E]">
-          Take a moment with these questions. Choose the one that best
+          Take a moment with these questions. Tap the one that best
           reflects what you're experiencing right now.
         </p>
       </section>
@@ -85,84 +124,104 @@ export default function QuestionsPage({
       {/* Question count */}
       <div className="hh-count flex items-center justify-between px-[22px] pb-3 pt-2">
         <span className="text-[12px] text-[#77766E]">
-          {questions.length} questions
+          {loading || error
+            ? "Questions"
+            : `${questions.length} ${
+                questions.length === 1 ? "question" : "questions"
+              }`}
         </span>
 
         <span className="text-[10px] font-semibold uppercase tracking-[1.2px] text-[#A7864C]">
-          Select one
+          Tap one
         </span>
       </div>
 
+      {/* Loading */}
+      {loading && (
+        <div className="hh-list space-y-3 px-[22px]">
+          {[1, 2, 3, 4].map((item) => (
+            <div
+              key={item}
+              className="h-[84px] animate-pulse rounded-[19px] border border-[#EAE3D5] bg-[#FFFCF5]"
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Error */}
+      {!loading && error && (
+        <div className="px-[22px]">
+          <div className="rounded-[20px] border border-[#EAE3D5] bg-[#FFFCF5] p-6 text-center">
+            <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-[#E6EEE7] text-[#416C4B]">
+              <i className="fa-solid fa-circle-exclamation text-lg" />
+            </div>
+
+            <p className="text-sm text-[#77766E]">{error}</p>
+
+            <button
+              type="button"
+              onClick={() => setReloadKey((key) => key + 1)}
+              className="mt-4 rounded-full bg-[#174735] px-5 py-2 text-xs font-semibold !text-white transition hover:bg-[#103629]"
+            >
+              Try again
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Questions */}
-      {questions.length > 0 ? (
+      {!loading && !error && (questions.length > 0 ? (
         <section className="hh-list space-y-3 px-[22px]">
           {questions.map((question, index) => {
-            const isSelected = selectedQuestion === question;
-
             return (
               <button
-                key={index}
+                key={question.id}
                 type="button"
-                onClick={() => setSelectedQuestion(question)}
-                aria-pressed={isSelected}
-                className={`group flex w-full items-start gap-3 rounded-[19px] border p-4 text-left transition duration-200 ${
-                  isSelected
-                    ? "border-[#174735] bg-[#E6EEE7] shadow-[0_5px_15px_rgba(23,71,53,0.08)]"
-                    : "border-[#EAE3D5] bg-[#FFFCF5] hover:border-[#C6BDAA]"
-                }`}
+                onClick={() => handleSelect(question)}
+                className="group flex w-full items-center gap-3 rounded-[19px] border border-[#EAE3D5] bg-[#FFFCF5] p-4 text-left transition duration-200 hover:-translate-y-[2px] hover:border-[#C6BDAA] hover:shadow-[0_8px_18px_rgba(35,50,37,0.07)] active:scale-[0.99]"
+                style={{
+                  animation: `rise 0.45s ease ${index * 0.04}s both`,
+                }}
               >
-                <span
-                  className={`grid h-[28px] w-[28px] shrink-0 place-items-center rounded-full text-[11px] font-semibold transition ${
-                    isSelected
-                      ? "bg-[#174735] text-white"
-                      : "bg-[#F3EEE3] text-[#A7864C]"
-                  }`}
-                >
-                  {isSelected ? (
-                    <i className="fa-solid fa-check" />
-                  ) : (
-                    String(index + 1).padStart(2, "0")
-                  )}
+                <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#F3EEE3] text-[11px] font-semibold text-[#A7864C]">
+                  {String(question.number ?? index + 1).padStart(2, "0")}
                 </span>
 
-                <span
-                  className={`flex-1 pt-0.5 text-[13.5px] leading-[1.65] ${
-                    isSelected
-                      ? "font-medium text-[#174735]"
-                      : "text-[#343A32]"
-                  }`}
-                >
-                  {question}
+                <span className="flex-1 font-reading text-[15px] font-medium leading-[1.6] text-[#1D211D]">
+                  {question.text}
+                </span>
+
+                <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#F7F2E8] text-[11px] text-[#77766E] transition group-hover:translate-x-1 group-hover:bg-[#E6EEE7] group-hover:text-[#174735]">
+                  <i className="fa-solid fa-arrow-right" />
                 </span>
               </button>
             );
           })}
         </section>
       ) : (
-        <div className="mx-[22px] rounded-[20px] border border-dashed border-[#D8CFBC] bg-[#FFFCF5] p-6 text-center">
-          <p className="font-serif text-[17px]">
-            No questions found
-          </p>
-          <p className="mt-2 text-[12px] text-[#77766E]">
-            We couldn't find questions for this situation.
+        <div className="mx-[22px] rounded-[22px] border border-[#EAE3D5] bg-[#FFFCF5] px-6 py-10 text-center">
+          <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#E6EEE7] text-[#416C4B]">
+            <i className="fa-regular fa-comment-dots text-xl" />
+          </div>
+
+          <h3 className="font-serif text-[20px] text-[#1D211D]">
+            No questions yet.
+          </h3>
+
+          <p className="mx-auto mt-2 max-w-[240px] text-[12px] leading-relaxed text-[#77766E]">
+            We're still preparing questions for this situation. Please
+            check back soon.
           </p>
         </div>
-      )}
+      ))}
 
-      {/* Continue */}
-      <div className="hh-continue px-[22px] pt-6">
-        <button
-  type="button"
-  disabled={!selectedQuestion}
-  onClick={handleContinue}
-  className="flex h-[54px] w-full items-center justify-center gap-2 rounded-full bg-[#174735] !text-white text-[13px] font-semibold transition hover:bg-[#103629] disabled:cursor-not-allowed disabled:opacity-40"
->
-  <span className="!text-white">Continue</span>
-  <i className="fa-solid fa-arrow-right text-[11px] !text-white" />
-</button>
+      {/* Gentle note */}
+      <div className="hh-note mx-[22px] mt-7 flex items-start gap-3 rounded-[18px] bg-[#E6EEE7] p-4">
+        <i className="fa-solid fa-heart mt-1 text-[14px] text-[#416C4B]" />
 
-        <p className="mt-3 text-center text-[11px] text-[#929087]">
-          Take your time. There's no rush.
+        <p className="text-[11.5px] leading-[1.65] text-[#416C4B]">
+          Tap the question that feels closest to your heart. There's no
+          rush, and no wrong answer.
         </p>
       </div>
 

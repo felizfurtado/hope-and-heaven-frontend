@@ -1,12 +1,18 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import BottomNav from "../components/common/BottomNav";
 import emotionStyles from "../data/emotionStyles.json";
-import emotionData from "../data/emotionData.json";
+import { apiFetch } from "../services/api";
 import InnerPageHeader from "../components/layout/InnerPageHeader";
 
 export default function SubtopicPage({ feeling, onNavigate }) {
   const [search, setSearch] = useState("");
+  const [situations, setSituations] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const feelingId = feeling?.id;
 
   const emotionName = feeling?.name || "Sadness";
 
@@ -15,18 +21,57 @@ export default function SubtopicPage({ feeling, onNavigate }) {
     color: "bg-[#E6EEE7] text-[#416C4B]",
   };
 
-  const subtopics = Object.keys(emotionData[emotionName] || {});
+  useEffect(() => {
+    if (!feelingId) return;
+
+    let cancelled = false;
+
+    const fetchSituations = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await apiFetch(`feelings/${feelingId}/situations/`);
+
+        if (!response.ok) {
+          throw new Error("Unable to load situations.");
+        }
+
+        const data = await response.json();
+
+        if (!cancelled) {
+          setSituations(
+            [...data].sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+          );
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err.message || "Something went wrong.");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    fetchSituations();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [feelingId, reloadKey]);
 
   const filteredSubtopics = useMemo(() => {
-    return subtopics.filter((topic) =>
-      topic.toLowerCase().includes(search.trim().toLowerCase())
+    return situations.filter((situation) =>
+      situation.title.toLowerCase().includes(search.trim().toLowerCase())
     );
-  }, [subtopics, search]);
+  }, [situations, search]);
 
-  const handleSubtopicClick = (subtopic) => {
+  const handleSubtopicClick = (situation) => {
     onNavigate?.("questions", {
-      feeling,
-      subtopic,
+      feelingId,
+      feelingName: emotionName,
+      situationId: situation.id,
+      situationTitle: situation.title,
     });
   };
 
@@ -106,14 +151,37 @@ export default function SubtopicPage({ feeling, onNavigate }) {
         </span>
       </div>
 
+      {/* Loading */}
+      {loading && (
+        <div className="px-[22px] py-10 text-center text-sm text-[#77766E]">
+          <i className="fa-solid fa-spinner fa-spin mr-2" />
+          Loading situations...
+        </div>
+      )}
+
+      {/* Error */}
+      {!loading && error && (
+        <div className="mx-[22px] rounded-[20px] border border-[#EAE3D5] bg-[#FFFCF5] p-5 text-center">
+          <p className="text-sm text-[#B75A54]">{error}</p>
+
+          <button
+            type="button"
+            onClick={() => setReloadKey((key) => key + 1)}
+            className="mt-3 text-sm font-semibold text-[#174735]"
+          >
+            Try again
+          </button>
+        </div>
+      )}
+
       {/* Subtopic cards */}
-      {filteredSubtopics.length > 0 ? (
+      {!loading && !error && (filteredSubtopics.length > 0 ? (
         <section className="hh-list relative space-y-3 px-[22px]">
-          {filteredSubtopics.map((subtopic, index) => (
+          {filteredSubtopics.map((situation, index) => (
             <button
-              key={subtopic}
+              key={situation.id}
               type="button"
-              onClick={() => handleSubtopicClick(subtopic)}
+              onClick={() => handleSubtopicClick(situation)}
               className="group flex min-h-[76px] w-full items-center gap-3 rounded-[18px] border border-[#EAE3D5] bg-[#FFFCF5] px-4 py-3 text-left transition duration-200 hover:-translate-y-[2px] hover:border-[#C6BDAA] hover:shadow-[0_8px_18px_rgba(35,50,37,0.07)] active:scale-[0.99]"
               style={{
                 animation: `rise 0.45s ease ${index * 0.04}s both`,
@@ -123,8 +191,8 @@ export default function SubtopicPage({ feeling, onNavigate }) {
                 {String(index + 1).padStart(2, "0")}
               </div>
 
-              <span className="flex-1 pr-1 font-serif text-[16px] font-medium leading-[1.35] text-[#1D211D]">
-                {subtopic}
+              <span className="flex-1 pr-1 font-reading text-[15.5px] font-medium leading-[1.4] text-[#1D211D]">
+                {situation.title}
               </span>
 
               <div className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#F7F2E8] text-[11px] text-[#77766E] transition group-hover:translate-x-1 group-hover:bg-[#E6EEE7] group-hover:text-[#174735]">
@@ -145,7 +213,7 @@ export default function SubtopicPage({ feeling, onNavigate }) {
             Try a different search.
           </small>
         </div>
-      )}
+      ))}
 
       {/* Gentle note */}
       <div className="hh-note mx-[22px] mt-7 flex items-start gap-3 rounded-[18px] bg-[#E6EEE7] p-4">

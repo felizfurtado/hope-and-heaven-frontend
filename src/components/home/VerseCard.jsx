@@ -1,8 +1,7 @@
-
 import { useEffect, useState } from "react";
 import { apiFetch } from "../../services/api";
 
-export default function VerseCard({ verse, loading, onToast }) {
+export default function VerseCard({ verse, loading, onToast, onSavedChange }) {
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [checkingSaved, setCheckingSaved] = useState(false);
@@ -87,6 +86,9 @@ export default function VerseCard({ verse, loading, onToast }) {
 
       const nextState = !saved;
       setSaved(nextState);
+
+      // Let the parent (Home) refresh its saved-verse counter
+      onSavedChange?.(nextState);
 
       onToast?.(
         nextState

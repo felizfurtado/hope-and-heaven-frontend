@@ -132,14 +132,15 @@ function App() {
   }
 
   if (page === "questions" && data) {
-    setSelectedFeeling(data.feeling);
-    setSelectedSubtopic(data.subtopic);
+    setSelectedFeeling({ id: data.feelingId, name: data.feelingName });
+    setSelectedSubtopic({ id: data.situationId, title: data.situationTitle });
+    setSelectedQuestion(null);
   }
 
   if (page === "reflection" && data) {
-    setSelectedFeeling(data.feeling);
-    setSelectedSubtopic(data.subtopic);
-    setSelectedQuestion(data.question);
+    setSelectedFeeling({ id: data.feelingId, name: data.feelingName });
+    setSelectedSubtopic({ id: data.situationId, title: data.situationTitle });
+    setSelectedQuestion(data.questionId);
   }
 
   setCurrentPage(page);
@@ -244,7 +245,7 @@ if (
   return (
     <QuestionsPage
       feeling={selectedFeeling}
-      subtopic={selectedSubtopic}
+      situation={selectedSubtopic}
       onNavigate={handleNavigate}
     />
   );
@@ -268,13 +269,14 @@ if (currentPage === "notifications") {
     if (
   currentPage === "reflection" &&
   selectedFeeling &&
-  selectedSubtopic
+  selectedSubtopic &&
+  selectedQuestion
 ) {
   return (
     <BibleVersePage
       feeling={selectedFeeling}
-      subtopic={selectedSubtopic}
-      question={selectedQuestion}
+      situation={selectedSubtopic}
+      questionId={selectedQuestion}
       onNavigate={handleNavigate}
     />
   );

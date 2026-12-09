@@ -4,6 +4,8 @@
 @theme {
   --font-sans: "DM Sans", sans-serif;
   --font-serif: "Playfair Display", Georgia, serif;
+  /* Comfortable reading serif for questions, verses, reflections, prayers */
+  --font-reading: "Lora", Georgia, serif;
 }
 
 :root {
