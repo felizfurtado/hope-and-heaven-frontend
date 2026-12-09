@@ -66,7 +66,7 @@ export default function EmotionPicker({ onSeeAll, onSelect }) {
       </div>
 
       {loading && (
-        <div className="grid grid-cols-3 gap-3">
+        <div className="hh-emo-grid grid grid-cols-3 gap-3">
           {[1, 2, 3, 4, 5, 6].map((item) => (
             <div
               key={item}
@@ -91,7 +91,7 @@ export default function EmotionPicker({ onSeeAll, onSelect }) {
       )}
 
       {!loading && !error && feelings.length > 0 && (
-        <div className="grid grid-cols-3 gap-3">
+        <div className="hh-emo-grid grid grid-cols-3 gap-3">
           {feelings.map((feeling) => {
             const style = emotionStyles[feeling.name] || {
               icon: "fa-solid fa-leaf",

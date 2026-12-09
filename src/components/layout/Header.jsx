@@ -3,10 +3,10 @@ import logo from "../../assets/logo3.png";
 
 export default function Header({ onNavigate }) {
   return (
-    <header className="flex h-[76px] w-full items-center justify-between px-[22px]">
+    <header className="hh-header flex h-[76px] w-full items-center justify-between px-[22px]">
 
       {/* Brand */}
-      <div className="flex min-w-0 items-center gap-[10px]">
+      <div className="hh-header-brand flex min-w-0 items-center gap-[10px]">
         <img
           src={logo}
           alt="Hope & Heaven logo"

@@ -38,7 +38,7 @@ const communityItems = [
 
 export default function CommunityPage({ onNavigate }) {
   return (
-    <main className="relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] text-[#1D211D] shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
+    <main className="hh-page hh-community relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] text-[#1D211D] shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
 
       {/* Background glow */}
       <div className="pointer-events-none absolute -right-[90px] -top-[120px] h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(216,173,85,0.20),transparent_68%)]" />
@@ -47,7 +47,7 @@ export default function CommunityPage({ onNavigate }) {
       <Header onNavigate={onNavigate} />
 
       {/* Page heading */}
-      <section className="relative animate-[rise_0.6s_ease_both] px-[22px] py-4">
+      <section className="hh-title relative animate-[rise_0.6s_ease_both] px-[22px] py-4">
         <span className="mb-[10px] block text-[10.5px] font-semibold uppercase tracking-[2px] text-[#174735]">
           Connect / Grow / Share
         </span>
@@ -65,7 +65,7 @@ export default function CommunityPage({ onNavigate }) {
       </section>
 
       {/* Hero banner */}
-      <section className="relative mx-[22px] mt-2 h-[220px] overflow-hidden rounded-[24px] border border-[#EAE3D5] bg-[#263F2D] shadow-[0_8px_20px_rgba(35,50,37,0.10)]">
+      <section className="hh-comm-hero relative mx-[22px] mt-2 h-[220px] overflow-hidden rounded-[24px] border border-[#EAE3D5] bg-[#263F2D] shadow-[0_8px_20px_rgba(35,50,37,0.10)]">
 
         {/* Background image */}
         <div
@@ -98,7 +98,7 @@ export default function CommunityPage({ onNavigate }) {
       </section>
 
       {/* Explore heading */}
-      <section id="community-spaces" className="px-[22px] pb-3 pt-7">
+      <section id="community-spaces" className="hh-comm-spaces px-[22px] pb-3 pt-7">
         <div className="flex items-center justify-between">
           <div>
             <span className="text-[10px] font-semibold uppercase tracking-[1.8px] text-[#A7864C]">
@@ -118,7 +118,7 @@ export default function CommunityPage({ onNavigate }) {
 
     
 {/* Community cards */}
-<section className="grid grid-cols-2 gap-3 px-[22px]">
+<section className="hh-comm-grid grid grid-cols-2 gap-3 px-[22px]">
   {communityItems.map((item, index) => (
     <div
       key={item.title}
@@ -158,7 +158,7 @@ export default function CommunityPage({ onNavigate }) {
 
 
       {/* Inspirational quote */}
-      <section className="mx-[22px] mt-7 rounded-[22px] border border-[#EAE3D5] bg-[#F0E8D9] px-5 py-6 text-center">
+      <section className="hh-comm-quote mx-[22px] mt-7 rounded-[22px] border border-[#EAE3D5] bg-[#F0E8D9] px-5 py-6 text-center">
         <i className="fa-solid fa-quote-left text-[20px] text-[#A7864C]" />
 
         <p className="mx-auto mt-3 max-w-[310px] font-serif text-[18px] italic leading-[1.55] text-[#343A32]">

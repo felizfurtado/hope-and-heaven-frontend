@@ -3,7 +3,7 @@ export default function HeroBanner() {
   return (
     <>
       {/* Hero banner */}
-      <section className="reveal relative mx-3 h-[390px] overflow-hidden rounded-[28px] bg-[#D8C9AA] shadow-[0_12px_30px_rgba(40,50,35,0.16)]">
+      <section className="hh-hero reveal relative mx-3 h-[390px] overflow-hidden rounded-[28px] bg-[#D8C9AA] shadow-[0_12px_30px_rgba(40,50,35,0.16)]">
 
         {/* Background image */}
         <div
@@ -48,7 +48,7 @@ export default function HeroBanner() {
       </section>
 
       {/* Floating heart question */}
-      <div className="relative z-[3] mx-[22px] -mt-[25px] mb-7 flex min-h-[66px] items-center justify-between gap-3 rounded-[22px] border border-[#E8DECC] bg-[#FFFCF5] px-[20px] shadow-[0_10px_25px_rgba(52,45,32,0.13)]">
+      <div className="hh-hero-ask relative z-[3] mx-[22px] -mt-[25px] mb-7 flex min-h-[66px] items-center justify-between gap-3 rounded-[22px] border border-[#E8DECC] bg-[#FFFCF5] px-[20px] shadow-[0_10px_25px_rgba(52,45,32,0.13)]">
 
         <div className="flex items-center gap-[14px]">
           <i className="fa-solid fa-leaf text-[22px] text-[#174735]" />

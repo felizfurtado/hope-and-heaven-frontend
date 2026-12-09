@@ -115,7 +115,7 @@ export default function ProfilePage({ user, onNavigate, onLogout }) {
   };
 
   return (
-    <main className="relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] text-[#1D211D] shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
+    <main className="hh-page hh-profile relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] text-[#1D211D] shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
 
       {/* Background glow */}
       <div className="pointer-events-none absolute -right-[90px] -top-[120px] h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(216,173,85,0.20),transparent_68%)]" />
@@ -124,7 +124,7 @@ export default function ProfilePage({ user, onNavigate, onLogout }) {
       <Header onNavigate={onNavigate} />
 
       {/* Page heading */}
-      <section className="relative px-[22px] pb-5 pt-4">
+      <section className="hh-title hh-profile-head relative px-[22px] pb-5 pt-4">
         <span className="mb-[10px] block text-[10.5px] font-semibold uppercase tracking-[2px] text-[#174735]">
           Your account
         </span>
@@ -141,7 +141,7 @@ export default function ProfilePage({ user, onNavigate, onLogout }) {
       </section>
 
       {/* Profile card */}
-      <section className="relative mx-[22px] overflow-hidden rounded-[24px] border border-[#EAE3D5] bg-[#FFFCF5] p-5 shadow-[0_8px_22px_rgba(35,50,37,0.06)]">
+      <section className="hh-profile-card relative mx-[22px] overflow-hidden rounded-[24px] border border-[#EAE3D5] bg-[#FFFCF5] p-5 shadow-[0_8px_22px_rgba(35,50,37,0.06)]">
 
         {/* Decorative background */}
         <div className="pointer-events-none absolute -right-12 -top-14 h-[150px] w-[150px] rounded-full bg-[#E6EEE7]/70" />
@@ -200,7 +200,7 @@ export default function ProfilePage({ user, onNavigate, onLogout }) {
       {profileSections.map((section, sectionIndex) => (
         <section
           key={section.heading}
-          className="relative px-[22px] pt-7"
+          className="hh-profile-section relative px-[22px] pt-7"
         >
           <div className="mb-3">
             <span className="text-[10px] font-semibold uppercase tracking-[1.8px] text-[#A7864C]">
@@ -279,7 +279,7 @@ export default function ProfilePage({ user, onNavigate, onLogout }) {
       ))}
 
       {/* Sign out */}
-      <section className="px-[22px] pt-7">
+      <section className="hh-signout px-[22px] pt-7">
         <button
           type="button"
           onClick={() => setActiveModal("logout")}

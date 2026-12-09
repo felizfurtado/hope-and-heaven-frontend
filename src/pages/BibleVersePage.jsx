@@ -53,8 +53,11 @@ export default function BibleVersePage({
   const subtopicName = subtopic || "Feeling lonely and abandoned";
 
   return (
-    <div className="min-h-screen bg-[#F7F2E8] text-[#1D211D]">
-      <div className="mx-auto min-h-screen w-full max-w-[430px] pb-28">
+    <div className="hh-page-outer min-h-screen bg-[#F7F2E8] text-[#1D211D]">
+      <div className="hh-page hh-reflection relative isolate mx-auto min-h-screen w-full max-w-[430px] overflow-hidden pb-28">
+        {/* Soft gold glow (same as other pages) */}
+        <div className="pointer-events-none absolute -right-[90px] -top-[120px] -z-10 h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(216,173,85,0.20),transparent_68%)]" />
+
 
         {/* Header */}
 <InnerPageHeader
@@ -64,7 +67,7 @@ export default function BibleVersePage({
 
         
 {/* Intro */}
-<section className="px-[22px] pt-2">
+<section className="hh-title px-[22px] pt-2">
   <div className="flex items-center gap-2">
     <span className="h-[1px] w-5 bg-[#D8AD55]" />
     <span className="text-[10px] font-semibold uppercase tracking-[1.8px] text-[#8A897E]">

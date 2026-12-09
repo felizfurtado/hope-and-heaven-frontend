@@ -108,8 +108,11 @@ export default function NotificationsPage({ onNavigate }) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F2E8] pb-[105px]">
-      <div className="mx-auto min-h-screen max-w-[430px]">
+    <div className="hh-page-outer min-h-screen bg-[#F7F2E8] pb-[105px]">
+      <div className="hh-page hh-notif relative isolate mx-auto min-h-screen max-w-[430px] overflow-hidden">
+        {/* Soft gold glow (same as other pages) */}
+        <div className="pointer-events-none absolute -right-[90px] -top-[120px] -z-10 h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(216,173,85,0.20),transparent_68%)]" />
+
 
         {/* Header */}
         <header className="flex items-center justify-between px-5 pb-5 pt-7">
@@ -172,14 +175,14 @@ export default function NotificationsPage({ onNavigate }) {
 
         {/* Filters */}
         <section className="px-5">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3">
+            <div className="flex flex-nowrap items-center gap-1.5 min-[380px]:gap-2">
               {filters.map((filter) => (
                 <button
                   key={filter.id}
                   type="button"
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`rounded-full border px-4 py-[9px] text-[11px] font-semibold transition-all duration-200 ${
+                  className={`whitespace-nowrap rounded-full border px-3 py-[9px] min-[380px]:px-4 text-[11px] font-semibold transition-all duration-200 ${
                     activeFilter === filter.id
                       ? "border-[#174735] bg-[#174735] !text-white"
                       : "border-[#EAE3D5] bg-[#FFFCF5] text-[#77766E] hover:border-[#174735] hover:bg-[#174735] hover:!text-white"
@@ -195,7 +198,7 @@ export default function NotificationsPage({ onNavigate }) {
               <button
                 type="button"
                 onClick={markAllAsRead}
-                className="shrink-0 text-[10px] font-semibold text-[#174735] transition hover:underline"
+                className="ml-auto shrink-0 text-[10px] font-semibold text-[#174735] transition hover:underline"
               >
                 Mark all read
               </button>

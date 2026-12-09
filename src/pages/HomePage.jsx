@@ -117,13 +117,13 @@ export default function HomePage({ user, onNavigate }) {
   });
 
   return (
-    <main className="relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] shadow-[0_10px_45px_rgba(0,0,0,0.10)] min-[600px]:my-5 min-[600px]:min-h-[850px] min-[600px]:rounded-[25px]">
+    <main className="hh-page hh-home relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] shadow-[0_10px_45px_rgba(0,0,0,0.10)] min-[600px]:my-5 min-[600px]:min-h-[850px] min-[600px]:rounded-[25px]">
 
       {/* Header */}
       <Header onNavigate={onNavigate} />
 
       {/* Greeting */}
-      <div className="reveal flex items-end justify-between gap-4 px-[22px] pb-4 [animation-delay:150ms]">
+      <div className="hh-greeting reveal flex items-end justify-between gap-4 px-[22px] pb-4 [animation-delay:150ms]">
         <div>
           <small className="mb-[2px] block text-[12px] text-[#77766E]">
             {dateLine}
@@ -156,7 +156,7 @@ export default function HomePage({ user, onNavigate }) {
       <HeroBanner />
 
       {/* Emotion selection */}
-      <div className="reveal [animation-delay:450ms]">
+      <div className="hh-emotions reveal [animation-delay:450ms]">
         <EmotionPicker
   onSeeAll={() => onNavigate?.("explore")}
   onSelect={(feeling) => onNavigate?.("subtopics", feeling)}
@@ -164,7 +164,7 @@ export default function HomePage({ user, onNavigate }) {
       </div>
 
       {/* Verse of the day */}
-      <div className="reveal [animation-delay:600ms]">
+      <div className="hh-verse reveal [animation-delay:600ms]">
         <VerseCard
           verse={dailyVerse}
           loading={verseLoading}
@@ -173,7 +173,7 @@ export default function HomePage({ user, onNavigate }) {
       </div>
 
       {/* Quick actions */}
-      <div className="reveal [animation-delay:600ms]">
+      <div className="hh-quick reveal [animation-delay:600ms]">
         <QuickActions
           onPrayer={() => onNavigate?.("prayer")}
           onBible={() => onNavigate?.("bible")}

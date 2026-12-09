@@ -35,7 +35,7 @@ export default function QuestionsPage({
   };
 
   return (
-    <main className="relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] text-[#1D211D] shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
+    <main className="hh-page hh-questions relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] text-[#1D211D] shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
 
       {/* Background glow */}
       <div className="pointer-events-none absolute -right-[90px] -top-[120px] h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(216,173,85,0.20),transparent_68%)]" />
@@ -47,7 +47,7 @@ export default function QuestionsPage({
 />
 
       {/* Page heading */}
-      <section className="relative px-[22px] pb-5 pt-5">
+      <section className="hh-title relative px-[22px] pb-5 pt-5">
         <span className="mb-[10px] block text-[10.5px] font-semibold uppercase tracking-[2px] text-[#174735]">
           {emotionName} / Reflection
         </span>
@@ -83,7 +83,7 @@ export default function QuestionsPage({
       </section>
 
       {/* Question count */}
-      <div className="flex items-center justify-between px-[22px] pb-3 pt-2">
+      <div className="hh-count flex items-center justify-between px-[22px] pb-3 pt-2">
         <span className="text-[12px] text-[#77766E]">
           {questions.length} questions
         </span>
@@ -95,7 +95,7 @@ export default function QuestionsPage({
 
       {/* Questions */}
       {questions.length > 0 ? (
-        <section className="space-y-3 px-[22px]">
+        <section className="hh-list space-y-3 px-[22px]">
           {questions.map((question, index) => {
             const isSelected = selectedQuestion === question;
 
@@ -150,7 +150,7 @@ export default function QuestionsPage({
       )}
 
       {/* Continue */}
-      <div className="px-[22px] pt-6">
+      <div className="hh-continue px-[22px] pt-6">
         <button
   type="button"
   disabled={!selectedQuestion}

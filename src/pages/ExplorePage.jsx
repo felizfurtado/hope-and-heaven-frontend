@@ -47,7 +47,7 @@ export default function ExplorePage({ onNavigate }) {
   };
 
   return (
-    <main className="relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] text-[#1D211D] shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
+    <main className="hh-page hh-explore relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] text-[#1D211D] shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
 
       <div className="pointer-events-none absolute -right-[90px] -top-[120px] h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(216,173,85,0.20),transparent_68%)]" />
 
@@ -58,7 +58,7 @@ export default function ExplorePage({ onNavigate }) {
 
 
       {/* Page title */}
-      <section className="relative animate-[rise_0.6s_ease_both] px-[22px] py-4">
+      <section className="hh-title relative animate-[rise_0.6s_ease_both] px-[22px] py-4">
         <span className="mb-[10px] block text-[10.5px] font-semibold uppercase tracking-[2px] text-[#174735]">
           Explore
         </span>
@@ -75,7 +75,7 @@ export default function ExplorePage({ onNavigate }) {
       </section>
 
       {/* Search */}
-      <div className="relative mx-[22px] mt-2 animate-[rise_0.6s_0.1s_ease_both]">
+      <div className="hh-search hh-search-explore relative mx-[22px] mt-2 animate-[rise_0.6s_0.1s_ease_both]">
         <i className="fa-solid fa-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[14px] text-[#77766E]" />
 
         <input
@@ -89,7 +89,7 @@ export default function ExplorePage({ onNavigate }) {
       </div>
 
       {/* Results count */}
-      <div className="px-[22px] pb-3 pt-5 text-[12px] text-[#77766E]">
+      <div className="hh-count px-[22px] pb-3 pt-5 text-[12px] text-[#77766E]">
         <strong className="font-semibold text-[#1D211D]">
           {filteredFeelings.length}
         </strong>{" "}
@@ -124,7 +124,7 @@ export default function ExplorePage({ onNavigate }) {
 
 {/* Emotion cards */}
 {!loading && !error && filteredFeelings.length > 0 && (
-  <section className="grid grid-cols-2 gap-3 px-[22px]">
+  <section className="hh-feel-grid grid grid-cols-2 gap-3 px-[22px]">
     {filteredFeelings.map((feeling, index) => {
       const style = emotionStyles[feeling.name] || {
         icon: "fa-solid fa-leaf",

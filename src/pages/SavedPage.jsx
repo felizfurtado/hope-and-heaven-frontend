@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "../services/api";
 import BottomNav from "../components/common/BottomNav";
-import Header from "../components/layout/Header";
+import InnerPageHeader from "../components/layout/InnerPageHeader";
 
 export default function SavedPage({ onNavigate }) {
   const [savedVerses, setSavedVerses] = useState([]);
@@ -88,20 +88,20 @@ export default function SavedPage({ onNavigate }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#E8E1D4] sm:py-6">
-      <main className="relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[110px] shadow-xl sm:min-h-[850px] sm:rounded-[28px]">
+    <div className="hh-page-outer min-h-screen bg-[#E8E1D4] sm:py-6">
+      <main className="hh-page hh-saved relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[110px] shadow-xl sm:min-h-[850px] sm:rounded-[28px]">
 
               <div className="pointer-events-none absolute -right-[90px] -top-[120px] h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(216,173,85,0.20),transparent_68%)]" />
 
 
         {/* Header */}
-        <Header
+        <InnerPageHeader
           onBack={() => onNavigate("home")}
           backLabel="Back to home"
         />
 
         {/* Page heading */}
-        <section className="relative px-[22px] pt-5">
+        <section className="hh-title relative px-[22px] pt-5">
           <div className="mb-3 flex items-center gap-2">
             <span className="h-[2px] w-7 bg-[#D8AD55]" />
             <span className="text-[10px] font-bold uppercase tracking-[2px] text-[#A7864C]">
@@ -129,11 +129,11 @@ export default function SavedPage({ onNavigate }) {
         </section>
 
         {/* Content */}
-        <section className="relative px-[22px] pt-6">
+        <section className="hh-panel-list relative px-[22px] pt-6">
 
           {/* Loading */}
           {loading && (
-            <div className="space-y-4">
+            <div className="hh-list space-y-4">
               {[1, 2, 3].map((item) => (
                 <div
                   key={item}
@@ -190,7 +190,7 @@ export default function SavedPage({ onNavigate }) {
 
           {/* Saved verses */}
           {!loading && !error && savedVerses.length > 0 && (
-            <div className="space-y-4">
+            <div className="hh-list space-y-4">
               {savedVerses.map((item) => (
                 <article
                   key={item.id}
@@ -258,7 +258,7 @@ export default function SavedPage({ onNavigate }) {
 
         {/* Bottom navigation */}
         <BottomNav
-          activePage="saved"
+          activePage="home"
           onNavigate={onNavigate}
         />
       </main>

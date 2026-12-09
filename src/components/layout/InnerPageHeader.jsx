@@ -6,7 +6,7 @@ export default function InnerPageHeader({
   backLabel = "Go back",
 }) {
   return (
-    <header className="relative flex h-[76px] items-center px-[22px]">
+    <header className="hh-inner-header relative flex h-[76px] items-center px-[22px]">
 
       {/* Back button */}
       <button
@@ -19,7 +19,7 @@ export default function InnerPageHeader({
       </button>
 
       {/* Exactly centered branding */}
-      <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-[9px]">
+      <div className="hh-header-brand absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-[9px]">
         <img
           src={logo}
           alt="Hope & Heaven logo"
