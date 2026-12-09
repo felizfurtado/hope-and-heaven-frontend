@@ -59,7 +59,22 @@ const profileSections = [
   },
 ];
 
+const adminSection = {
+  heading: "Admin",
+  items: [
+    {
+      title: "Who has signed in",
+      description: "See everyone with an account and when they last visited.",
+      icon: "fa-solid fa-user-shield",
+      action: "admin",
+    },
+  ],
+};
+
 export default function ProfilePage({ user, onNavigate, onLogout }) {
+  const sections = user?.is_superuser
+    ? [...profileSections, adminSection]
+    : profileSections;
   const [imageFailed, setImageFailed] = useState(false);
   const [activeModal, setActiveModal] = useState(null);
 
@@ -97,6 +112,10 @@ export default function ProfilePage({ user, onNavigate, onLogout }) {
 
     if (item.action === "saved") {
       onNavigate?.("saved");
+    }
+
+    if (item.action === "admin") {
+      onNavigate?.("admin");
     }
 
     if (item.action === "support") {
@@ -197,7 +216,7 @@ export default function ProfilePage({ user, onNavigate, onLogout }) {
       </section>
 
       {/* Profile sections */}
-      {profileSections.map((section, sectionIndex) => (
+      {sections.map((section, sectionIndex) => (
         <section
           key={section.heading}
           className="hh-profile-section relative px-[22px] pt-7"

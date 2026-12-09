@@ -12,6 +12,8 @@ import BibleVersePage from "./pages/BibleVersePage";
 import CommunityPage from "./pages/CommunityPage";
 import ProfilePage from "./pages/ProfilePage";
 import NotificationsPage from "./pages/NotificationsPage";
+import AdminPage from "./pages/AdminPage";
+import AdminUserPage from "./pages/AdminUserPage";
 
 const GOOGLE_CLIENT_ID =
   "795808189311-jv2367fj8ilv74cmo937ihu0tcgcunem.apps.googleusercontent.com";
@@ -37,6 +39,7 @@ function App() {
   const [selectedSubtopic, setSelectedSubtopic] = useState(null);
 
   const [selectedQuestion, setSelectedQuestion] = useState(null);
+  const [selectedAdminUserId, setSelectedAdminUserId] = useState(null);
 
   // Google authentication
   useEffect(() => {
@@ -135,6 +138,10 @@ function App() {
     setSelectedFeeling({ id: data.feelingId, name: data.feelingName });
     setSelectedSubtopic({ id: data.situationId, title: data.situationTitle });
     setSelectedQuestion(null);
+  }
+
+  if (page === "admin-user" && data) {
+    setSelectedAdminUserId(data.userId);
   }
 
   if (page === "reflection" && data) {
@@ -258,6 +265,23 @@ if (currentPage === "profile") {
       user={user}
       onNavigate={handleNavigate}
       onLogout={handleLogout}
+    />
+  );
+}
+
+if (currentPage === "admin" && user.is_superuser) {
+  return <AdminPage onNavigate={handleNavigate} />;
+}
+
+if (
+  currentPage === "admin-user" &&
+  user.is_superuser &&
+  selectedAdminUserId
+) {
+  return (
+    <AdminUserPage
+      userId={selectedAdminUserId}
+      onNavigate={handleNavigate}
     />
   );
 }
