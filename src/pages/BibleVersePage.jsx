@@ -56,6 +56,7 @@ export default function BibleVersePage({
   const [reloadKey, setReloadKey] = useState(0);
   const [passage, setPassage] = useState(null);
   const [copyState, setCopyState] = useState("idle"); // idle | copied | failed
+  const [failedSaintSlug, setFailedSaintSlug] = useState(null);
   const [expanded, setExpanded] = useState({
     reflection: true,
     saint: false,
@@ -102,6 +103,8 @@ export default function BibleVersePage({
   }, [questionId, reloadKey]);
 
   const saintName = data?.question?.saint;
+  const saintSlug = data?.question?.saint_slug;
+  const showSaintImage = Boolean(saintSlug) && saintSlug !== failedSaintSlug;
   const reflectionParagraphs = toParagraphs(passage?.reflection);
 
   const handleCopyPrayer = async () => {
@@ -322,17 +325,22 @@ export default function BibleVersePage({
           </div>
 
           <div className="overflow-hidden rounded-[22px] border border-[#EAE3D5] bg-[#FFFCF5]">
-            <div className="relative h-[170px] overflow-hidden bg-[#E8E2D4]">
-              <img
-                src="https://images.unsplash.com/photo-1518709594023-6eab9bab7b23?w=900&q=85"
-                alt="Quiet church interior"
-                className="h-full w-full object-cover opacity-80"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#172B20]/70 to-transparent" />
-              <span className="absolute bottom-4 left-5 text-[10px] font-semibold uppercase tracking-[1.5px] text-white">
-                Saintly companion
-              </span>
-            </div>
+            {showSaintImage && (
+              <div className="relative h-[320px] overflow-hidden bg-[#E8E2D4]">
+                <img
+                  key={saintSlug}
+                  src={`${import.meta.env.BASE_URL}saints/${saintSlug}.webp`}
+                  alt={saintName}
+                  loading="lazy"
+                  onError={() => setFailedSaintSlug(saintSlug)}
+                  className="h-full w-full object-cover object-[center_15%]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#172B20]/70 to-transparent" />
+                <span className="absolute bottom-4 left-5 text-[10px] font-semibold uppercase tracking-[1.5px] text-white">
+                  Saintly companion
+                </span>
+              </div>
+            )}
 
             <div className="p-5">
               <h3 className="font-serif text-[26px] text-[#174735]">
