@@ -14,6 +14,7 @@ const communityItems = [
     description: "Share a prayer request or pray for others.",
     icon: "fa-solid fa-hands-praying",
     premium: false,
+    page: "prayers", // available now; cards without a page are "Coming Soon"
   },
   {
     title: "Healing Journeys",
@@ -119,10 +120,19 @@ export default function CommunityPage({ onNavigate }) {
     
 {/* Community cards */}
 <section className="hh-comm-grid grid grid-cols-2 gap-3 px-[22px]">
-  {communityItems.map((item, index) => (
-    <div
+  {communityItems.map((item, index) => {
+    const Card = item.page ? "button" : "div";
+
+    return (
+    <Card
       key={item.title}
-      className={`group relative flex min-h-[145px] flex-col gap-3 overflow-hidden rounded-[22px] border border-[#EAE3D5] bg-[#F8F5EE] p-4 text-left opacity-65 shadow-[0_5px_12px_rgba(35,50,37,0.02)] ${
+      type={item.page ? "button" : undefined}
+      onClick={item.page ? () => onNavigate(item.page) : undefined}
+      className={`group relative flex min-h-[145px] flex-col gap-3 overflow-hidden rounded-[22px] border border-[#EAE3D5] p-4 text-left shadow-[0_5px_12px_rgba(35,50,37,0.02)] ${
+        item.page
+          ? "bg-[#FFFCF5] transition active:scale-95"
+          : "bg-[#F8F5EE] opacity-65"
+      } ${
         item.wide
           ? "col-span-2 min-h-[125px] flex-row items-center px-5"
           : ""
@@ -132,28 +142,43 @@ export default function CommunityPage({ onNavigate }) {
       }}
     >
       {/* Icon */}
-      <div className="relative flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[15px] bg-[#EAE7DE] text-[19px] text-[#89877D]">
+      <div
+        className={`relative flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[15px] text-[19px] ${
+          item.page ? "bg-[#E6EEE7] text-[#174735]" : "bg-[#EAE7DE] text-[#89877D]"
+        }`}
+      >
         <i className={item.icon} />
       </div>
 
       {/* Content */}
       <div className="relative min-w-0 flex-1 pr-2">
-        <h3 className="font-serif text-[16px] font-semibold leading-[1.25] text-[#77766E]">
+        <h3
+          className={`font-serif text-[16px] font-semibold leading-[1.25] ${
+            item.page ? "text-[#174735]" : "text-[#77766E]"
+          }`}
+        >
           {item.title}
         </h3>
 
-        <p className="mt-2 text-[11.5px] leading-[1.55] text-[#99968C]">
+        <p
+          className={`mt-2 text-[11.5px] leading-[1.55] ${
+            item.page ? "text-[#77766E]" : "text-[#99968C]"
+          }`}
+        >
           {item.description}
         </p>
       </div>
 
       {/* Coming Soon Label */}
+      {!item.page && (
 <div className="absolute right-3 top-3 rounded-full border border-[#E6DDCA] bg-[#F3EBDD] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[1px] text-[#9A835D]">
   <i className="fa-solid fa-lock mr-1.5 text-[8px]" />
   Coming Soon
 </div>
-    </div>
-  ))}
+      )}
+    </Card>
+    );
+  })}
 </section>
 
 

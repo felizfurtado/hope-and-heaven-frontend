@@ -1,108 +1,108 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import BottomNav from "../components/common/BottomNav";
-
-const initialNotifications = [
-  {
-    id: 1,
-    type: "verse",
-    title: "A little reminder for today",
-    message:
-      "God is our refuge and strength, an ever-present help in trouble. — Psalm 46:1",
-    time: "Just now",
-    unread: true,
-    icon: "fa-book-bible",
-  },
-  {
-    id: 2,
-    type: "journey",
-    title: "Your next step awaits",
-    message:
-      "Continue your journey and spend a quiet moment with God today.",
-    time: "2 hours ago",
-    unread: true,
-    icon: "fa-hands-praying",
-  },
-  {
-    id: 3,
-    type: "prayer",
-    title: "Take a moment to pray",
-    message:
-      "Even a small prayer can bring you closer to God. He is always listening.",
-    time: "Yesterday",
-    unread: false,
-    icon: "fa-heart",
-  },
-  {
-    id: 4,
-    type: "app",
-    title: "Welcome to Hope & Heaven",
-    message:
-      "Your space for faith, comfort and hope. We're glad you're here.",
-    time: "2 days ago",
-    unread: false,
-    icon: "fa-sparkles",
-  },
-];
+import SendNotificationForm from "../components/notifications/SendNotificationForm";
+import timeAgo from "../components/prayer/timeAgo";
+import usePagedPrayers from "../components/prayer/usePagedPrayers";
+import {
+  clearAllNotifications,
+  deleteNotification,
+  getNotificationSummary,
+  listNotifications,
+  markAllRead,
+  markRead,
+} from "../services/notifications";
 
 export default function NotificationsPage({ onNavigate }) {
-  const [notifications, setNotifications] = useState(initialNotifications);
+  const list = usePagedPrayers(listNotifications); // loads 20 at a time
+  const [summary, setSummary] = useState({
+    total: 0,
+    unread: 0,
+    can_send: false,
+  });
   const [activeFilter, setActiveFilter] = useState("all");
+  const [actionError, setActionError] = useState("");
+  const [refresh, setRefresh] = useState(0);
 
-  const unreadCount = notifications.filter(
-    (item) => item.unread
-  ).length;
+  // Reload the counts after every change.
+  useEffect(() => {
+    let cancelled = false;
 
-  const viewedCount = notifications.length - unreadCount;
+    getNotificationSummary()
+      .then((data) => {
+        if (!cancelled) setSummary(data);
+      })
+      .catch((err) => {
+        if (!cancelled) setActionError(err.message);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [refresh]);
+
+  const unreadCount = summary.unread;
+  const viewedCount = summary.total - summary.unread;
 
   const filteredNotifications =
     activeFilter === "unread"
-      ? notifications.filter((item) => item.unread)
+      ? list.items.filter((item) => !item.is_read)
       : activeFilter === "viewed"
-      ? notifications.filter((item) => !item.unread)
-      : notifications;
+      ? list.items.filter((item) => item.is_read)
+      : list.items;
 
-  // Mark individual notification as viewed
-  const markAsRead = (id) => {
-    setNotifications((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, unread: false } : item
-      )
-    );
+  // Runs a change on the server, then updates the counts.
+  const run = async (action) => {
+    setActionError("");
+
+    try {
+      await action();
+    } catch (err) {
+      setActionError(err.message);
+    } finally {
+      setRefresh((n) => n + 1);
+    }
   };
 
-  // Mark all notifications as viewed
-  const markAllAsRead = () => {
-    setNotifications((prev) =>
-      prev.map((item) => ({ ...item, unread: false }))
-    );
+  const markAsRead = (item) => {
+    if (item.is_read) return;
+
+    run(async () => {
+      await markRead(item.id);
+      list.updateItem(item.id, { is_read: true });
+    });
   };
 
-  // Delete individual notification
-  const deleteNotification = (id) => {
-    setNotifications((prev) =>
-      prev.filter((item) => item.id !== id)
-    );
-  };
+  const markAllAsRead = () =>
+    run(async () => {
+      await markAllRead();
+      list.items.forEach((item) =>
+        list.updateItem(item.id, { is_read: true })
+      );
+    });
 
-  // Delete all notifications
+  const handleDelete = (id) =>
+    run(async () => {
+      await deleteNotification(id);
+      list.removeItem(id);
+    });
+
   const clearAll = () => {
-    setNotifications([]);
+    if (!window.confirm("Clear all your notifications?")) return;
+
+    run(async () => {
+      await clearAllNotifications();
+      list.retry();
+    });
   };
 
-  const getIconStyle = (type) => {
-    const styles = {
-      verse: "bg-[#E6EEE7] text-[#174735]",
-      journey: "bg-[#F5EEDC] text-[#A7864C]",
-      prayer: "bg-[#F7EAE6] text-[#B47767]",
-      app: "bg-[#E9EDF0] text-[#526B7A]",
-    };
-
-    return styles[type] || styles.app;
+  const handleSent = () => {
+    list.retry();
+    setRefresh((n) => n + 1);
   };
 
   const filters = [
-    { id: "all", label: "All", count: notifications.length },
+    { id: "all", label: "All", count: summary.total },
     { id: "unread", label: "Unread", count: unreadCount },
     { id: "viewed", label: "Viewed", count: viewedCount },
   ];
@@ -134,9 +134,7 @@ export default function NotificationsPage({ onNavigate }) {
             </p>
           </div>
 
-          <div className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-[#EAE3D5] bg-[#FFFCF5] text-[#174735]">
-            <i className="fa-regular fa-bell text-[16px]" />
-          </div>
+          <div className="w-[42px]" aria-hidden="true" />
         </header>
 
         {/* Intro Card */}
@@ -173,6 +171,14 @@ export default function NotificationsPage({ onNavigate }) {
           </div>
         </section>
 
+        {summary.can_send && <SendNotificationForm onSent={handleSent} />}
+
+        {actionError && (
+          <p role="alert" className="px-5 pb-3 text-center text-[12px] text-[#9A4A3A]">
+            {actionError}
+          </p>
+        )}
+
         {/* Filters */}
         <section className="px-5">
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3">
@@ -208,7 +214,25 @@ export default function NotificationsPage({ onNavigate }) {
 
         {/* Notification List */}
         <section className="px-5 pb-5 pt-5">
-          {filteredNotifications.length > 0 ? (
+          {list.loading ? (
+            <p className="py-10 text-center text-sm text-[#77766E]">
+              <i className="fa-solid fa-spinner fa-spin mr-2" />
+              Loading notifications...
+            </p>
+          ) : list.error ? (
+            <div className="rounded-[22px] border border-[#EAE3D5] bg-[#FFFCF5] p-6 text-center">
+              <p role="alert" className="text-sm text-[#77766E]">
+                {list.error}
+              </p>
+              <button
+                type="button"
+                onClick={list.retry}
+                className="mt-4 rounded-full bg-[#174735] px-5 py-2 text-xs font-semibold !text-white"
+              >
+                Try again
+              </button>
+            </div>
+          ) : filteredNotifications.length > 0 || list.hasMore ? (
             <>
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="font-serif text-[17px] font-semibold text-[#1D211D]">
@@ -226,80 +250,103 @@ export default function NotificationsPage({ onNavigate }) {
 
               <div className="space-y-3">
                 {filteredNotifications.map((item) => (
-                  <div
+                  <article
                     key={item.id}
-                    className={`group relative flex gap-3 rounded-[19px] border p-4 transition-all duration-200 ${
-                      item.unread
-                        ? "border-[#D5E3D6] bg-[#FFFCF5] shadow-[0_3px_12px_rgba(23,71,53,0.035)]"
+                    className={`rounded-[24px] border p-5 shadow-[0_6px_18px_rgba(35,50,37,0.06)] transition-all duration-200 ${
+                      !item.is_read
+                        ? "border-[#D5E3D6] bg-[#FFFCF5]"
                         : "border-[#EAE3D5] bg-[#F2EEE5]"
                     }`}
                   >
-                    {/* Notification Icon */}
+                    {/* Tapping the notification marks it as viewed */}
                     <button
                       type="button"
-                      onClick={() => markAsRead(item.id)}
-                      aria-label={`View ${item.title}`}
-                      className={`flex h-[43px] w-[43px] shrink-0 items-center justify-center rounded-[14px] transition ${getIconStyle(
-                        item.type
-                      )}`}
+                      onClick={() => markAsRead(item)}
+                      className="block w-full text-left"
                     >
-                      <i className={`fa-solid ${item.icon} text-[16px]`} />
-                    </button>
-
-                    {/* Notification Content */}
-                    <button
-                      type="button"
-                      onClick={() => markAsRead(item.id)}
-                      className="min-w-0 flex-1 text-left"
-                    >
-                      <h3
-                        className={`text-[13px] font-semibold leading-5 ${
-                          item.unread
-                            ? "text-[#1D211D]"
-                            : "text-[#77766E]"
-                        }`}
-                      >
-                        {item.title}
-                      </h3>
-
-                      <p className="mt-1 text-[11px] leading-[18px] text-[#77766E]">
-                        {item.message}
-                      </p>
-
-                      <div className="mt-3 flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-medium text-[#A7864C]">
-                          <i className="fa-regular fa-clock mr-1" />
-                          {item.time}
+                      <span className="flex items-center gap-3">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#E6EEE7] text-[#174735]">
+                          <i
+                            className="fa-solid fa-bullhorn text-[15px]"
+                            aria-hidden="true"
+                          />
                         </span>
 
-                        {/* Read / Unread Status */}
-                        {item.unread ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6EEE7] px-2.5 py-1 text-[9px] font-bold tracking-[0.5px] text-[#174735]">
-                            <span className="h-[5px] w-[5px] rounded-full bg-[#174735]" />
-                            NEW
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-serif text-[16px] font-semibold leading-[1.3] text-[#174735]">
+                            {item.title}
                           </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E6EEE7] px-2.5 py-1 text-[9px] font-semibold tracking-[0.4px] text-[#52715B]">
-                            <i className="fa-solid fa-check text-[8px]" />
-                            VIEWED
+                          <span className="mt-0.5 block text-[11px] text-[#8A897E]">
+                            <i
+                              className="fa-regular fa-clock mr-1"
+                              aria-hidden="true"
+                            />
+                            {timeAgo(item.created_at)}
                           </span>
-                        )}
-                      </div>
+                        </span>
+                      </span>
+
+                      <span
+                        className={`mt-4 block whitespace-pre-line break-words font-reading text-[15.5px] leading-[1.75] ${
+                          !item.is_read ? "text-[#1F3328]" : "text-[#66675E]"
+                        }`}
+                      >
+                        {item.message}
+                      </span>
                     </button>
 
-                    {/* Delete Button */}
-                    <button
-                      type="button"
-                      onClick={() => deleteNotification(item.id)}
-                      aria-label={`Delete ${item.title}`}
-                      title="Delete notification"
-                      className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full text-[#B5A99A] transition-all duration-200 hover:bg-[#F7EAE6] hover:text-[#B75A54] active:scale-90"
-                    >
-                      <i className="fa-regular fa-trash-can text-[12px]" />
-                    </button>
-                  </div>
+                    <div className="mt-4 flex items-center justify-between border-t border-[#EAE3D5] pt-3">
+                      {!item.is_read ? (
+                        <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#174735]">
+                          <i
+                            className="fa-solid fa-circle text-[8px] text-[#C4973F]"
+                            aria-hidden="true"
+                          />
+                          New
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-2 text-[12px] text-[#77766E]">
+                          <i
+                            className="fa-solid fa-check text-[11px]"
+                            aria-hidden="true"
+                          />
+                          Viewed
+                        </span>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(item.id)}
+                        aria-label={`Delete ${item.title}`}
+                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] !text-[#9A8B7C] transition hover:bg-[#F7EAE6] hover:!text-[#B75A54] active:scale-95"
+                      >
+                        <i
+                          className="fa-regular fa-trash-can"
+                          aria-hidden="true"
+                        />
+                        Delete
+                      </button>
+                    </div>
+                  </article>
                 ))}
               </div>
+
+              {list.moreError && (
+                <p role="alert" className="mt-3 text-center text-[12px] text-[#9A4A3A]">
+                  {list.moreError}
+                </p>
+              )}
+
+              {list.hasMore && (
+                <button
+                  type="button"
+                  onClick={list.loadMore}
+                  disabled={list.loadingMore}
+                  className="mt-3 w-full rounded-full border border-[#D8CFBC] bg-[#FFFCF5] py-3 text-[12px] font-semibold !text-[#174735] disabled:opacity-60"
+                >
+                  {list.loadingMore ? "Loading..." : "Load more"}
+                </button>
+              )}
 
               {/* Clear All */}
               <button
@@ -334,7 +381,7 @@ export default function NotificationsPage({ onNavigate }) {
                   : "We'll keep this space for your little reminders."}
               </p>
 
-              {activeFilter !== "all" && notifications.length > 0 && (
+              {activeFilter !== "all" && summary.total > 0 && (
                 <button
                   type="button"
                   onClick={() => setActiveFilter("all")}

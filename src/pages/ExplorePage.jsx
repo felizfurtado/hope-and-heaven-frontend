@@ -124,7 +124,7 @@ export default function ExplorePage({ onNavigate }) {
 
 {/* Emotion cards */}
 {!loading && !error && filteredFeelings.length > 0 && (
-  <section className="hh-feel-grid grid grid-cols-2 gap-3 px-[22px]">
+  <section className="hh-feel-grid space-y-3 px-[22px]">
     {filteredFeelings.map((feeling, index) => {
       const style = emotionStyles[feeling.name] || {
         icon: "fa-solid fa-leaf",
@@ -136,36 +136,41 @@ export default function ExplorePage({ onNavigate }) {
           key={feeling.id}
           type="button"
           onClick={() => handleFeelingClick(feeling)}
-          className="group relative flex min-h-[118px] flex-col gap-2 rounded-[20px] border border-[#EAE3D5] bg-[#FFFCF5] p-3 text-left shadow-[0_4px_10px_rgba(35,50,37,0.03)] transition duration-200 hover:-translate-y-[2px] hover:border-[#D5CBB9] hover:shadow-[0_6px_14px_rgba(35,50,37,0.06)] active:scale-[0.98]"
+          className="group block w-full rounded-[24px] border border-[#EAE3D5] bg-[#FFFCF5] p-5 text-left shadow-[0_6px_18px_rgba(35,50,37,0.06)] transition duration-200 hover:-translate-y-[2px] hover:border-[#D5E3D6] active:scale-[0.98]"
           style={{
             animation: `rise 0.5s ease ${index * 0.05}s both`,
           }}
         >
-          {/* Icon */}
-          <div
-            className={`flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-[13px] text-[17px] ${style.color}`}
-          >
-            <i className={style.icon} />
-          </div>
+          <span className="flex items-center gap-3">
+            <span
+              className={`grid h-11 w-11 shrink-0 place-items-center rounded-full text-[17px] ${style.color}`}
+            >
+              <i className={style.icon} aria-hidden="true" />
+            </span>
 
-          {/* Emotion name */}
-          <div className="min-w-0 flex-1 pr-6">
-            <h3 className="font-serif text-[16px] font-semibold leading-[1.25] text-[#1D211D]">
+            <span className="min-w-0 flex-1 font-serif text-[19px] font-semibold leading-[1.3] text-[#174735]">
               {feeling.name}
-            </h3>
-          </div>
+            </span>
+          </span>
 
-          {/* Arrow */}
-          <div className="absolute bottom-3 right-3 grid h-[24px] w-[24px] place-items-center rounded-full bg-[#F7F2E8] text-[10px] text-[#174735] transition-transform duration-200 group-hover:translate-x-0.5">
-            <i className="fa-solid fa-arrow-right" />
-          </div>
+          <span className="mt-4 flex items-center justify-between border-t border-[#EAE3D5] pt-3 text-[12px] font-semibold text-[#174735]">
+            <span className="inline-flex items-center gap-2">
+              <i
+                className="fa-solid fa-book-bible text-[#C4973F]"
+                aria-hidden="true"
+              />
+              Find a word of comfort
+            </span>
+            <i
+              className="fa-solid fa-arrow-right text-[11px] transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </span>
         </button>
       );
     })}
   </section>
 )}
-
-
 
       {/* Empty state */}
       {!loading && !error && filteredFeelings.length === 0 && (

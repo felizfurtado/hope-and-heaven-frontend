@@ -14,6 +14,10 @@ import ProfilePage from "./pages/ProfilePage";
 import NotificationsPage from "./pages/NotificationsPage";
 import AdminPage from "./pages/AdminPage";
 import AdminUserPage from "./pages/AdminUserPage";
+import PrayerCirclePage from "./pages/PrayerCirclePage";
+import SharePrayerPage from "./pages/SharePrayerPage";
+import MyPrayersPage from "./pages/MyPrayersPage";
+import PrayerHelpPage from "./pages/PrayerHelpPage";
 
 const GOOGLE_CLIENT_ID =
   "795808189311-jv2367fj8ilv74cmo937ihu0tcgcunem.apps.googleusercontent.com";
@@ -308,6 +312,23 @@ if (currentPage === "notifications") {
 
 if (currentPage === "community") {
   return <CommunityPage onNavigate={handleNavigate} />;
+}
+
+// Prayer Circle
+if (currentPage === "prayers") {
+  return <PrayerCirclePage onNavigate={handleNavigate} />;
+}
+
+if (currentPage === "prayer-new") {
+  return <SharePrayerPage onNavigate={handleNavigate} />;
+}
+
+if (currentPage === "prayer-mine") {
+  return <MyPrayersPage onNavigate={handleNavigate} />;
+}
+
+if (currentPage === "prayer-help") {
+  return <PrayerHelpPage onNavigate={handleNavigate} />;
 }
 
     // Temporary legacy feeling screen

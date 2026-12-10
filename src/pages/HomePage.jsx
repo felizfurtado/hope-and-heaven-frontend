@@ -170,8 +170,7 @@ export default function HomePage({ user, onNavigate }) {
       {/* Quick actions */}
       <div className="hh-quick reveal [animation-delay:600ms]">
         <QuickActions
-          onPrayer={() => onNavigate?.("prayer")}
-          onBible={() => onNavigate?.("bible")}
+          onSaved={() => onNavigate?.("saved")}
         />
       </div>
 
