@@ -1,5 +1,5 @@
 // Loading, error, empty and "Load more" states around a list of prayers.
-export default function PrayerList({ list, emptyText, renderItem }) {
+export default function PrayerList({ list, emptyText, renderItem, flush = false }) {
   if (list.loading) {
     return (
       <div className="space-y-3 px-[22px]" aria-label="Loading">
@@ -32,10 +32,12 @@ export default function PrayerList({ list, emptyText, renderItem }) {
     );
   }
 
+  const inset = flush ? "mx-[22px]" : "";
+
   return (
-    <div className="space-y-3 px-[22px]">
+    <div className={flush ? "" : "space-y-3 px-[22px]"}>
       {list.items.length === 0 && !list.hasMore && (
-        <div className="rounded-[22px] border border-dashed border-[#D8CFBC] bg-[#FFFCF5] p-6 text-center">
+        <div className={`${inset} rounded-[22px] border border-dashed border-[#D8CFBC] bg-[#FFFCF5] p-6 text-center`}>
           <i className="fa-solid fa-hands-praying mb-3 text-[22px] text-[#174735]" />
           <p className="font-serif text-[18px] text-[#174735]">{emptyText}</p>
         </div>
@@ -44,7 +46,7 @@ export default function PrayerList({ list, emptyText, renderItem }) {
       {list.items.map(renderItem)}
 
       {list.moreError && (
-        <p role="alert" className="text-center text-[12px] text-[#9A4A3A]">
+        <p role="alert" className={`${flush ? "px-[22px] pt-3" : ""} text-center text-[12px] text-[#9A4A3A]`}>
           {list.moreError}
         </p>
       )}
@@ -54,7 +56,7 @@ export default function PrayerList({ list, emptyText, renderItem }) {
           type="button"
           onClick={list.loadMore}
           disabled={list.loadingMore}
-          className="w-full rounded-full border border-[#D8CFBC] bg-[#FFFCF5] py-3 text-[12px] font-semibold !text-[#174735] disabled:opacity-60"
+          className={`${flush ? "mx-[22px] mt-3 w-[calc(100%-44px)]" : "w-full"} rounded-full border border-[#D8CFBC] bg-[#FFFCF5] py-3 text-[12px] font-semibold !text-[#174735] disabled:opacity-60`}
         >
           {list.loadingMore ? "Loading..." : "Load more"}
         </button>

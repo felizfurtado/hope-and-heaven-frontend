@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 
 // A list that loads 20 at a time. `fetchPage` must be a stable function.
-export default function usePagedPrayers(fetchPage) {
+// With `pollMs`, the first page is re-checked in the background: counts and
+// removals update quietly, and brand-new items wait behind `showNew()` so
+// the page never jumps while someone is reading.
+export default function usePagedPrayers(fetchPage, pollMs = 0) {
   const [items, setItems] = useState([]);
   const [cursor, setCursor] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -30,6 +33,59 @@ export default function usePagedPrayers(fetchPage) {
       cancelled = true;
     };
   }, [fetchPage, reloadKey]);
+
+  const [fresh, setFresh] = useState([]);
+
+  useEffect(() => {
+    if (!pollMs || loading || error) return undefined;
+    let cancelled = false;
+
+    const check = async () => {
+      if (document.hidden) return;
+      try {
+        const page = await fetchPage(null);
+        if (cancelled) return;
+        const latest = new Map(page.results.map((r) => [r.id, r]));
+        const oldest = page.results[page.results.length - 1]?.created_at;
+
+        setItems((current) => {
+          const known = new Set(current.map((i) => i.id));
+          setFresh(page.results.filter((r) => !known.has(r.id)));
+
+          return current
+            .filter(
+              // Gone from the server (deleted or hidden) within this page's range.
+              (i) => latest.has(i.id) || !oldest || i.created_at < oldest
+            )
+            .map((i) => {
+              const r = latest.get(i.id);
+              return r
+                ? { ...i, prayer_count: r.prayer_count, update_text: r.update_text }
+                : i;
+            });
+        });
+      } catch {
+        // Background check: stay quiet and try again next time.
+      }
+    };
+
+    const timer = setInterval(check, pollMs);
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [fetchPage, pollMs, loading, error]);
+
+  const showNew = () => {
+    setItems((current) => {
+      const seen = new Set(current.map((i) => i.id));
+      return [...fresh.filter((i) => !seen.has(i.id)), ...current];
+    });
+    setFresh([]);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const retry = () => {
     setLoading(true);
@@ -76,5 +132,7 @@ export default function usePagedPrayers(fetchPage) {
     moreError,
     updateItem,
     removeItem,
+    newCount: fresh.length,
+    showNew,
   };
 }

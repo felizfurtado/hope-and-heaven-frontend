@@ -92,3 +92,12 @@ export const saveUpdate = (id, updateText) =>
 
 export const deletePrayer = (id) =>
   request(`prayers/${id}/`, { method: "DELETE" });
+
+// Moderators only (the server decides who). { can_moderate, pending }
+export const getReviewSummary = () => request("prayers/review/summary/");
+
+export const listReviewPrayers = (cursor) => getPage("prayers/review/", cursor);
+
+// action: "approve" | "reject"; target: "request" | "update"
+export const reviewPrayer = (id, action, target = "request") =>
+  request(`prayers/review/${id}/`, { method: "POST", body: { action, target } });

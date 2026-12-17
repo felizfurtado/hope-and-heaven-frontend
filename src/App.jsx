@@ -18,6 +18,7 @@ import PrayerCirclePage from "./pages/PrayerCirclePage";
 import SharePrayerPage from "./pages/SharePrayerPage";
 import MyPrayersPage from "./pages/MyPrayersPage";
 import PrayerHelpPage from "./pages/PrayerHelpPage";
+import PrayerReviewPage from "./pages/PrayerReviewPage";
 
 const GOOGLE_CLIENT_ID =
   "795808189311-jv2367fj8ilv74cmo937ihu0tcgcunem.apps.googleusercontent.com";
@@ -325,6 +326,10 @@ if (currentPage === "prayer-new") {
 
 if (currentPage === "prayer-mine") {
   return <MyPrayersPage onNavigate={handleNavigate} />;
+}
+
+if (currentPage === "prayer-review") {
+  return <PrayerReviewPage onNavigate={handleNavigate} />;
 }
 
 if (currentPage === "prayer-help") {
