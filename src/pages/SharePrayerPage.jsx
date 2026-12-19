@@ -1,4 +1,5 @@
 import { useState } from "react";
+import CategoryChips from "../components/community/CategoryChips";
 import PrayerLayout from "../components/prayer/PrayerLayout";
 import { createPrayer } from "../services/prayers";
 
@@ -7,6 +8,7 @@ const MAX = 500;
 export default function SharePrayerPage({ onNavigate }) {
   const [text, setText] = useState("");
   const [anonymous, setAnonymous] = useState(false);
+  const [category, setCategory] = useState("other");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -19,7 +21,7 @@ export default function SharePrayerPage({ onNavigate }) {
     setError("");
 
     try {
-      const result = await createPrayer(text.trim(), anonymous);
+      const result = await createPrayer(text.trim(), anonymous, category);
 
       if (result.show_crisis_help) {
         onNavigate("prayer-help");
@@ -54,7 +56,7 @@ export default function SharePrayerPage({ onNavigate }) {
           >
             <i className="fa-solid fa-hands-praying mb-3 text-[24px] text-[#174735]" />
             <p className="font-serif text-[19px] leading-[1.5] text-[#174735]">
-              Thank you. Your request will appear once it's reviewed.
+              Thank you. Your request is now in the Prayer Circle.
             </p>
             <button
               type="button"
@@ -83,7 +85,16 @@ export default function SharePrayerPage({ onNavigate }) {
             {text.length} / {MAX}
           </p>
 
-          <label className="mt-3 flex cursor-pointer items-center justify-between gap-4 rounded-[18px] border border-[#EAE3D5] bg-[#FFFCF5] p-4">
+          <p className="mb-2 mt-3 text-[13px] font-semibold text-[#174735]">
+            Category
+          </p>
+          <CategoryChips
+            label="Prayer category"
+            value={category}
+            onChange={setCategory}
+          />
+
+          <label className="mt-4 flex cursor-pointer items-center justify-between gap-4 rounded-[18px] border border-[#EAE3D5] bg-[#FFFCF5] p-4">
             <span>
               <span className="block text-[13px] font-semibold text-[#174735]">
                 Post anonymously
@@ -106,8 +117,7 @@ export default function SharePrayerPage({ onNavigate }) {
           </label>
 
           <p className="mt-4 text-center text-[12px] leading-[1.6] text-[#68675F]">
-            Every request is gently reviewed before it appears, to keep this a
-            safe place for everyone.
+            Your request appears as soon as you share it.
           </p>
 
           {error && (

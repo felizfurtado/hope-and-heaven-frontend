@@ -4,16 +4,17 @@ export default function QuickActions({ onPray }) {
       <button
         type="button"
         onClick={onPray}
-        className="flex w-full items-center gap-4 rounded-[26px] bg-[#174735] p-4 text-left !text-white transition duration-200 active:scale-[0.98]"
+        className="flex min-h-[132px] w-full flex-col justify-end rounded-[28px] bg-[#174735] bg-cover bg-center p-4 text-left !text-white active:scale-[0.98]"
+        style={{
+          backgroundImage: `linear-gradient(to right, rgba(10,30,21,0.88), rgba(10,30,21,0.2)), url('${import.meta.env.BASE_URL}community-banner.webp')`,
+        }}
       >
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/15 text-[18px] text-[#F0D9A4]">
+        <span className="text-[18px] font-semibold">Prayer Circle</span>
+        <span className="mt-0.5 text-[13px] text-white/85">Pray with others</span>
+        <span className="mt-3 inline-flex items-center gap-2 self-start rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#174735]">
           <i className="fa-solid fa-hands-praying" aria-hidden="true" />
+          Open
         </span>
-        <span className="flex-1">
-          <span className="block text-[15px] font-semibold">Prayer Circle</span>
-          <span className="block text-[12px] text-white/75">Pray with others</span>
-        </span>
-        <i className="fa-solid fa-chevron-right text-[12px] text-white/70" aria-hidden="true" />
       </button>
     </section>
   );

@@ -8,8 +8,8 @@ import { deletePrayer, listMyPrayers, saveUpdate } from "../services/prayers";
 const MAX_UPDATE = 300;
 
 const STATUS = {
-  pending: ["Waiting for review", "bg-[#F3EBDD] text-[#8A6D35]"],
-  hidden: ["Waiting for review", "bg-[#F3EBDD] text-[#8A6D35]"],
+  pending: ["Not public yet", "bg-[#F3EBDD] text-[#8A6D35]"],
+  hidden: ["Hidden after reports", "bg-[#F3EBDD] text-[#8A6D35]"],
   approved: ["Live", "bg-[#E6EEE7] text-[#2F5D3A]"],
   rejected: ["Not approved", "bg-[#EEEBE4] text-[#6F6D65]"],
   // Crisis-flagged: worded gently, with a link to help.
@@ -17,7 +17,7 @@ const STATUS = {
 };
 
 const UPDATE_NOTE = {
-  pending: "Your update is waiting for review.",
+  pending: "Your update is not public yet.",
   rejected: "Your update was not approved.",
   flagged: "Your update was not published.",
 };
@@ -153,7 +153,7 @@ function MyPrayerCard({ item, onChange, onRemove, onHelp }) {
             className="w-full resize-none rounded-[14px] border border-[#EAE3D5] bg-white p-3 font-reading text-[16px] leading-[1.6] text-[#263F32] focus:border-[#174735] focus:outline-none"
           />
           <div className="mt-1 flex justify-between text-[12px] text-[#68675F]">
-            <span>Updates are reviewed before others see them.</span>
+            <span>Others see your update right away.</span>
             <span>
               {draft.length} / {MAX_UPDATE}
             </span>

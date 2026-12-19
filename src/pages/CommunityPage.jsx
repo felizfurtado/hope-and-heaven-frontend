@@ -2,6 +2,12 @@
 import Header from "../components/layout/Header";
 import BottomNav from "../components/common/BottomNav";
 
+const SPACES = [
+  ["prayers", "fa-hands-praying", "Prayer Circle", "Share a prayer request or pray for others."],
+  ["stories", "fa-seedling", "Stories of Hope", "Read and share how God met people in hard seasons."],
+  ["saint-stories", "fa-book-open", "Saint Stories", "Lives of people who kept trusting God."],
+];
+
 export default function CommunityPage({ onNavigate }) {
   return (
     <main className="hh-page hh-community relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] text-[#1D211D] shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
@@ -80,27 +86,25 @@ export default function CommunityPage({ onNavigate }) {
       </section>
 
     
-      {/* Prayer Circle */}
-      <section className="px-[22px]">
-        <button
-          type="button"
-          onClick={() => onNavigate("prayers")}
-          className="flex w-full items-center gap-4 rounded-[22px] border border-[#EAE3D5] bg-[#FFFCF5] p-5 text-left transition duration-150 active:scale-[0.98] active:bg-[#F3F7F3]"
-        >
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[15px] bg-[#E6EEE7] text-[20px] text-[#174735]">
-            <i className="fa-solid fa-hands-praying" aria-hidden="true" />
-          </span>
-          <span className="flex-1">
-            <span className="block font-serif text-[18px] font-semibold text-[#174735]">Prayer Circle</span>
-            <span className="mt-1 block text-[13px] leading-[1.5] text-[#68675F]">
-              Share a prayer request or pray for others.
+      {/* Community spaces */}
+      <section className="space-y-3 px-[22px]">
+        {SPACES.map(([page, icon, name, text]) => (
+          <button
+            key={page}
+            type="button"
+            onClick={() => onNavigate(page)}
+            className="flex w-full items-center gap-4 rounded-[22px] border border-[#EAE3D5] bg-[#FFFCF5] p-5 text-left transition duration-150 active:scale-[0.98] active:bg-[#F3F7F3]"
+          >
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[15px] bg-[#E6EEE7] text-[20px] text-[#174735]">
+              <i className={`fa-solid ${icon}`} aria-hidden="true" />
             </span>
-          </span>
-          <i className="fa-solid fa-chevron-right text-[12px] text-[#174735]" aria-hidden="true" />
-        </button>
-        <p className="mt-3 text-center text-[13px] text-[#68675F]">
-          More spaces are on the way.
-        </p>
+            <span className="flex-1">
+              <span className="block font-serif text-[18px] font-semibold text-[#174735]">{name}</span>
+              <span className="mt-1 block text-[13px] leading-[1.5] text-[#68675F]">{text}</span>
+            </span>
+            <i className="fa-solid fa-chevron-right text-[12px] text-[#174735]" aria-hidden="true" />
+          </button>
+        ))}
       </section>
 
       {/* Inspirational quote */}

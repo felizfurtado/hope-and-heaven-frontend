@@ -1,29 +1,59 @@
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import CategoryChips from "../components/community/CategoryChips";
 import BottomNav from "../components/common/BottomNav";
 import InnerPageHeader from "../components/layout/InnerPageHeader";
 import PrayerCard from "../components/prayer/PrayerCard";
 import PrayerList from "../components/prayer/PrayerList";
 import usePagedPrayers from "../components/prayer/usePagedPrayers";
-import { getReviewSummary, listPrayers } from "../services/prayers";
+import { listPrayers } from "../services/prayers";
+
+// Re-mounted when the category changes, so each filter loads afresh.
+function Feed({ category, onHelp }) {
+  const fetchPage = useCallback(
+    (cursor) => listPrayers(cursor, category),
+    [category]
+  );
+  const list = usePagedPrayers(fetchPage, 30000); // checks for changes every 30s
+
+  return (
+    <>
+      {list.newCount > 0 && (
+        <div className="sticky top-3 z-10 flex justify-center pb-3">
+          <button
+            type="button"
+            onClick={list.showNew}
+            className="rounded-full bg-[#174735] px-4 py-2 text-[12px] font-semibold !text-white shadow-lg active:scale-95"
+          >
+            <i className="fa-solid fa-arrow-up mr-1.5" aria-hidden="true" />
+            {list.newCount} new {list.newCount === 1 ? "prayer" : "prayers"}
+          </button>
+        </div>
+      )}
+
+      <PrayerList
+        list={list}
+        emptyText={
+          category
+            ? "No prayers in this category yet"
+            : "Be the first to share a prayer request"
+        }
+        renderItem={(item) => (
+          <PrayerCard
+            key={item.id}
+            item={item}
+            onChange={list.updateItem}
+            onRemove={list.removeItem}
+            onHelp={onHelp}
+          />
+        )}
+      />
+    </>
+  );
+}
 
 export default function PrayerCirclePage({ onNavigate }) {
-  const list = usePagedPrayers(listPrayers, 30000); // checks for changes every 30s
+  const [category, setCategory] = useState("");
   const openHelp = () => onNavigate("prayer-help");
-
-  // Only moderators (the server decides) get a count here.
-  const [review, setReview] = useState({ can_moderate: false, pending: 0 });
-
-  useEffect(() => {
-    let cancelled = false;
-    getReviewSummary()
-      .then((data) => {
-        if (!cancelled && data) setReview(data);
-      })
-      .catch(() => {}); // the banner is optional
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   return (
     <main className="hh-page hh-prayer relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] text-[#1D211D] shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
@@ -80,39 +110,6 @@ export default function PrayerCirclePage({ onNavigate }) {
         </div>
       </section>
 
-      {/* Moderator shortcut (Felix) */}
-      {review.can_moderate && (
-        <div className="px-[22px] pb-4">
-          <button
-            type="button"
-            onClick={() => onNavigate("prayer-review")}
-            className="flex w-full items-center gap-3 rounded-[18px] border border-[#D8AD55]/60 bg-[#F6ECD3] px-4 py-3 text-left"
-          >
-            <i
-              className="fa-solid fa-shield-heart text-[18px] text-[#8A6D35]"
-              aria-hidden="true"
-            />
-            <span className="flex-1 text-[13px] font-semibold text-[#5E4A22]">
-              Review prayers
-              <span className="block text-[12px] font-normal text-[#8A6D35]">
-                {review.pending === 0
-                  ? "Nothing waiting"
-                  : `${review.pending} waiting for approval`}
-              </span>
-            </span>
-            {review.pending > 0 && (
-              <span className="grid h-6 min-w-6 place-items-center rounded-full bg-[#174735] px-1.5 text-[12px] font-bold text-white">
-                {review.pending}
-              </span>
-            )}
-            <i
-              className="fa-solid fa-chevron-right text-[12px] text-[#8A6D35]"
-              aria-hidden="true"
-            />
-          </button>
-        </div>
-      )}
-
       {/* Share button */}
       <div className="px-[22px] pb-5">
         <button
@@ -125,43 +122,18 @@ export default function PrayerCirclePage({ onNavigate }) {
         </button>
       </div>
 
-      <div className="mb-3 flex items-center justify-between px-[22px]">
-        <h2 className="font-serif text-[17px] font-semibold text-[#1D211D]">
-          Recent prayers
-        </h2>
-        {!list.loading && !list.error && (
-          <span className="text-[11px] text-[#6B6A60]">
-            {list.items.length}{list.hasMore ? "+" : ""}{" "}
-            {list.items.length === 1 && !list.hasMore ? "prayer" : "prayers"}
-          </span>
-        )}
-      </div>
+      <h2 className="mb-3 px-[22px] font-serif text-[17px] font-semibold text-[#1D211D]">
+        Recent prayers
+      </h2>
 
-      {list.newCount > 0 && (
-        <div className="sticky top-3 z-10 flex justify-center pb-3">
-          <button
-            type="button"
-            onClick={list.showNew}
-            className="rounded-full bg-[#174735] px-4 py-2 text-[12px] font-semibold !text-white shadow-lg active:scale-95"
-          >
-            <i className="fa-solid fa-arrow-up mr-1.5" aria-hidden="true" />
-            {list.newCount} new {list.newCount === 1 ? "prayer" : "prayers"}
-          </button>
-        </div>
-      )}
-
-      <PrayerList
-        list={list}
-        emptyText="Be the first to share a prayer request"
-        renderItem={(item) => (
-          <PrayerCard
-            key={item.id}
-            item={item}
-            onChange={list.updateItem}
-            onHelp={openHelp}
-          />
-        )}
+      <CategoryChips
+        all
+        label="Filter prayers by category"
+        value={category}
+        onChange={setCategory}
       />
+
+      <Feed key={category} category={category} onHelp={openHelp} />
 
       <BottomNav activePage="community" onNavigate={onNavigate} />
     </main>

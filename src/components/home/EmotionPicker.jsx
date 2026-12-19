@@ -60,7 +60,7 @@ export default function EmotionPicker({ onSeeAll, onSelect }) {
       {loading && (
         <div className="grid grid-cols-3 gap-2.5">
           {[1, 2, 3, 4, 5, 6].map((item) => (
-            <div key={item} className="h-[92px] animate-pulse rounded-[22px] bg-[#EDE6D8]" />
+            <div key={item} className="h-[118px] animate-pulse rounded-[22px] bg-[#EDE6D8]" />
           ))}
         </div>
       )}
@@ -86,17 +86,27 @@ export default function EmotionPicker({ onSeeAll, onSelect }) {
               color: "bg-[#E6EEE7] text-[#416C4B]",
             };
 
+            const slug = feeling.name.toLowerCase().replace(/\s+/g, "-");
+
             return (
               <button
                 key={feeling.id}
                 type="button"
                 onClick={() => onSelect?.(feeling)}
-                className={`flex h-[92px] flex-col items-start justify-between rounded-[22px] p-3 text-left transition duration-200 hover:-translate-y-0.5 active:scale-95 ${style.color}`}
+                className="relative flex h-[118px] items-end overflow-hidden rounded-[22px] bg-[#2F5143] p-2.5 text-left shadow-[0_10px_20px_-14px_rgba(20,54,39,0.6)] active:scale-95"
               >
-                <span className={`grid h-8 w-8 place-items-center rounded-full bg-white/70 text-[15px] ${style.color.split(" ").find((c) => c.startsWith("text-"))}`}>
+                {/* A feeling without a picture keeps the plain green tile. */}
+                <img
+                  src={`${import.meta.env.BASE_URL}feelings/${slug}.webp`}
+                  alt=""
+                  onError={(event) => event.currentTarget.remove()}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-[#0A1E15]/90 via-[#0A1E15]/25 to-transparent" />
+                <span className="absolute left-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-white/85 text-[13px] text-[#174735]">
                   <i className={style.icon} aria-hidden="true" />
                 </span>
-                <span className="text-[12px] font-semibold leading-tight text-[#14251C]">
+                <span className="relative text-[12.5px] font-semibold leading-tight text-white">
                   {feeling.name}
                 </span>
               </button>

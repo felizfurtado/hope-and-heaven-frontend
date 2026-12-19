@@ -7,7 +7,7 @@ const GENERIC = "Something went wrong. Please try again.";
 // Turn the backend's error body into one readable sentence.
 const messageFrom = (status, data) => {
   if (status === 429) return RATE_LIMITED;
-  if (status === 404) return "This request is no longer available.";
+  if (status === 404) return "This is no longer available.";
 
   if (status === 400 && data) {
     const first =
@@ -15,6 +15,8 @@ const messageFrom = (status, data) => {
       data.title ||
       data.message ||
       data.text ||
+      data.category ||
+      data.saint_name ||
       data.update_text ||
       data.reason;
     const text = Array.isArray(first) ? first[0] : first;
@@ -56,8 +58,12 @@ export const request = async (endpoint, { method = "GET", body } = {}) => {
 };
 
 // The API returns "next" as a full URL; we only need its cursor.
-export const getPage = async (path, cursor) => {
-  const query = cursor ? `?cursor=${encodeURIComponent(cursor)}` : "";
+export const getPage = async (path, cursor, filters = {}) => {
+  const params = new URLSearchParams();
+  Object.entries({ ...filters, cursor }).forEach(([key, value]) => {
+    if (value) params.set(key, value);
+  });
+  const query = params.size ? `?${params}` : "";
   const data = await request(`${path}${query}`);
 
   return {
@@ -68,14 +74,15 @@ export const getPage = async (path, cursor) => {
   };
 };
 
-export const listPrayers = (cursor) => getPage("prayers/", cursor);
+export const listPrayers = (cursor, category) =>
+  getPage("prayers/", cursor, { category });
 
 export const listMyPrayers = (cursor) => getPage("prayers/mine/", cursor);
 
-export const createPrayer = (text, isAnonymous) =>
+export const createPrayer = (text, isAnonymous, category) =>
   request("prayers/", {
     method: "POST",
-    body: { text, is_anonymous: isAnonymous },
+    body: { text, is_anonymous: isAnonymous, category },
   });
 
 export const togglePrayed = (id) =>
@@ -93,11 +100,6 @@ export const saveUpdate = (id, updateText) =>
 export const deletePrayer = (id) =>
   request(`prayers/${id}/`, { method: "DELETE" });
 
-// Moderators only (the server decides who). { can_moderate, pending }
-export const getReviewSummary = () => request("prayers/review/summary/");
-
-export const listReviewPrayers = (cursor) => getPage("prayers/review/", cursor);
-
-// action: "approve" | "reject"; target: "request" | "update"
-export const reviewPrayer = (id, action, target = "request") =>
-  request(`prayers/review/${id}/`, { method: "POST", body: { action, target } });
+// Felix and the admin only (the server decides).
+export const publishPrayer = (id) =>
+  request(`prayers/${id}/publish/`, { method: "POST" });

@@ -6,6 +6,8 @@ const PARAMS = {
   questions: ["f", "fn", "s", "st"],
   reflection: ["f", "fn", "s", "st", "q"],
   "admin-user": ["u"],
+  story: ["id"],
+  "saint-story": ["id"],
 };
 
 export const toHash = ({ page, params }) => {

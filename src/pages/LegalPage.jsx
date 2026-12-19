@@ -7,7 +7,7 @@ const PAGES = {
     title: "Privacy Policy",
     sections: [
       ["What we collect", "When you sign in with Google we receive your name, email address and profile picture. We store what you add: prayer requests and updates, the prayers you tap, reports, saved verses and your last sign-in time."],
-      ["Who can see it", "Approved prayer requests are visible to signed-in users. If you post anonymously, others see \"Someone\", but our administrators can still tell who posted. Administrators can see your name, email, sign-in times and saved verses."],
+      ["Who can see it", "Prayer requests and stories are visible to signed-in users as soon as you post them. If you post anonymously, others see \"Someone\", but our administrators can still tell who posted. Administrators can see your name, email, sign-in times and saved verses."],
       ["On your device", "Your browser keeps your sign-in and basic profile so you stay signed in."],
       ["Other services", "Google provides sign-in and fonts, and cdnjs provides icons. They receive technical details such as your IP address. We do not sell your information."],
       ["Deleting your data", "Choose Profile, then Delete my account. Your account and what you added are removed. Copies in backups expire later."],
@@ -18,7 +18,7 @@ const PAGES = {
     title: "Terms of Use",
     sections: [
       ["Not an emergency or medical service", "Hope & Heaven offers Scripture, reflection and prayer. It does not replace a doctor, counsellor or emergency service. If you are in danger, call your local emergency number."],
-      ["Prayer Circle", "Be kind. Do not share other people's private details, advertising or abusive content. Requests are reviewed and may be declined or removed."],
+      ["Prayer Circle and stories", "Be kind. Do not share other people's private details, advertising or abusive content. Posts appear right away, and our administrators may remove them."],
       ["Your account", "You are responsible for what you post. You can delete your account at any time."],
       ["Changes", "The app may change over time. We will update this page if these terms change."],
       ["Contact", SUPPORT],

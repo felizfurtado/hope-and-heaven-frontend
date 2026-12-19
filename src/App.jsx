@@ -18,7 +18,9 @@ import PrayerCirclePage from "./pages/PrayerCirclePage";
 import SharePrayerPage from "./pages/SharePrayerPage";
 import MyPrayersPage from "./pages/MyPrayersPage";
 import PrayerHelpPage from "./pages/PrayerHelpPage";
-import PrayerReviewPage from "./pages/PrayerReviewPage";
+import ShareStoryPage from "./pages/ShareStoryPage";
+import StoriesPage from "./pages/StoriesPage";
+import StoryPage from "./pages/StoryPage";
 import LegalPage from "./pages/LegalPage";
 
 const GOOGLE_CLIENT_ID =
@@ -170,7 +172,7 @@ function App() {
     } else if (data) {
       const names = {
         feelingId: "f", feelingName: "fn", situationId: "s",
-        situationTitle: "st", questionId: "q", userId: "u",
+        situationTitle: "st", questionId: "q", userId: "u", storyId: "id",
       };
       Object.entries(names).forEach(([from, to]) => {
         if (data[from] != null) next.params[to] = data[from];
@@ -311,8 +313,20 @@ function App() {
         return <SharePrayerPage {...go} />;
       case "prayer-mine":
         return <MyPrayersPage {...go} />;
-      case "prayer-review":
-        return <PrayerReviewPage {...go} />;
+      case "stories":
+        return <StoriesPage key="hope" kind="hope" {...go} />;
+      case "saint-stories":
+        return <StoriesPage key="saint" kind="saint" {...go} />;
+      case "story":
+        if (params.id) return <StoryPage kind="hope" id={params.id} {...go} />;
+        break;
+      case "saint-story":
+        if (params.id) return <StoryPage kind="saint" id={params.id} {...go} />;
+        break;
+      case "story-new":
+        return <ShareStoryPage key="hope" kind="hope" {...go} />;
+      case "saint-story-new":
+        return <ShareStoryPage key="saint" kind="saint" {...go} />;
       case "admin":
         if (user.is_superuser) return <AdminPage {...go} />;
         break;

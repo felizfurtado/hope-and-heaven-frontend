@@ -1,5 +1,13 @@
 import { useRef, useState } from "react";
-import { reportPrayer, togglePrayed } from "../../services/prayers";
+import { categoryLabel } from "../../services/community";
+import {
+  deletePrayer,
+  publishPrayer,
+  reportPrayer,
+  togglePrayed,
+} from "../../services/prayers";
+import DeleteButton from "../community/DeleteButton";
+import HeldNotice from "../community/HeldNotice";
 import timeAgo from "./timeAgo";
 
 const REPORT_REASONS = [
@@ -11,7 +19,7 @@ const REPORT_REASONS = [
 const DANGER = REPORT_REASONS[3];
 
 // One prayer in the Prayer Circle feed, styled like a notification card.
-export default function PrayerCard({ item, onChange, onHelp }) {
+export default function PrayerCard({ item, onChange, onRemove, onHelp }) {
   const [prayError, setPrayError] = useState("");
   const [report, setReport] = useState("closed"); // closed | open | sending | done
   const [reportError, setReportError] = useState("");
@@ -55,6 +63,16 @@ export default function PrayerCard({ item, onChange, onHelp }) {
     setBurst(true);
     setTimeout(() => setBurst(false), 700);
     if (!item.has_prayed) handlePray();
+  };
+
+  const handleDelete = async () => {
+    await deletePrayer(item.id);
+    onRemove(item.id);
+  };
+
+  const handlePublish = async () => {
+    await publishPrayer(item.id);
+    onChange(item.id, { state: "" });
   };
 
   const handleReport = async (reason) => {
@@ -103,10 +121,14 @@ export default function PrayerCard({ item, onChange, onHelp }) {
         )}
       </div>
 
+      <span className="mt-3 inline-block rounded-full bg-[#E6EEE7] px-3 py-1 text-[11px] font-semibold text-[#174735]">
+        {categoryLabel(item.category)}
+      </span>
+
       {/* The prayer (double tap to pray) */}
       <p
         onDoubleClick={handleDoubleTap}
-        className="relative mt-4 select-none whitespace-pre-line break-words font-reading text-[15.5px] leading-[1.75] text-[#1F3328] [touch-action:manipulation]"
+        className="relative mt-3 select-none whitespace-pre-line break-words font-reading text-[15.5px] leading-[1.75] text-[#1F3328] [touch-action:manipulation]"
       >
         {item.text}
         {burst && (
@@ -129,6 +151,11 @@ export default function PrayerCard({ item, onChange, onHelp }) {
         </div>
       )}
 
+      <HeldNotice
+        state={item.state}
+        onPublish={item.state === "flagged" ? null : handlePublish}
+      />
+
       {/* Footer */}
       <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#EAE3D5] pt-3">
         <span className="flex items-center gap-2 text-[12px] text-[#68675F]">
@@ -139,7 +166,7 @@ export default function PrayerCard({ item, onChange, onHelp }) {
           {count} {count === 1 ? "person" : "people"} prayed
         </span>
 
-        {!item.is_mine && (
+        {!item.is_mine && !item.state && (
           <button
             type="button"
             onClick={handlePray}
@@ -155,6 +182,12 @@ export default function PrayerCard({ item, onChange, onHelp }) {
           </button>
         )}
       </div>
+
+      {item.can_delete && !item.is_mine && (
+        <div className="mt-2 flex justify-end">
+          <DeleteButton onDelete={handleDelete} />
+        </div>
+      )}
 
       {prayError && (
         <p role="alert" className="mt-2 text-[12px] text-[#9A4A3A]">
@@ -190,7 +223,7 @@ export default function PrayerCard({ item, onChange, onHelp }) {
 
       {report === "done" && (
         <p role="status" className="mt-3 text-[12px] text-[#416C4B]">
-          Thank you, we'll review it.
+          Thank you, we'll look at it.
         </p>
       )}
 
