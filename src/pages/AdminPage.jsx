@@ -19,6 +19,7 @@ export default function AdminPage({ onNavigate }) {
   const [reloadKey, setReloadKey] = useState(0);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
+  const [limit, setLimit] = useState(50);
 
   useEffect(() => {
     let cancelled = false;
@@ -93,7 +94,7 @@ export default function AdminPage({ onNavigate }) {
 
       {/* Page heading */}
       <section className="hh-title relative animate-[rise_0.6s_ease_both] px-[22px] pb-5 pt-5">
-        <span className="mb-[10px] block text-[10.5px] font-semibold uppercase tracking-[2px] text-[#174735]">
+        <span className="mb-[10px] block text-[11px] font-semibold uppercase tracking-[2px] text-[#174735]">
           Admin
         </span>
 
@@ -103,7 +104,7 @@ export default function AdminPage({ onNavigate }) {
 
         <div className="my-4 h-[2px] w-[34px] rounded-full bg-[#D8AD55]" />
 
-        <p className="max-w-[315px] text-[13.5px] leading-[1.65] text-[#77766E]">
+        <p className="max-w-[315px] text-[13.5px] leading-[1.65] text-[#68675F]">
           Everyone with a Hope &amp; Heaven account, most recent sign-in
           first. Tap a person for their details.
         </p>
@@ -119,7 +120,7 @@ export default function AdminPage({ onNavigate }) {
             <p className="font-serif text-[24px] leading-none text-[#174735]">
               {loading || error ? "–" : stat.value}
             </p>
-            <p className="mt-2 text-[9.5px] font-semibold uppercase tracking-[1px] text-[#A7864C]">
+            <p className="mt-2 text-[11px] font-semibold uppercase tracking-[1px] text-[#836526]">
               {stat.label}
             </p>
           </div>
@@ -128,7 +129,7 @@ export default function AdminPage({ onNavigate }) {
 
       {/* Search */}
       <div className="hh-search relative mx-[22px] mt-5">
-        <i className="fa-solid fa-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[14px] text-[#77766E]" />
+        <i className="fa-solid fa-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[14px] text-[#68675F]" />
 
         <input
           type="search"
@@ -151,7 +152,7 @@ export default function AdminPage({ onNavigate }) {
             className={`shrink-0 rounded-full border px-4 py-[7px] text-[12px] font-semibold transition ${
               filter === item.id
                 ? "border-[#174735] bg-[#174735] !text-white"
-                : "border-[#EAE3D5] bg-[#FFFCF5] text-[#77766E] hover:border-[#C6BDAA]"
+                : "border-[#EAE3D5] bg-[#FFFCF5] text-[#68675F] hover:border-[#C6BDAA]"
             }`}
           >
             {item.label}
@@ -179,7 +180,7 @@ export default function AdminPage({ onNavigate }) {
               <i className="fa-solid fa-circle-exclamation text-lg" />
             </div>
 
-            <p className="text-sm text-[#77766E]">{error}</p>
+            <p className="text-sm text-[#68675F]">{error}</p>
 
             <button
               type="button"
@@ -195,7 +196,7 @@ export default function AdminPage({ onNavigate }) {
       {/* Users */}
       {!loading && !error && (
         <>
-          <div className="hh-count px-[22px] pb-3 pt-5 text-[12px] text-[#77766E]">
+          <div className="hh-count px-[22px] pb-3 pt-5 text-[12px] text-[#68675F]">
             <strong className="font-semibold text-[#1D211D]">
               {users.length}
             </strong>{" "}
@@ -204,7 +205,7 @@ export default function AdminPage({ onNavigate }) {
 
           {users.length > 0 ? (
             <section className="hh-list space-y-3 px-[22px]">
-              {users.map((user, index) => (
+              {users.slice(0, limit).map((user, index) => (
                 <button
                   key={user.id}
                   type="button"
@@ -223,17 +224,17 @@ export default function AdminPage({ onNavigate }) {
                       </h3>
 
                       {user.is_superuser && (
-                        <span className="shrink-0 rounded-full bg-[#E6EEE7] px-2 py-[2px] text-[9px] font-bold uppercase tracking-[1px] text-[#174735]">
+                        <span className="shrink-0 rounded-full bg-[#E6EEE7] px-2 py-[2px] text-[11px] font-bold uppercase tracking-[1px] text-[#174735]">
                           Admin
                         </span>
                       )}
                     </div>
 
-                    <p className="truncate text-[12px] text-[#77766E]">
+                    <p className="truncate text-[12px] text-[#68675F]">
                       {user.email || "No email"}
                     </p>
 
-                    <p className="mt-1 text-[11px] text-[#A7864C]">
+                    <p className="mt-1 text-[12px] text-[#836526]">
                       <i className="fa-regular fa-clock mr-1" />
                       {timeAgo(user.last_login)}
                       <span className="text-[#B7B0A2]">
@@ -243,17 +244,26 @@ export default function AdminPage({ onNavigate }) {
                     </p>
                   </div>
 
-                  <div className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#F7F2E8] text-[11px] text-[#77766E] transition group-hover:translate-x-1 group-hover:bg-[#E6EEE7] group-hover:text-[#174735]">
+                  <div className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#F7F2E8] text-[12px] text-[#68675F] transition group-hover:translate-x-1 group-hover:bg-[#E6EEE7] group-hover:text-[#174735]">
                     <i className="fa-solid fa-arrow-right" />
                   </div>
                 </button>
               ))}
+              {users.length > limit && (
+                <button
+                  type="button"
+                  onClick={() => setLimit(limit + 50)}
+                  className="w-full rounded-full border border-[#D8CFBC] bg-[#FFFCF5] py-3 text-[13px] font-semibold !text-[#174735]"
+                >
+                  Show more
+                </button>
+              )}
             </section>
           ) : (
             <div className="mx-[22px] rounded-[20px] border border-dashed border-[#D8CFBC] bg-[#FFFCF5] px-5 py-7 text-center">
               <i className="fa-solid fa-magnifying-glass mb-3 text-[22px] text-[#174735]" />
               <p className="font-serif text-[16px]">No user found</p>
-              <small className="mt-1 block text-[12.5px] text-[#77766E]">
+              <small className="mt-1 block text-[12.5px] text-[#68675F]">
                 Try a different search.
               </small>
             </div>

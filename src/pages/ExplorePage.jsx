@@ -59,7 +59,7 @@ export default function ExplorePage({ onNavigate }) {
 
       {/* Page title */}
       <section className="hh-title relative animate-[rise_0.6s_ease_both] px-[22px] py-4">
-        <span className="mb-[10px] block text-[10.5px] font-semibold uppercase tracking-[2px] text-[#174735]">
+        <span className="mb-[10px] block text-[11px] font-semibold uppercase tracking-[2px] text-[#174735]">
           Explore
         </span>
 
@@ -69,14 +69,14 @@ export default function ExplorePage({ onNavigate }) {
 
         <div className="my-4 h-[2px] w-[34px] rounded-full bg-[#D8AD55]" />
 
-        <p className="max-w-[290px] text-[13.5px] leading-[1.55] text-[#77766E]">
+        <p className="max-w-[290px] text-[13.5px] leading-[1.55] text-[#68675F]">
           Choose what you feel and receive a word of comfort from Scripture.
         </p>
       </section>
 
       {/* Search */}
       <div className="hh-search hh-search-explore relative mx-[22px] mt-2 animate-[rise_0.6s_0.1s_ease_both]">
-        <i className="fa-solid fa-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[14px] text-[#77766E]" />
+        <i className="fa-solid fa-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[14px] text-[#68675F]" />
 
         <input
           type="search"
@@ -89,7 +89,7 @@ export default function ExplorePage({ onNavigate }) {
       </div>
 
       {/* Results count */}
-      <div className="hh-count px-[22px] pb-3 pt-5 text-[12px] text-[#77766E]">
+      <div className="hh-count px-[22px] pb-3 pt-5 text-[12px] text-[#68675F]">
         <strong className="font-semibold text-[#1D211D]">
           {filteredFeelings.length}
         </strong>{" "}
@@ -98,7 +98,7 @@ export default function ExplorePage({ onNavigate }) {
 
       {/* Loading */}
       {loading && (
-        <div className="px-[22px] py-10 text-center text-sm text-[#77766E]">
+        <div className="px-[22px] py-10 text-center text-sm text-[#68675F]">
           <i className="fa-solid fa-spinner fa-spin mr-2" />
           Loading emotions...
         </div>
@@ -162,7 +162,7 @@ export default function ExplorePage({ onNavigate }) {
               Find a word of comfort
             </span>
             <i
-              className="fa-solid fa-arrow-right text-[11px] transition-transform duration-200 group-hover:translate-x-1"
+              className="fa-solid fa-arrow-right text-[12px] transition-transform duration-200 group-hover:translate-x-1"
               aria-hidden="true"
             />
           </span>
@@ -181,7 +181,7 @@ export default function ExplorePage({ onNavigate }) {
             No emotion found
           </p>
 
-          <small className="mt-1 block text-[12.5px] text-[#77766E]">
+          <small className="mt-1 block text-[12.5px] text-[#68675F]">
             Try a different word.
           </small>
         </div>

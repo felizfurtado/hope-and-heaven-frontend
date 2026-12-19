@@ -7,7 +7,7 @@ import usePagedPrayers from "../components/prayer/usePagedPrayers";
 import { getReviewSummary, listPrayers } from "../services/prayers";
 
 export default function PrayerCirclePage({ onNavigate }) {
-  const list = usePagedPrayers(listPrayers, 10000); // checks for changes every 10s
+  const list = usePagedPrayers(listPrayers, 30000); // checks for changes every 30s
   const openHelp = () => onNavigate("prayer-help");
 
   // Only moderators (the server decides) get a count here.
@@ -35,7 +35,7 @@ export default function PrayerCirclePage({ onNavigate }) {
       {/* Title row */}
       <div className="flex items-end justify-between px-[22px] pb-4 pt-1">
         <div>
-          <span className="block text-[10.5px] font-semibold uppercase tracking-[2px] text-[#174735]">
+          <span className="block text-[11px] font-semibold uppercase tracking-[2px] text-[#174735]">
             Community
           </span>
           <h1 className="font-serif text-[28px] font-medium leading-[1.2] text-[#174735]">
@@ -94,19 +94,19 @@ export default function PrayerCirclePage({ onNavigate }) {
             />
             <span className="flex-1 text-[13px] font-semibold text-[#5E4A22]">
               Review prayers
-              <span className="block text-[11px] font-normal text-[#8A6D35]">
+              <span className="block text-[12px] font-normal text-[#8A6D35]">
                 {review.pending === 0
                   ? "Nothing waiting"
                   : `${review.pending} waiting for approval`}
               </span>
             </span>
             {review.pending > 0 && (
-              <span className="grid h-6 min-w-6 place-items-center rounded-full bg-[#174735] px-1.5 text-[11px] font-bold text-white">
+              <span className="grid h-6 min-w-6 place-items-center rounded-full bg-[#174735] px-1.5 text-[12px] font-bold text-white">
                 {review.pending}
               </span>
             )}
             <i
-              className="fa-solid fa-chevron-right text-[11px] text-[#8A6D35]"
+              className="fa-solid fa-chevron-right text-[12px] text-[#8A6D35]"
               aria-hidden="true"
             />
           </button>
@@ -120,7 +120,7 @@ export default function PrayerCirclePage({ onNavigate }) {
           onClick={() => onNavigate("prayer-new")}
           className="flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#174735] text-[13px] font-semibold !text-white active:scale-[0.99]"
         >
-          <i className="fa-solid fa-pen text-[11px]" aria-hidden="true" />
+          <i className="fa-solid fa-pen text-[12px]" aria-hidden="true" />
           Share a prayer request
         </button>
       </div>
@@ -130,8 +130,9 @@ export default function PrayerCirclePage({ onNavigate }) {
           Recent prayers
         </h2>
         {!list.loading && !list.error && (
-          <span className="text-[10px] text-[#99958A]">
-            {list.items.length}{list.hasMore ? "+" : ""} prayers
+          <span className="text-[11px] text-[#6B6A60]">
+            {list.items.length}{list.hasMore ? "+" : ""}{" "}
+            {list.items.length === 1 && !list.hasMore ? "prayer" : "prayers"}
           </span>
         )}
       </div>

@@ -17,7 +17,7 @@ export default function PrayerList({ list, emptyText, renderItem, flush = false 
     return (
       <div className="px-[22px]">
         <div className="rounded-[20px] border border-[#EAE3D5] bg-[#FFFCF5] p-6 text-center">
-          <p role="alert" className="text-sm text-[#77766E]">
+          <p role="alert" className="text-sm text-[#68675F]">
             {list.error}
           </p>
           <button

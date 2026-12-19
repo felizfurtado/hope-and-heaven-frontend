@@ -13,7 +13,7 @@ export default function SplashScreen({ onComplete }) {
       exitTimer = setTimeout(() => {
         onComplete?.();
       }, 700);
-    }, 1500);
+    }, 700);
 
     return () => {
       clearTimeout(timer);

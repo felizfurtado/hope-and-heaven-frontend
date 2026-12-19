@@ -129,7 +129,7 @@ export default function NotificationsPage({ onNavigate }) {
             <h1 className="font-serif text-[23px] font-semibold text-[#174735]">
               Notifications
             </h1>
-            <p className="mt-0.5 text-[10px] font-medium tracking-[1.8px] text-[#A7864C]">
+            <p className="mt-0.5 text-[11px] font-medium tracking-[1.8px] text-[#836526]">
               YOUR LITTLE REMINDERS
             </p>
           </div>
@@ -158,7 +158,7 @@ export default function NotificationsPage({ onNavigate }) {
             <div className="mt-4 flex items-center gap-2 border-t border-white/15 pt-3">
               <span className="h-[7px] w-[7px] rounded-full bg-[#D8AD55]" />
 
-              <p className="text-[11px] text-white/80">
+              <p className="text-[12px] text-white/80">
                 {unreadCount === 0
                   ? "You're all caught up"
                   : `${unreadCount} unread ${
@@ -188,10 +188,10 @@ export default function NotificationsPage({ onNavigate }) {
                   key={filter.id}
                   type="button"
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`whitespace-nowrap rounded-full border px-3 py-[9px] min-[380px]:px-4 text-[11px] font-semibold transition-all duration-200 ${
+                  className={`whitespace-nowrap rounded-full border px-3 py-[9px] min-[380px]:px-4 text-[12px] font-semibold transition-all duration-200 ${
                     activeFilter === filter.id
                       ? "border-[#174735] bg-[#174735] !text-white"
-                      : "border-[#EAE3D5] bg-[#FFFCF5] text-[#77766E] hover:border-[#174735] hover:bg-[#174735] hover:!text-white"
+                      : "border-[#EAE3D5] bg-[#FFFCF5] text-[#68675F] hover:border-[#174735] hover:bg-[#174735] hover:!text-white"
                   }`}
                 >
                   {filter.label}
@@ -204,7 +204,7 @@ export default function NotificationsPage({ onNavigate }) {
               <button
                 type="button"
                 onClick={markAllAsRead}
-                className="ml-auto shrink-0 text-[10px] font-semibold text-[#174735] transition hover:underline"
+                className="ml-auto shrink-0 text-[11px] font-semibold text-[#174735] transition hover:underline"
               >
                 Mark all read
               </button>
@@ -215,13 +215,13 @@ export default function NotificationsPage({ onNavigate }) {
         {/* Notification List */}
         <section className="px-5 pb-5 pt-5">
           {list.loading ? (
-            <p className="py-10 text-center text-sm text-[#77766E]">
+            <p className="py-10 text-center text-sm text-[#68675F]">
               <i className="fa-solid fa-spinner fa-spin mr-2" />
               Loading notifications...
             </p>
           ) : list.error ? (
             <div className="rounded-[22px] border border-[#EAE3D5] bg-[#FFFCF5] p-6 text-center">
-              <p role="alert" className="text-sm text-[#77766E]">
+              <p role="alert" className="text-sm text-[#68675F]">
                 {list.error}
               </p>
               <button
@@ -243,7 +243,7 @@ export default function NotificationsPage({ onNavigate }) {
                     : "Recent"}
                 </h2>
 
-                <span className="text-[10px] text-[#99958A]">
+                <span className="text-[11px] text-[#6B6A60]">
                   {filteredNotifications.length} items
                 </span>
               </div>
@@ -276,7 +276,7 @@ export default function NotificationsPage({ onNavigate }) {
                           <span className="block font-serif text-[16px] font-semibold leading-[1.3] text-[#174735]">
                             {item.title}
                           </span>
-                          <span className="mt-0.5 block text-[11px] text-[#8A897E]">
+                          <span className="mt-0.5 block text-[12px] text-[#68675F]">
                             <i
                               className="fa-regular fa-clock mr-1"
                               aria-hidden="true"
@@ -299,15 +299,15 @@ export default function NotificationsPage({ onNavigate }) {
                       {!item.is_read ? (
                         <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#174735]">
                           <i
-                            className="fa-solid fa-circle text-[8px] text-[#C4973F]"
+                            className="fa-solid fa-circle text-[11px] text-[#C4973F]"
                             aria-hidden="true"
                           />
                           New
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-2 text-[12px] text-[#77766E]">
+                        <span className="inline-flex items-center gap-2 text-[12px] text-[#68675F]">
                           <i
-                            className="fa-solid fa-check text-[11px]"
+                            className="fa-solid fa-check text-[12px]"
                             aria-hidden="true"
                           />
                           Viewed
@@ -318,7 +318,7 @@ export default function NotificationsPage({ onNavigate }) {
                         type="button"
                         onClick={() => handleDelete(item.id)}
                         aria-label={`Delete ${item.title}`}
-                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] !text-[#9A8B7C] transition hover:bg-[#F7EAE6] hover:!text-[#B75A54] active:scale-95"
+                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] !text-[#9A8B7C] transition hover:bg-[#F7EAE6] hover:!text-[#B75A54] active:scale-95"
                       >
                         <i
                           className="fa-regular fa-trash-can"
@@ -352,7 +352,7 @@ export default function NotificationsPage({ onNavigate }) {
               <button
                 type="button"
                 onClick={clearAll}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-[15px] border border-[#EAE3D5] bg-[#FFFCF5] py-3.5 text-[11px] font-semibold text-[#A4776F] transition-all duration-200 hover:border-[#B75A54] hover:bg-[#B75A54] hover:text-white active:scale-[0.99]"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-[15px] border border-[#EAE3D5] bg-[#FFFCF5] py-3.5 text-[12px] font-semibold text-[#A4776F] transition-all duration-200 hover:border-[#B75A54] hover:bg-[#B75A54] hover:text-white active:scale-[0.99]"
               >
                 <i className="fa-regular fa-trash-can text-[12px]" />
                 Clear all notifications
@@ -373,7 +373,7 @@ export default function NotificationsPage({ onNavigate }) {
                   : "No notifications yet"}
               </h3>
 
-              <p className="mt-2 max-w-[240px] text-[12px] leading-5 text-[#77766E]">
+              <p className="mt-2 max-w-[240px] text-[12px] leading-5 text-[#68675F]">
                 {activeFilter === "unread"
                   ? "You have no unread notifications right now."
                   : activeFilter === "viewed"
@@ -385,7 +385,7 @@ export default function NotificationsPage({ onNavigate }) {
                 <button
                   type="button"
                   onClick={() => setActiveFilter("all")}
-                  className="mt-5 rounded-full bg-[#174735] px-5 py-2.5 text-[11px] font-semibold text-white transition hover:bg-[#245B43]"
+                  className="mt-5 rounded-full bg-[#174735] px-5 py-2.5 text-[12px] font-semibold text-white transition hover:bg-[#245B43]"
                 >
                   View all notifications
                 </button>

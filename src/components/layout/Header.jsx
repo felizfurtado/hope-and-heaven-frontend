@@ -14,7 +14,7 @@ function useUnreadCount() {
     let cancelled = false;
 
     const check = () => {
-      if (document.hidden) return;
+      if (document.hidden || !localStorage.getItem("access")) return;
 
       getNotificationSummary()
         .then((summary) => {
@@ -65,6 +65,7 @@ export default function Header({ onNavigate }) {
       </div>
 
       {/* Notifications */}
+      {localStorage.getItem("access") && (
       <button
         type="button"
         aria-label={
@@ -76,10 +77,11 @@ export default function Header({ onNavigate }) {
         <i className="fa-regular fa-bell" aria-hidden="true" />
         {unread > 0 && (
           <span className="absolute -right-1.5 -top-1.5 grid h-[20px] min-w-[20px] place-items-center rounded-full border-2 border-[#F7F2E8] bg-[#D92D20] px-1 text-[10px] font-bold text-white">
-            +{unread > 99 ? 99 : unread}
+            {unread > 99 ? "99+" : unread}
           </span>
         )}
       </button>
+      )}
 
     </header>
   );

@@ -15,7 +15,7 @@ const BADGE = {
 function ReviewRow({ label, text, canApprove, busy, onApprove, onReject }) {
   return (
     <div>
-      <p className="text-[10px] font-bold uppercase tracking-[1.3px] text-[#8A6D35]">
+      <p className="text-[11px] font-bold uppercase tracking-[1.3px] text-[#8A6D35]">
         {label}
       </p>
       <p className="mt-1.5 whitespace-pre-line break-words font-reading text-[16px] leading-[1.65] text-[#1F3328]">
@@ -85,10 +85,10 @@ function ReviewCard({ item, onChange, onRemove }) {
   return (
     <article className="rounded-[22px] border border-[#EAE3D5] bg-[#FFFCF5] p-5">
       <div className="flex items-center justify-between gap-3">
-        <span className={`rounded-full px-3 py-1 text-[10.5px] font-semibold ${badgeStyle}`}>
+        <span className={`rounded-full px-3 py-1 text-[11px] font-semibold ${badgeStyle}`}>
           {badge}
         </span>
-        <span className="text-[11px] text-[#8A897E]">
+        <span className="text-[12px] text-[#68675F]">
           {item.name} · {timeAgo(item.created_at)}
         </span>
       </div>
@@ -118,7 +118,7 @@ function ReviewCard({ item, onChange, onRemove }) {
       </div>
 
       {item.status === "flagged" && (
-        <p className="mt-3 text-[11.5px] text-[#9A4A3A]">
+        <p className="mt-3 text-[12px] text-[#9A4A3A]">
           This may be a crisis post. It can't be published, only rejected.
           Consider reaching out to the person if you can.
         </p>

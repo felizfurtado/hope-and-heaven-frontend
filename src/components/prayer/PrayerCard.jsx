@@ -84,7 +84,7 @@ export default function PrayerCard({ item, onChange, onHelp }) {
           <h2 className="truncate font-serif text-[16px] font-semibold leading-[1.3] text-[#174735]">
             {item.name}
           </h2>
-          <p className="mt-0.5 text-[11px] text-[#8A897E]">
+          <p className="mt-0.5 text-[12px] text-[#68675F]">
             <i className="fa-regular fa-clock mr-1" aria-hidden="true" />
             {timeAgo(item.created_at)}
           </p>
@@ -96,7 +96,7 @@ export default function PrayerCard({ item, onChange, onHelp }) {
             onClick={() => setReport(report === "closed" ? "open" : "closed")}
             aria-expanded={report !== "closed"}
             aria-label="Report this request"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-transparent text-[15px] !text-[#8A897E] transition hover:bg-[#F7F2E8]"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-transparent text-[15px] !text-[#68675F] transition hover:bg-[#F7F2E8]"
           >
             <i className="fa-solid fa-ellipsis" aria-hidden="true" />
           </button>
@@ -119,7 +119,7 @@ export default function PrayerCard({ item, onChange, onHelp }) {
 
       {item.update_text && (
         <div className="mt-4 rounded-[16px] border-l-[3px] border-[#D8AD55] bg-[#F5EEDF] p-4">
-          <p className="text-[10px] font-bold uppercase tracking-[1.3px] text-[#8A6D35]">
+          <p className="text-[11px] font-bold uppercase tracking-[1.3px] text-[#8A6D35]">
             <i className="fa-solid fa-seedling mr-1.5" aria-hidden="true" />
             Update
           </p>
@@ -131,7 +131,7 @@ export default function PrayerCard({ item, onChange, onHelp }) {
 
       {/* Footer */}
       <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#EAE3D5] pt-3">
-        <span className="flex items-center gap-2 text-[12px] text-[#77766E]">
+        <span className="flex items-center gap-2 text-[12px] text-[#68675F]">
           <i
             className={`${count > 0 ? "fa-solid" : "fa-regular"} fa-heart text-[14px] text-[#C4973F]`}
             aria-hidden="true"
@@ -164,7 +164,7 @@ export default function PrayerCard({ item, onChange, onHelp }) {
 
       {(report === "open" || report === "sending") && (
         <div className="mt-3 rounded-[16px] border border-[#EAE3D5] bg-[#F7F2E8] p-3">
-          <p className="mb-2 text-[12px] text-[#77766E]">
+          <p className="mb-2 text-[12px] text-[#68675F]">
             Why are you reporting this?
           </p>
           <div className="flex flex-col gap-2">

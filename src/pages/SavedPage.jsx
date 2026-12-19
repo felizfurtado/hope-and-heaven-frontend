@@ -18,17 +18,21 @@ export default function SavedPage({ onNavigate }) {
 
   const fetchSavedVerses = useCallback(async () => {
     try {
-      setLoading(true);
-      setError("");
+      const [response, passageResponse] = await Promise.all([
+        apiFetch("saved-verses/"),
+        apiFetch("saved-passages/"),
+      ]);
 
-      const response = await apiFetch("saved-verses/");
-
-      if (!response.ok) {
+      if (!response.ok || !passageResponse.ok) {
         throw new Error("Unable to load saved verses.");
       }
 
-      const data = await response.json();
-      setSavedVerses(data);
+      const passages = (await passageResponse.json()).map((item) => ({
+        ...item,
+        id: `passage-${item.passage_id}`,
+      }));
+      setSavedVerses([...passages, ...(await response.json())]);
+      setError("");
     } catch (err) {
       console.error("Saved verses error:", err);
       setError(err.message || "Couldn't load your saved verses.");
@@ -37,24 +41,35 @@ export default function SavedPage({ onNavigate }) {
     }
   }, []);
 
+  const retry = () => {
+    setLoading(true);
+    setError("");
+    fetchSavedVerses();
+  };
+
   useEffect(() => {
+    // State is only set after the requests finish.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchSavedVerses();
   }, [fetchSavedVerses]);
 
-  const handleRemove = async (verseId) => {
+  const handleRemove = async (item) => {
     try {
-      setRemovingId(verseId);
+      setRemovingId(item.id);
 
-      const response = await apiFetch(`saved-verses/${verseId}/`, {
-        method: "DELETE",
-      });
+      const response = await apiFetch(
+        item.passage_id
+          ? `saved-passages/${item.passage_id}/`
+          : `saved-verses/${item.verse_id}/`,
+        { method: "DELETE" }
+      );
 
       if (!response.ok) {
         throw new Error("Unable to remove this verse.");
       }
 
       setSavedVerses((previous) =>
-        previous.filter((item) => item.verse_id !== verseId)
+        previous.filter((other) => other.id !== item.id)
       );
 
       showToast("Verse removed from saved.");
@@ -67,7 +82,7 @@ export default function SavedPage({ onNavigate }) {
   };
 
   const handleShare = async (verse) => {
-    const text = `"${verse.text}"\n\n${verse.reference}\n\n— Asher`;
+    const text = `"${verse.text}"\n\n${verse.reference}\n\n— Hope & Heaven`;
 
     try {
       if (navigator.share) {
@@ -104,7 +119,7 @@ export default function SavedPage({ onNavigate }) {
         <section className="hh-title relative px-[22px] pt-5">
           <div className="mb-3 flex items-center gap-2">
             <span className="h-[2px] w-7 bg-[#D8AD55]" />
-            <span className="text-[10px] font-bold uppercase tracking-[2px] text-[#A7864C]">
+            <span className="text-[11px] font-bold uppercase tracking-[2px] text-[#836526]">
               Your collection
             </span>
           </div>
@@ -113,7 +128,7 @@ export default function SavedPage({ onNavigate }) {
             Saved verses.
           </h1>
 
-          <p className="mt-2 max-w-[300px] text-[13px] leading-[1.7] text-[#77766E]">
+          <p className="mt-2 max-w-[300px] text-[13px] leading-[1.7] text-[#68675F]">
             Words of Scripture you've kept close to your heart.
           </p>
 
@@ -150,11 +165,11 @@ export default function SavedPage({ onNavigate }) {
                 <i className="fa-solid fa-circle-exclamation text-lg" />
               </div>
 
-              <p className="text-sm text-[#77766E]">{error}</p>
+              <p className="text-sm text-[#68675F]">{error}</p>
 
               <button
                 type="button"
-                onClick={fetchSavedVerses}
+                onClick={retry}
                 className="mt-4 rounded-full bg-[#174735] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#103629]"
               >
                 Try again
@@ -173,7 +188,7 @@ export default function SavedPage({ onNavigate }) {
                 Nothing saved yet.
               </h3>
 
-              <p className="mx-auto mt-2 max-w-[240px] text-[12px] leading-relaxed text-[#77766E]">
+              <p className="mx-auto mt-2 max-w-[240px] text-[12px] leading-relaxed text-[#68675F]">
                 When a verse speaks to your heart, save it here so you can
                 return to it whenever you need.
               </p>
@@ -199,19 +214,19 @@ export default function SavedPage({ onNavigate }) {
                   <div className="mb-4 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <i className="fa-solid fa-book-open text-[12px] text-[#B68C52]" />
-                      <span className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#A7864C]">
+                      <span className="text-[11px] font-bold uppercase tracking-[1.5px] text-[#836526]">
                         Holy Scripture
                       </span>
                     </div>
 
                     <button
                       type="button"
-                      onClick={() => handleRemove(item.verse_id)}
-                      disabled={removingId === item.verse_id}
-                      className="grid h-8 w-8 place-items-center rounded-full text-[#A39B8C] transition hover:bg-[#F5EAE4] hover:text-[#A44D3F] disabled:opacity-40"
+                      onClick={() => handleRemove(item)}
+                      disabled={removingId === item.id}
+                      className="grid h-8 w-8 place-items-center rounded-full text-[#6B6A60] transition hover:bg-[#F5EAE4] hover:text-[#A44D3F] disabled:opacity-40"
                       aria-label="Remove saved verse"
                     >
-                      {removingId === item.verse_id ? (
+                      {removingId === item.id ? (
                         <i className="fa-solid fa-spinner animate-spin text-xs" />
                       ) : (
                         <i className="fa-solid fa-bookmark text-xs" />
@@ -220,7 +235,7 @@ export default function SavedPage({ onNavigate }) {
                   </div>
 
                   <p className="font-serif text-[19px] leading-[1.65] text-[#1D211D]">
-                    “{item.text}”
+                    {item.passage_id ? item.text : `“${item.text}”`}
                   </p>
 
                   <div className="mt-5 flex items-center justify-between border-t border-[#EAE3D5] pt-4">
@@ -229,7 +244,7 @@ export default function SavedPage({ onNavigate }) {
                         {item.reference}
                       </p>
 
-                      <p className="mt-1 text-[10px] uppercase tracking-[1px] text-[#A39B8C]">
+                      <p className="mt-1 text-[11px] uppercase tracking-[1px] text-[#6B6A60]">
                         {item.translation || "WEB"}
                       </p>
                     </div>

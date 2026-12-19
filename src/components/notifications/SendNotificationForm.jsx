@@ -69,7 +69,7 @@ export default function SendNotificationForm({ onSent }) {
           aria-label="Message"
           className={`${field} resize-none font-reading`}
         />
-        <p className="text-right text-[11px] text-[#8A897E]">
+        <p className="text-right text-[12px] text-[#68675F]">
           {message.length} / 500
         </p>
 
@@ -91,7 +91,7 @@ export default function SendNotificationForm({ onSent }) {
             type="button"
             onClick={() => setOpen(false)}
             disabled={sending}
-            className="rounded-full px-4 py-2.5 text-[12px] !text-[#77766E]"
+            className="rounded-full px-4 py-2.5 text-[12px] !text-[#68675F]"
           >
             Cancel
           </button>

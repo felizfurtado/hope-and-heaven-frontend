@@ -48,6 +48,7 @@ export default function BibleVersePage({
   feeling,
   situation,
   questionId,
+  user,
   onNavigate,
 }) {
   const [data, setData] = useState(null);
@@ -118,6 +119,67 @@ export default function BibleVersePage({
     window.setTimeout(() => setCopyState("idle"), 2200);
   };
 
+  const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState("");
+  const passageId = passage?.id;
+
+  useEffect(() => {
+    if (!user || !passageId) return;
+    let cancelled = false;
+
+    apiFetch("saved-passages/")
+      .then((response) => (response.ok ? response.json() : []))
+      .then((items) => {
+        if (!cancelled) {
+          setSaved(items.some((item) => item.passage_id === passageId));
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user, passageId]);
+
+  const handleSavePassage = async () => {
+    if (!user) {
+      onNavigate("login");
+      return;
+    }
+    setSaving(true);
+    setNotice("");
+    try {
+      const response = saved
+        ? await apiFetch(`saved-passages/${passageId}/`, { method: "DELETE" })
+        : await apiFetch("saved-passages/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ passage_id: passageId }),
+          });
+      if (!response.ok) throw new Error();
+      setSaved(!saved);
+    } catch {
+      setNotice("Couldn't save just now. Please try again.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleSharePassage = async () => {
+    const text = `${passage.verse_text}\n\n${passage.bible_reference}\n\n— Hope & Heaven`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ text, url: window.location.href });
+      } else {
+        await navigator.clipboard.writeText(`${text}\n${window.location.href}`);
+        setNotice("Copied.");
+      }
+    } catch (err) {
+      if (err.name !== "AbortError") setNotice("Unable to share.");
+    }
+  };
+
   const toggleSection = (section) => {
     setExpanded((prev) => ({
       ...prev,
@@ -143,13 +205,13 @@ export default function BibleVersePage({
 
       {/* Page heading */}
       <section className="hh-title relative animate-[rise_0.6s_ease_both] px-[22px] pb-5 pt-5">
-        <span className="mb-[10px] block text-[10.5px] font-semibold uppercase tracking-[2px] text-[#174735]">
+        <span className="mb-[10px] block text-[11px] font-semibold uppercase tracking-[2px] text-[#174735]">
           {emotionName ? `${emotionName} / Reflection` : "Reflection"}
         </span>
 
         <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-[#EAE3D5] bg-[#FFFCF5] px-3 py-[7px]">
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D8AD55]" />
-          <span className="truncate text-[11px] text-[#77766E]">
+          <span className="truncate text-[12px] text-[#68675F]">
             {subtopicName}
           </span>
         </div>
@@ -160,7 +222,7 @@ export default function BibleVersePage({
 
         <div className="my-4 h-[2px] w-[34px] rounded-full bg-[#D8AD55]" />
 
-        <p className="max-w-[315px] text-[13.5px] leading-[1.65] text-[#77766E]">
+        <p className="max-w-[315px] text-[13.5px] leading-[1.65] text-[#68675F]">
           Take a moment to slow down. Let God's Word remind you that He
           is always near.
         </p>
@@ -187,7 +249,7 @@ export default function BibleVersePage({
               <i className="fa-solid fa-circle-exclamation text-lg" />
             </div>
 
-            <p className="text-sm text-[#77766E]">{error}</p>
+            <p className="text-sm text-[#68675F]">{error}</p>
 
             <button
               type="button"
@@ -206,7 +268,7 @@ export default function BibleVersePage({
         <section className="mx-[22px] mt-7 rounded-[20px] border border-[#EAE3D5] bg-[#FFFCF5] p-5">
           <div className="mb-3 flex items-center gap-2">
             <i className="fa-regular fa-heart text-[13px] text-[#B08B50]" />
-            <span className="text-[10px] font-bold uppercase tracking-[1.3px] text-[#8A897E]">
+            <span className="text-[11px] font-bold uppercase tracking-[1.3px] text-[#68675F]">
               What you're feeling
             </span>
           </div>
@@ -222,7 +284,7 @@ export default function BibleVersePage({
               <p className="font-serif text-[18px] text-[#174735]">
                 Content coming soon
               </p>
-              <p className="mt-2 text-[12.5px] leading-[1.7] text-[#77766E]">
+              <p className="mt-2 text-[12.5px] leading-[1.7] text-[#68675F]">
                 We are still preparing Scripture and a reflection for this
                 question. Please check back soon.
               </p>
@@ -235,7 +297,7 @@ export default function BibleVersePage({
         <section className="mt-9 px-[22px]">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#8A897E]">
+              <p className="text-[11px] font-bold uppercase tracking-[1.5px] text-[#68675F]">
                 01 / Scripture
               </p>
               <h2 className="mt-1 font-serif text-[25px] text-[#1D211D]">
@@ -263,10 +325,34 @@ export default function BibleVersePage({
             <p className="mt-5 whitespace-pre-line font-reading text-[16px] leading-[1.85] text-[#F7F2E8]">
               {passage.verse_text}
             </p>
+
+            <div className="mt-5 flex gap-2">
+              <button
+                type="button"
+                onClick={handleSavePassage}
+                disabled={saving}
+                aria-pressed={saved}
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[13px] font-semibold !text-white disabled:opacity-60"
+              >
+                <i className={`${saved ? "fa-solid" : "fa-regular"} fa-bookmark`} aria-hidden="true" />
+                {saved ? "Saved" : "Save"}
+              </button>
+              <button
+                type="button"
+                onClick={handleSharePassage}
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[13px] font-semibold !text-white"
+              >
+                <i className="fa-solid fa-share-nodes" aria-hidden="true" />
+                Share
+              </button>
+            </div>
+            {notice && (
+              <p role="status" className="mt-2 text-[12px] text-[#F7F2E8]">{notice}</p>
+            )}
           </div>
 
-          <p className="mt-3 text-center text-[10px] text-[#8A897E]">
-            Reflection summaries · Read the full Bible passage for context
+          <p className="mt-3 text-center text-[11px] text-[#68675F]">
+            Read the full Bible passage for context
           </p>
         </section>
         )}
@@ -275,7 +361,7 @@ export default function BibleVersePage({
         {passage && (reflectionParagraphs.length > 0 || passage.takeaway) && (
         <section className="mt-9 px-[22px]">
           <div className="mb-4">
-            <p className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#8A897E]">
+            <p className="text-[11px] font-bold uppercase tracking-[1.5px] text-[#68675F]">
               02 / Reflection
             </p>
             <h2 className="mt-1 font-serif text-[25px]">Let it sink in.</h2>
@@ -291,7 +377,7 @@ export default function BibleVersePage({
                 key={index}
                 className={`${
                   index === 0 ? "" : "mt-3 "
-                }font-reading text-[14px] leading-[1.85] text-[#55574E]`}
+                }font-reading text-[16px] leading-[1.85] text-[#55574E]`}
               >
                 {paragraph}
               </p>
@@ -318,7 +404,7 @@ export default function BibleVersePage({
         {saintName && (
         <section className="mt-9 px-[22px]">
           <div className="mb-4">
-            <p className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#8A897E]">
+            <p className="text-[11px] font-bold uppercase tracking-[1.5px] text-[#68675F]">
               03 / Saintly companion
             </p>
             <h2 className="mt-1 font-serif text-[25px]">Walk with the saints.</h2>
@@ -336,7 +422,7 @@ export default function BibleVersePage({
                   className="h-full w-full object-cover object-[center_15%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#172B20]/70 to-transparent" />
-                <span className="absolute bottom-4 left-5 text-[10px] font-semibold uppercase tracking-[1.5px] text-white">
+                <span className="absolute bottom-4 left-5 text-[11px] font-semibold uppercase tracking-[1.5px] text-white">
                   Saintly companion
                 </span>
               </div>
@@ -355,7 +441,7 @@ export default function BibleVersePage({
         {SHOW_HYMN && (
         <section className="mt-9 px-[22px]">
           <div className="mb-4">
-            <p className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#8A897E]">
+            <p className="text-[11px] font-bold uppercase tracking-[1.5px] text-[#68675F]">
               04 / Sacred music
             </p>
             <h2 className="mt-1 font-serif text-[25px]">Let the music speak.</h2>
@@ -367,13 +453,13 @@ export default function BibleVersePage({
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-semibold uppercase tracking-[1px] text-[#9B8152]">
+              <p className="text-[11px] font-semibold uppercase tracking-[1px] text-[#9B8152]">
                 A hymn for reflection
               </p>
               <h3 className="mt-1 font-serif text-[18px] text-[#174735]">
                 Be Still, My Soul
               </h3>
-              <p className="mt-1 text-[11px] text-[#88877D]">
+              <p className="mt-1 text-[12px] text-[#68675F]">
                 A hymn of trust and comfort
               </p>
             </div>
@@ -387,7 +473,7 @@ export default function BibleVersePage({
           </div>
 
           {expanded.hymn && (
-            <p className="mt-2 text-[11px] text-[#8A897E]">
+            <p className="mt-2 text-[12px] text-[#68675F]">
               Demo play control only. Connect a licensed audio source when
               the hymn catalogue is ready.
             </p>
@@ -400,7 +486,7 @@ export default function BibleVersePage({
         <section className="mt-9 px-[22px]">
           <div className="rounded-[24px] bg-[#174735] p-6 text-[#FFFCF5]">
             <div className="flex items-center justify-between">
-              <p className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#D8DCCF]">
+              <p className="text-[11px] font-bold uppercase tracking-[1.5px] text-[#D8DCCF]">
                 04 / A prayer for you
               </p>
               <i className="fa-solid fa-hands-praying text-[20px] text-[#D8AD55]" />
@@ -418,7 +504,7 @@ export default function BibleVersePage({
               type="button"
               onClick={handleCopyPrayer}
               aria-live="polite"
-              className={`mt-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[11px] font-semibold transition active:scale-95 ${
+              className={`mt-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[12px] font-semibold transition active:scale-95 ${
                 copyState === "copied"
                   ? "border-[#D8AD55] bg-[#D8AD55] !text-[#174735]"
                   : "border-white/25 bg-white/5 !text-[#D8DCCF] hover:bg-white/10"
@@ -448,7 +534,7 @@ export default function BibleVersePage({
           <p className="text-center font-serif text-[20px] italic text-[#174735]">
             Carry His peace with you.
           </p>
-          <p className="mt-2 text-center text-[11px] text-[#8A897E]">
+          <p className="mt-2 text-center text-[12px] text-[#68675F]">
             You can return to this moment whenever you need it.
           </p>
 
@@ -457,7 +543,7 @@ export default function BibleVersePage({
             className="mt-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#174735] text-[13px] font-semibold !text-white"
           >
             Finish reflection
-            <i className="fa-solid fa-arrow-right text-[11px]" />
+            <i className="fa-solid fa-arrow-right text-[12px]" />
           </button>
         </section>
 

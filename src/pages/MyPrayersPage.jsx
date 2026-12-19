@@ -90,10 +90,10 @@ function MyPrayerCard({ item, onChange, onRemove, onHelp }) {
   return (
     <article className="rounded-[22px] border border-[#EAE3D5] bg-[#FFFCF5] p-5">
       <div className="flex items-center justify-between gap-3">
-        <span className={`rounded-full px-3 py-1 text-[10.5px] font-semibold ${labelStyle}`}>
+        <span className={`rounded-full px-3 py-1 text-[11px] font-semibold ${labelStyle}`}>
           {label}
         </span>
-        <span className="text-[11px] text-[#8A897E]">
+        <span className="text-[12px] text-[#68675F]">
           {timeAgo(item.created_at)}
         </span>
       </div>
@@ -103,7 +103,7 @@ function MyPrayerCard({ item, onChange, onRemove, onHelp }) {
       </p>
 
       {item.status === "approved" && (
-        <p className="mt-3 text-[12.5px] text-[#77766E]">
+        <p className="mt-3 text-[12.5px] text-[#68675F]">
           <i
             className={`${item.prayer_count > 0 ? "fa-solid" : "fa-regular"} fa-heart mr-2 text-[14px] text-[#C4973F]`}
             aria-hidden="true"
@@ -114,14 +114,14 @@ function MyPrayerCard({ item, onChange, onRemove, onHelp }) {
 
       {item.update_text && mode !== "editing" && (
         <div className="mt-4 rounded-[16px] bg-[#E6EEE7] p-4">
-          <p className="text-[10px] font-bold uppercase tracking-[1.3px] text-[#416C4B]">
+          <p className="text-[11px] font-bold uppercase tracking-[1.3px] text-[#416C4B]">
             Update
           </p>
           <p className="mt-1 whitespace-pre-line break-words font-reading text-[14px] leading-[1.65] text-[#263F32]">
             {item.update_text}
           </p>
           {UPDATE_NOTE[item.update_status] && (
-            <p className="mt-2 text-[11px] text-[#77766E]">
+            <p className="mt-2 text-[12px] text-[#68675F]">
               {UPDATE_NOTE[item.update_status]}
             </p>
           )}
@@ -152,7 +152,7 @@ function MyPrayerCard({ item, onChange, onRemove, onHelp }) {
             placeholder="e.g. Thank you, the surgery went well"
             className="w-full resize-none rounded-[14px] border border-[#EAE3D5] bg-white p-3 font-reading text-[16px] leading-[1.6] text-[#263F32] focus:border-[#174735] focus:outline-none"
           />
-          <div className="mt-1 flex justify-between text-[11px] text-[#8A897E]">
+          <div className="mt-1 flex justify-between text-[12px] text-[#68675F]">
             <span>Updates are reviewed before others see them.</span>
             <span>
               {draft.length} / {MAX_UPDATE}
@@ -170,7 +170,7 @@ function MyPrayerCard({ item, onChange, onRemove, onHelp }) {
               type="button"
               onClick={() => open("view")}
               disabled={busy}
-              className="rounded-full bg-transparent px-4 py-2 text-[12px] !text-[#77766E]"
+              className="rounded-full bg-transparent px-4 py-2 text-[12px] !text-[#68675F]"
             >
               Cancel
             </button>
@@ -217,7 +217,7 @@ function MyPrayerCard({ item, onChange, onRemove, onHelp }) {
               type="button"
               onClick={() => open("view")}
               disabled={busy}
-              className="rounded-full bg-transparent px-4 py-2 text-[12px] !text-[#77766E]"
+              className="rounded-full bg-transparent px-4 py-2 text-[12px] !text-[#68675F]"
             >
               Keep it
             </button>

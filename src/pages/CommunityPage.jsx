@@ -2,41 +2,6 @@
 import Header from "../components/layout/Header";
 import BottomNav from "../components/common/BottomNav";
 
-const communityItems = [
-  {
-    title: "Stories of Hope",
-    description: "Real experiences that bring encouragement.",
-    icon: "fa-solid fa-book-open",
-    premium: false,
-  },
-  {
-    title: "Prayer Circle",
-    description: "Share a prayer request or pray for others.",
-    icon: "fa-solid fa-hands-praying",
-    premium: false,
-    page: "prayers", // available now; cards without a page are "Coming Soon"
-  },
-  {
-    title: "Healing Journeys",
-    description: "Step-by-step spiritual journeys for your healing.",
-    icon: "fa-solid fa-mountain-sun",
-    premium: true,
-  },
-  {
-    title: "Scripture Experiences",
-    description: "How God's Word made a difference in real lives.",
-    icon: "fa-solid fa-book-bible",
-    premium: false,
-  },
-  {
-    title: "AI Companion",
-    description: "Find guidance, comfort and encouragement through faith.",
-    icon: "fa-solid fa-wand-magic-sparkles",
-    premium: true,
-    wide: true,
-  },
-];
-
 export default function CommunityPage({ onNavigate }) {
   return (
     <main className="hh-page hh-community relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] text-[#1D211D] shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
@@ -49,7 +14,7 @@ export default function CommunityPage({ onNavigate }) {
 
       {/* Page heading */}
       <section className="hh-title relative animate-[rise_0.6s_ease_both] px-[22px] py-4">
-        <span className="mb-[10px] block text-[10.5px] font-semibold uppercase tracking-[2px] text-[#174735]">
+        <span className="mb-[10px] block text-[11px] font-semibold uppercase tracking-[2px] text-[#174735]">
           Connect / Grow / Share
         </span>
 
@@ -59,7 +24,7 @@ export default function CommunityPage({ onNavigate }) {
 
         <div className="my-4 h-[2px] w-[34px] rounded-full bg-[#D8AD55]" />
 
-        <p className="max-w-[315px] text-[13.5px] leading-[1.65] text-[#77766E]">
+        <p className="max-w-[315px] text-[13.5px] leading-[1.65] text-[#68675F]">
           Faith grows when we share, pray and encourage one another.
           Find a space where your heart feels at home.
         </p>
@@ -72,7 +37,7 @@ export default function CommunityPage({ onNavigate }) {
         <div
   className="absolute inset-0 bg-cover bg-center"
   style={{
-    backgroundImage: `url('${import.meta.env.BASE_URL}community-banner.png')`,
+    backgroundImage: `url('${import.meta.env.BASE_URL}community-banner.webp')`,
     backgroundPosition: "center",
   }}
 />
@@ -82,7 +47,7 @@ export default function CommunityPage({ onNavigate }) {
 
         {/* Hero content */}
         <div className="relative z-10 flex h-full max-w-[285px] flex-col justify-center px-5">
-          <span className="mb-2 text-[9px] font-semibold uppercase tracking-[2px] text-[#E9D6AD]">
+          <span className="mb-2 text-[11px] font-semibold uppercase tracking-[2px] text-[#E9D6AD]">
             A place to belong
           </span>
 
@@ -102,7 +67,7 @@ export default function CommunityPage({ onNavigate }) {
       <section id="community-spaces" className="hh-comm-spaces px-[22px] pb-3 pt-7">
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-semibold uppercase tracking-[1.8px] text-[#A7864C]">
+            <span className="text-[11px] font-semibold uppercase tracking-[1.8px] text-[#836526]">
               Find your space
             </span>
 
@@ -111,80 +76,36 @@ export default function CommunityPage({ onNavigate }) {
             </h2>
           </div>
 
-          <span className="text-[11px] text-[#77766E]">
-            05 spaces
-          </span>
         </div>
       </section>
 
     
-{/* Community cards */}
-<section className="hh-comm-grid grid grid-cols-2 gap-3 px-[22px]">
-  {communityItems.map((item, index) => {
-    const Card = item.page ? "button" : "div";
-
-    return (
-    <Card
-      key={item.title}
-      type={item.page ? "button" : undefined}
-      onClick={item.page ? () => onNavigate(item.page) : undefined}
-      className={`group relative flex min-h-[145px] flex-col gap-3 overflow-hidden rounded-[22px] border border-[#EAE3D5] p-4 text-left shadow-[0_5px_12px_rgba(35,50,37,0.02)] ${
-        item.page
-          ? "bg-[#FFFCF5] transition active:scale-95"
-          : "bg-[#F8F5EE] opacity-65"
-      } ${
-        item.wide
-          ? "col-span-2 min-h-[125px] flex-row items-center px-5"
-          : ""
-      }`}
-      style={{
-        animation: `rise 0.5s ease ${index * 0.05}s both`,
-      }}
-    >
-      {/* Icon */}
-      <div
-        className={`relative flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[15px] text-[19px] ${
-          item.page ? "bg-[#E6EEE7] text-[#174735]" : "bg-[#EAE7DE] text-[#89877D]"
-        }`}
-      >
-        <i className={item.icon} />
-      </div>
-
-      {/* Content */}
-      <div className="relative min-w-0 flex-1 pr-2">
-        <h3
-          className={`font-serif text-[16px] font-semibold leading-[1.25] ${
-            item.page ? "text-[#174735]" : "text-[#77766E]"
-          }`}
+      {/* Prayer Circle */}
+      <section className="px-[22px]">
+        <button
+          type="button"
+          onClick={() => onNavigate("prayers")}
+          className="flex w-full items-center gap-4 rounded-[22px] border border-[#EAE3D5] bg-[#FFFCF5] p-5 text-left active:scale-95"
         >
-          {item.title}
-        </h3>
-
-        <p
-          className={`mt-2 text-[11.5px] leading-[1.55] ${
-            item.page ? "text-[#77766E]" : "text-[#99968C]"
-          }`}
-        >
-          {item.description}
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[15px] bg-[#E6EEE7] text-[20px] text-[#174735]">
+            <i className="fa-solid fa-hands-praying" aria-hidden="true" />
+          </span>
+          <span className="flex-1">
+            <span className="block font-serif text-[18px] font-semibold text-[#174735]">Prayer Circle</span>
+            <span className="mt-1 block text-[13px] leading-[1.5] text-[#68675F]">
+              Share a prayer request or pray for others.
+            </span>
+          </span>
+          <i className="fa-solid fa-chevron-right text-[12px] text-[#174735]" aria-hidden="true" />
+        </button>
+        <p className="mt-3 text-center text-[13px] text-[#68675F]">
+          More spaces are on the way.
         </p>
-      </div>
-
-      {/* Coming Soon Label */}
-      {!item.page && (
-<div className="absolute right-3 top-3 rounded-full border border-[#E6DDCA] bg-[#F3EBDD] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[1px] text-[#9A835D]">
-  <i className="fa-solid fa-lock mr-1.5 text-[8px]" />
-  Coming Soon
-</div>
-      )}
-    </Card>
-    );
-  })}
-</section>
-
+      </section>
 
       {/* Inspirational quote */}
       <section className="hh-comm-quote mx-[22px] mt-7 rounded-[22px] border border-[#EAE3D5] bg-[#F0E8D9] px-5 py-6 text-center">
-        <i className="fa-solid fa-quote-left text-[20px] text-[#A7864C]" />
+        <i className="fa-solid fa-quote-left text-[20px] text-[#836526]" />
 
         <p className="mx-auto mt-3 max-w-[310px] font-serif text-[18px] italic leading-[1.55] text-[#343A32]">
           Sometimes, knowing someone else has walked the same road makes

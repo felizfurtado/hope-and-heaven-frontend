@@ -18,7 +18,7 @@ export default function PrayerLayout({
       <InnerPageHeader onBack={onBack} backLabel={backLabel} />
 
       <section className="hh-title relative animate-[rise_0.6s_ease_both] px-[22px] pb-5 pt-4">
-        <span className="mb-[10px] block text-[10.5px] font-semibold uppercase tracking-[2px] text-[#174735]">
+        <span className="mb-[10px] block text-[11px] font-semibold uppercase tracking-[2px] text-[#174735]">
           {eyebrow}
         </span>
         <h1 className="font-serif text-[29px] font-medium leading-[1.2] text-[#174735]">
@@ -26,7 +26,7 @@ export default function PrayerLayout({
         </h1>
         <div className="my-4 h-[2px] w-[34px] rounded-full bg-[#D8AD55]" />
         {intro && (
-          <p className="max-w-[315px] text-[13.5px] leading-[1.65] text-[#77766E]">
+          <p className="max-w-[315px] text-[13.5px] leading-[1.65] text-[#68675F]">
             {intro}
           </p>
         )}

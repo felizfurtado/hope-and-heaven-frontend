@@ -30,7 +30,7 @@ export default function PrayerHelpPage({ onNavigate }) {
                 <p className="text-[13px] font-semibold text-[#263F32]">
                   {line.name}
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-[#77766E]">
+                <p className="mt-0.5 text-[12px] text-[#68675F]">
                   {line.hours}
                 </p>
                 <div className="mt-2 flex gap-2">

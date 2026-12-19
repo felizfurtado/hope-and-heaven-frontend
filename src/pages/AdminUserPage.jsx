@@ -101,7 +101,7 @@ export default function AdminUserPage({ userId, onNavigate }) {
               <i className="fa-solid fa-circle-exclamation text-lg" />
             </div>
 
-            <p className="text-sm text-[#77766E]">{error}</p>
+            <p className="text-sm text-[#68675F]">{error}</p>
 
             <button
               type="button"
@@ -127,22 +127,22 @@ export default function AdminUserPage({ userId, onNavigate }) {
                 {user.full_name}
               </h1>
 
-              <p className="mt-1 break-all text-[12.5px] text-[#77766E]">
+              <p className="mt-1 break-all text-[12.5px] text-[#68675F]">
                 {user.email || "No email"}
               </p>
 
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                 {user.is_superuser && (
-                  <span className="rounded-full bg-[#E6EEE7] px-3 py-1 text-[10px] font-bold uppercase tracking-[1px] text-[#174735]">
+                  <span className="rounded-full bg-[#E6EEE7] px-3 py-1 text-[11px] font-bold uppercase tracking-[1px] text-[#174735]">
                     Admin
                   </span>
                 )}
 
                 <span
-                  className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[1px] ${
+                  className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[1px] ${
                     isRecent(user.last_login)
                       ? "bg-[#E6EEE7] text-[#174735]"
-                      : "bg-[#F3EEE3] text-[#A7864C]"
+                      : "bg-[#F3EEE3] text-[#836526]"
                   }`}
                 >
                   {isRecent(user.last_login)
@@ -151,7 +151,7 @@ export default function AdminUserPage({ userId, onNavigate }) {
                 </span>
 
                 {!user.is_active && (
-                  <span className="rounded-full bg-[#F5EAE4] px-3 py-1 text-[10px] font-bold uppercase tracking-[1px] text-[#A44D3F]">
+                  <span className="rounded-full bg-[#F5EAE4] px-3 py-1 text-[11px] font-bold uppercase tracking-[1px] text-[#A44D3F]">
                     Disabled
                   </span>
                 )}
@@ -189,7 +189,7 @@ export default function AdminUserPage({ userId, onNavigate }) {
                 <p className="mt-2 text-[12.5px] font-semibold leading-tight text-[#1D211D]">
                   {stat.value}
                 </p>
-                <p className="mt-1 text-[9.5px] font-semibold uppercase tracking-[1px] text-[#A7864C]">
+                <p className="mt-1 text-[11px] font-semibold uppercase tracking-[1px] text-[#836526]">
                   {stat.label}
                 </p>
               </div>
@@ -198,7 +198,7 @@ export default function AdminUserPage({ userId, onNavigate }) {
 
           {/* Account details */}
           <section className="px-[22px] pt-7">
-            <h2 className="mb-3 text-[10px] font-bold uppercase tracking-[1.5px] text-[#8A897E]">
+            <h2 className="mb-3 text-[11px] font-bold uppercase tracking-[1.5px] text-[#68675F]">
               Account details
             </h2>
 
@@ -208,7 +208,7 @@ export default function AdminUserPage({ userId, onNavigate }) {
                   key={label}
                   className="flex items-start justify-between gap-4 py-3"
                 >
-                  <span className="shrink-0 text-[12px] text-[#77766E]">
+                  <span className="shrink-0 text-[12px] text-[#68675F]">
                     {label}
                   </span>
                   <span className="break-all text-right text-[12.5px] font-medium text-[#1D211D]">
@@ -221,7 +221,7 @@ export default function AdminUserPage({ userId, onNavigate }) {
 
           {/* Saved verses */}
           <section className="px-[22px] pt-7">
-            <h2 className="mb-3 text-[10px] font-bold uppercase tracking-[1.5px] text-[#8A897E]">
+            <h2 className="mb-3 text-[11px] font-bold uppercase tracking-[1.5px] text-[#68675F]">
               Saved verses · {user.saved_count}
             </h2>
 
@@ -236,7 +236,7 @@ export default function AdminUserPage({ userId, onNavigate }) {
                       <h3 className="font-serif text-[16px] text-[#174735]">
                         {verse.reference}
                       </h3>
-                      <span className="shrink-0 text-[10px] text-[#A7864C]">
+                      <span className="shrink-0 text-[11px] text-[#836526]">
                         {formatDate(verse.saved_at)}
                       </span>
                     </div>

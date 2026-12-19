@@ -8,42 +8,62 @@ export const apiUrl = (endpoint) =>
 
 let refreshPromise = null;
 
-const refreshAccessToken = async () => {
+const SESSION_EXPIRED = "Your session has expired. Please sign in again.";
+const NO_SERVER = "Can't reach the server. Please try again in a moment.";
+
+const endSession = () => {
+  localStorage.removeItem("access");
+  localStorage.removeItem("refresh");
+  localStorage.removeItem("user");
+  window.dispatchEvent(new Event("auth:expired"));
+};
+
+// Only a 401 from the server means the login is really over. Being offline,
+// a restart during a deploy or a rate limit must keep the person signed in.
+const requestNewToken = async () => {
   const refresh = localStorage.getItem("refresh");
 
   if (!refresh) {
-    throw new Error("No refresh token available.");
+    endSession();
+    throw new Error(SESSION_EXPIRED);
   }
 
-  if (!refreshPromise) {
-    refreshPromise = fetch(apiUrl("token/refresh/"), {
+  let response;
+  try {
+    response = await fetch(apiUrl("token/refresh/"), {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ refresh }),
-    })
-      .then(async (response) => {
-        const data = await response.json();
-
-        if (!response.ok || !data.access) {
-          throw new Error(data.detail || "Token refresh failed.");
-        }
-
-        localStorage.setItem("access", data.access);
-
-        // Save rotated refresh token if the backend returns one.
-        if (data.refresh) {
-          localStorage.setItem("refresh", data.refresh);
-        }
-
-        return data.access;
-      })
-      .finally(() => {
-        refreshPromise = null;
-      });
+    });
+  } catch (error) {
+    throw new Error(NO_SERVER, { cause: error });
   }
 
+  if (response.status === 401) {
+    // Another tab may have refreshed first.
+    if (localStorage.getItem("refresh") !== refresh) {
+      return localStorage.getItem("access");
+    }
+    endSession();
+    throw new Error(SESSION_EXPIRED);
+  }
+
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data?.access) throw new Error(NO_SERVER);
+
+  localStorage.setItem("access", data.access);
+  // Save the rotated refresh token if the backend returns one.
+  if (data.refresh) localStorage.setItem("refresh", data.refresh);
+
+  return data.access;
+};
+
+const refreshAccessToken = () => {
+  if (!refreshPromise) {
+    refreshPromise = requestNewToken().finally(() => {
+      refreshPromise = null;
+    });
+  }
   return refreshPromise;
 };
 
@@ -62,30 +82,11 @@ export const apiFetch = async (endpoint, options = {}) => {
   };
 
   const access = localStorage.getItem("access");
-  let response = await makeRequest(access);
+  const response = await makeRequest(access);
 
-  if (response.status !== 401) {
+  if (response.status !== 401 || !access) {
     return response;
   }
 
-  try {
-    const newAccess = await refreshAccessToken();
-    response = await makeRequest(newAccess);
-
-    if (response.status === 401) {
-      throw new Error("Authentication failed after token refresh.");
-    }
-
-    return response;
-  } catch (error) {
-    console.error("Authentication refresh failed:", error);
-
-    localStorage.removeItem("access");
-    localStorage.removeItem("refresh");
-    localStorage.removeItem("user");
-
-    window.dispatchEvent(new Event("auth:expired"));
-
-    throw new Error("Your session has expired. Please sign in again.");
-  }
+  return makeRequest(await refreshAccessToken());
 };

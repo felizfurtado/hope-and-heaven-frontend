@@ -89,7 +89,7 @@ export default function SubtopicPage({ feeling, onNavigate }) {
 
       {/* Selected emotion */}
       <section className="hh-title relative animate-[rise_0.6s_ease_both] px-[22px] pb-5 pt-5">
-        <span className="mb-[10px] block text-[10.5px] font-semibold uppercase tracking-[2px] text-[#174735]">
+        <span className="mb-[10px] block text-[11px] font-semibold uppercase tracking-[2px] text-[#174735]">
           Explore / {emotionName}
         </span>
 
@@ -101,7 +101,7 @@ export default function SubtopicPage({ feeling, onNavigate }) {
           </div>
 
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[1.4px] text-[#A7864C]">
+            <p className="text-[12px] font-medium uppercase tracking-[1.4px] text-[#836526]">
               Your heart today
             </p>
 
@@ -117,7 +117,7 @@ export default function SubtopicPage({ feeling, onNavigate }) {
           What best describes <em className="font-normal">how you feel?</em>
         </h2>
 
-        <p className="mt-3 max-w-[315px] text-[13.5px] leading-[1.65] text-[#77766E]">
+        <p className="mt-3 max-w-[315px] text-[13.5px] leading-[1.65] text-[#68675F]">
           Every situation is different. Choose the one that feels closest
           to what you're experiencing.
         </p>
@@ -125,7 +125,7 @@ export default function SubtopicPage({ feeling, onNavigate }) {
 
       {/* Search */}
       <div className="hh-search relative mx-[22px] mt-1">
-        <i className="fa-solid fa-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[14px] text-[#77766E]" />
+        <i className="fa-solid fa-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[14px] text-[#68675F]" />
 
         <input
           type="search"
@@ -139,21 +139,21 @@ export default function SubtopicPage({ feeling, onNavigate }) {
 
       {/* Results count */}
       <div className="hh-count flex items-center justify-between px-[22px] pb-3 pt-6">
-        <p className="text-[12px] text-[#77766E]">
+        <p className="text-[12px] text-[#68675F]">
           <strong className="font-semibold text-[#1D211D]">
             {filteredSubtopics.length}
           </strong>{" "}
           {filteredSubtopics.length === 1 ? "situation" : "situations"}
         </p>
 
-        <span className="text-[10px] font-semibold uppercase tracking-[1.2px] text-[#A7864C]">
+        <span className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#836526]">
           Choose one
         </span>
       </div>
 
       {/* Loading */}
       {loading && (
-        <div className="px-[22px] py-10 text-center text-sm text-[#77766E]">
+        <div className="px-[22px] py-10 text-center text-sm text-[#68675F]">
           <i className="fa-solid fa-spinner fa-spin mr-2" />
           Loading situations...
         </div>
@@ -187,7 +187,7 @@ export default function SubtopicPage({ feeling, onNavigate }) {
                 animation: `rise 0.45s ease ${index * 0.04}s both`,
               }}
             >
-              <div className="grid h-[36px] w-[36px] shrink-0 place-items-center rounded-full bg-[#F3EEE3] text-[12px] font-semibold text-[#A7864C]">
+              <div className="grid h-[36px] w-[36px] shrink-0 place-items-center rounded-full bg-[#F3EEE3] text-[12px] font-semibold text-[#836526]">
                 {String(index + 1).padStart(2, "0")}
               </div>
 
@@ -195,7 +195,7 @@ export default function SubtopicPage({ feeling, onNavigate }) {
                 {situation.title}
               </span>
 
-              <div className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#F7F2E8] text-[11px] text-[#77766E] transition group-hover:translate-x-1 group-hover:bg-[#E6EEE7] group-hover:text-[#174735]">
+              <div className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#F7F2E8] text-[12px] text-[#68675F] transition group-hover:translate-x-1 group-hover:bg-[#E6EEE7] group-hover:text-[#174735]">
                 <i className="fa-solid fa-arrow-right" />
               </div>
             </button>
@@ -206,11 +206,13 @@ export default function SubtopicPage({ feeling, onNavigate }) {
           <i className="fa-solid fa-magnifying-glass mb-3 text-[22px] text-[#174735]" />
 
           <p className="font-serif text-[16px]">
-            No situation found
+            {situations.length ? "No situation found" : "Coming soon"}
           </p>
 
-          <small className="mt-1 block text-[12.5px] text-[#77766E]">
-            Try a different search.
+          <small className="mt-1 block text-[12.5px] text-[#68675F]">
+            {situations.length
+              ? "Try a different search."
+              : "We are still preparing this. Please choose another feeling."}
           </small>
         </div>
       ))}
@@ -219,7 +221,7 @@ export default function SubtopicPage({ feeling, onNavigate }) {
       <div className="hh-note mx-[22px] mt-7 flex items-start gap-3 rounded-[18px] bg-[#E6EEE7] p-4">
         <i className="fa-solid fa-heart mt-1 text-[14px] text-[#416C4B]" />
 
-        <p className="text-[11.5px] leading-[1.65] text-[#416C4B]">
+        <p className="text-[12px] leading-[1.65] text-[#416C4B]">
           You don't have to figure everything out right now. Take a moment,
           choose what feels right, and let Scripture guide you.
         </p>

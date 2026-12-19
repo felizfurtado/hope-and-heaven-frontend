@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import HomePage from "./pages/HomePage";
 import ExplorePage from "./pages/ExplorePage";
@@ -8,6 +7,7 @@ import SavedPage from "./pages/SavedPage";
 import QuestionsPage from "./pages/QuestionsPage";
 import SplashScreen from "./components/layout/SplashScreen";
 import { apiUrl } from "./services/api";
+import { fromHash, toHash } from "./services/routes";
 import BibleVersePage from "./pages/BibleVersePage";
 import CommunityPage from "./pages/CommunityPage";
 import ProfilePage from "./pages/ProfilePage";
@@ -19,9 +19,18 @@ import SharePrayerPage from "./pages/SharePrayerPage";
 import MyPrayersPage from "./pages/MyPrayersPage";
 import PrayerHelpPage from "./pages/PrayerHelpPage";
 import PrayerReviewPage from "./pages/PrayerReviewPage";
+import LegalPage from "./pages/LegalPage";
 
 const GOOGLE_CLIENT_ID =
   "795808189311-jv2367fj8ilv74cmo937ihu0tcgcunem.apps.googleusercontent.com";
+
+// Pages that work without signing in.
+const PUBLIC_PAGES = [
+  "explore", "subtopics", "questions", "reflection",
+  "prayer-help", "privacy", "terms",
+];
+
+const SPLASH_KEY = "hh-splash-seen";
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -32,23 +41,54 @@ function App() {
     }
   });
 
-  const [message, setMessage] = useState("Sign in with Google");
+  const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // App-level splash screen
-  const [showSplash, setShowSplash] = useState(true);
+  // Splash screen: only on the first open of a visit.
+  const [showSplash, setShowSplash] = useState(
+    () => !sessionStorage.getItem(SPLASH_KEY)
+  );
+  const hideSplash = useCallback(() => {
+    sessionStorage.setItem(SPLASH_KEY, "1");
+    setShowSplash(false);
+  }, []);
 
   // Page navigation
-  const [currentPage, setCurrentPage] = useState("home");
-  const [selectedFeeling, setSelectedFeeling] = useState(null);
-  const [selectedSubtopic, setSelectedSubtopic] = useState(null);
+  const [route, setRoute] = useState(() => fromHash(window.location.hash));
+  const { page: currentPage, params } = route;
 
-  const [selectedQuestion, setSelectedQuestion] = useState(null);
-  const [selectedAdminUserId, setSelectedAdminUserId] = useState(null);
+  useEffect(() => {
+    const sync = () => {
+      setRoute(fromHash(window.location.hash));
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  useEffect(() => {
+    const expired = () => {
+      setUser(null);
+      setMessage("Please sign in again to continue.");
+    };
+    // Signing out in another tab signs out here too.
+    const otherTab = (event) => {
+      if (event.key === "user" && !event.newValue) setUser(null);
+    };
+    window.addEventListener("auth:expired", expired);
+    window.addEventListener("storage", otherTab);
+    return () => {
+      window.removeEventListener("auth:expired", expired);
+      window.removeEventListener("storage", otherTab);
+    };
+  }, []);
+
+  const showLogin =
+    !user && (currentPage === "login" || !PUBLIC_PAGES.includes(currentPage));
 
   // Google authentication
   useEffect(() => {
-    if (user) return;
+    if (!showLogin) return;
 
     let timer;
 
@@ -87,8 +127,12 @@ function App() {
             localStorage.setItem("user", JSON.stringify(data.user));
 
             setUser(data.user);
-            setCurrentPage("home");
-            setMessage(`Welcome, ${data.user.username}!`);
+            setMessage("");
+            // Stay on the page they were on; leave the login page itself.
+            if (fromHash(window.location.hash).page === "login") {
+              window.history.replaceState(null, "", "#/home");
+              setRoute(fromHash("#/home"));
+            }
           } catch (error) {
             setMessage(error.message || "Something went wrong.");
           } finally {
@@ -115,53 +159,46 @@ function App() {
     }, 200);
 
     return () => clearInterval(timer);
-  }, [user]);
+  }, [showLogin]);
 
-  // Logout
+  // Go to a page. Going to the page we came from is a real "back".
+  const handleNavigate = (page, data = null) => {
+    const next = { page, params: { ...params } };
+
+    if (page === "subtopics" && data) {
+      next.params = { f: data.id, fn: data.name };
+    } else if (data) {
+      const names = {
+        feelingId: "f", feelingName: "fn", situationId: "s",
+        situationTitle: "st", questionId: "q", userId: "u",
+      };
+      Object.entries(names).forEach(([from, to]) => {
+        if (data[from] != null) next.params[to] = data[from];
+      });
+    }
+
+    const hash = toHash(next);
+    if (window.history.state?.from === hash) {
+      window.history.back();
+      return;
+    }
+
+    window.history.pushState({ from: toHash(route) }, "", hash);
+    setRoute(fromHash(hash));
+    window.scrollTo({ top: 0 });
+  };
+
+  // Logout (also used after deleting the account)
   const handleLogout = () => {
     localStorage.removeItem("access");
     localStorage.removeItem("refresh");
     localStorage.removeItem("user");
 
     setUser(null);
-    setCurrentPage("home");
-    setSelectedFeeling(null);
-    setSelectedSubtopic(null);
-    setSelectedQuestion(null);
-    setMessage("Sign in with Google");
+    setMessage("");
+    window.history.replaceState(null, "", "#/home");
+    setRoute(fromHash("#/home"));
   };
-
-  // Navigate between pages
-  const handleNavigate = (page, data = null) => {
-  if (page === "subtopics" && data) {
-    setSelectedFeeling(data);
-    setSelectedSubtopic(null);
-    setSelectedQuestion(null);
-  }
-
-  if (page === "questions" && data) {
-    setSelectedFeeling({ id: data.feelingId, name: data.feelingName });
-    setSelectedSubtopic({ id: data.situationId, title: data.situationTitle });
-    setSelectedQuestion(null);
-  }
-
-  if (page === "admin-user" && data) {
-    setSelectedAdminUserId(data.userId);
-  }
-
-  if (page === "reflection" && data) {
-    setSelectedFeeling({ id: data.feelingId, name: data.feelingName });
-    setSelectedSubtopic({ id: data.situationId, title: data.situationTitle });
-    setSelectedQuestion(data.questionId);
-  }
-
-  setCurrentPage(page);
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth",
-  });
-};
 
   // Google sign-in screen
   const renderLogin = () => (
@@ -172,10 +209,13 @@ function App() {
         </div>
 
         <h1 className="font-serif text-4xl font-bold text-[#174735]">
-          Asher
+          Hope &amp; Heaven
         </h1>
+        <p className="mt-1 text-[12px] font-semibold uppercase tracking-[3px] text-[#836526]">
+          By Asher
+        </p>
 
-        <p className="mt-2 text-sm text-[#77766E]">
+        <p className="mt-2 text-sm text-[#68675F]">
           You are never alone.
         </p>
 
@@ -184,7 +224,7 @@ function App() {
             Welcome home.
           </p>
 
-          <p className="mt-2 text-sm text-[#77766E]">
+          <p className="mt-2 text-sm text-[#68675F]">
             Continue your journey with God.
           </p>
         </div>
@@ -194,8 +234,22 @@ function App() {
           className="flex min-h-10 justify-center"
         />
 
-        <p className="mt-5 text-xs text-[#77766E]">
+        <p role="status" className="mt-4 text-xs text-[#68675F]">
           {loading ? "Please wait..." : message}
+        </p>
+
+        <button
+          type="button"
+          onClick={() => handleNavigate("explore")}
+          className="mt-3 bg-transparent text-[13px] font-semibold underline !text-[#174735]"
+        >
+          Read without signing in
+        </button>
+
+        <p className="mt-5 text-xs leading-relaxed text-[#68675F]">
+          By signing in you accept our{" "}
+          <a href="#/terms" className="underline">Terms</a> and{" "}
+          <a href="#/privacy" className="underline">Privacy Policy</a>.
         </p>
       </div>
     </div>
@@ -203,195 +257,83 @@ function App() {
 
   // Render current page
   const renderPage = () => {
-    if (!user) {
-      return renderLogin();
+    if (showLogin) return renderLogin();
+
+    const feeling = params.f
+      ? { id: Number(params.f), name: params.fn || "" }
+      : null;
+    const situation = params.s
+      ? { id: Number(params.s), title: params.st || "" }
+      : null;
+    const go = { onNavigate: handleNavigate };
+
+    switch (currentPage) {
+      case "explore":
+        return <ExplorePage {...go} />;
+      case "subtopics":
+        if (feeling) return <SubtopicPage feeling={feeling} {...go} />;
+        break;
+      case "questions":
+        if (feeling && situation) {
+          return <QuestionsPage feeling={feeling} situation={situation} {...go} />;
+        }
+        break;
+      case "reflection":
+        if (feeling && situation && params.q) {
+          return (
+            <BibleVersePage
+              key={params.q}
+              feeling={feeling}
+              situation={situation}
+              questionId={Number(params.q)}
+              user={user}
+              {...go}
+            />
+          );
+        }
+        break;
+      case "privacy":
+      case "terms":
+        return <LegalPage kind={currentPage} {...go} />;
+      case "prayer-help":
+        return <PrayerHelpPage {...go} />;
+      case "saved":
+        return <SavedPage {...go} />;
+      case "profile":
+        return <ProfilePage user={user} onLogout={handleLogout} {...go} />;
+      case "notifications":
+        return <NotificationsPage {...go} />;
+      case "community":
+        return <CommunityPage {...go} />;
+      case "prayers":
+        return <PrayerCirclePage {...go} />;
+      case "prayer-new":
+        return <SharePrayerPage {...go} />;
+      case "prayer-mine":
+        return <MyPrayersPage {...go} />;
+      case "prayer-review":
+        return <PrayerReviewPage {...go} />;
+      case "admin":
+        if (user.is_superuser) return <AdminPage {...go} />;
+        break;
+      case "admin-user":
+        if (user.is_superuser && params.u) {
+          return <AdminUserPage userId={Number(params.u)} {...go} />;
+        }
+        break;
+      default:
+        break;
     }
 
-    // Home
-    if (currentPage === "home") {
-      return (
-        <HomePage
-          user={user}
-          onNavigate={handleNavigate}
-        />
-      );
-    }
-
-    // Explore
-    if (currentPage === "explore") {
-      return (
-        <ExplorePage
-          onNavigate={handleNavigate}
-        />
-      );
-    }
-
-    // Subtopics
-    if (currentPage === "subtopics" && selectedFeeling) {
-      return (
-        <SubtopicPage
-          feeling={selectedFeeling}
-          onNavigate={handleNavigate}
-        />
-      );
-    }
-
-    
-
-    // Saved verses
-    if (currentPage === "saved") {
-      return (
-        <SavedPage
-          onNavigate={handleNavigate}
-        />
-      );
-    }
-
-
-     // Questions
-if (
-  currentPage === "questions" &&
-  selectedFeeling &&
-  selectedSubtopic
-) {
-  return (
-    <QuestionsPage
-      feeling={selectedFeeling}
-      situation={selectedSubtopic}
-      onNavigate={handleNavigate}
-    />
-  );
-}
-
-// Profile
-if (currentPage === "profile") {
-  return (
-    <ProfilePage
-      user={user}
-      onNavigate={handleNavigate}
-      onLogout={handleLogout}
-    />
-  );
-}
-
-if (currentPage === "admin" && user.is_superuser) {
-  return <AdminPage onNavigate={handleNavigate} />;
-}
-
-if (
-  currentPage === "admin-user" &&
-  user.is_superuser &&
-  selectedAdminUserId
-) {
-  return (
-    <AdminUserPage
-      userId={selectedAdminUserId}
-      onNavigate={handleNavigate}
-    />
-  );
-}
-
-if (currentPage === "notifications") {
-  return <NotificationsPage onNavigate={handleNavigate} />;
-}
-
-    if (
-  currentPage === "reflection" &&
-  selectedFeeling &&
-  selectedSubtopic &&
-  selectedQuestion
-) {
-  return (
-    <BibleVersePage
-      feeling={selectedFeeling}
-      situation={selectedSubtopic}
-      questionId={selectedQuestion}
-      onNavigate={handleNavigate}
-    />
-  );
-}
-
-if (currentPage === "community") {
-  return <CommunityPage onNavigate={handleNavigate} />;
-}
-
-// Prayer Circle
-if (currentPage === "prayers") {
-  return <PrayerCirclePage onNavigate={handleNavigate} />;
-}
-
-if (currentPage === "prayer-new") {
-  return <SharePrayerPage onNavigate={handleNavigate} />;
-}
-
-if (currentPage === "prayer-mine") {
-  return <MyPrayersPage onNavigate={handleNavigate} />;
-}
-
-if (currentPage === "prayer-review") {
-  return <PrayerReviewPage onNavigate={handleNavigate} />;
-}
-
-if (currentPage === "prayer-help") {
-  return <PrayerHelpPage onNavigate={handleNavigate} />;
-}
-
-    // Temporary legacy feeling screen
-    if (currentPage === "verse" && selectedFeeling) {
-      return (
-        <main className="mx-auto min-h-screen w-full max-w-[430px] bg-[#F7F2E8] px-[22px] py-8">
-          <button
-            onClick={() => handleNavigate("explore")}
-            className="mb-8 flex h-10 w-10 items-center justify-center rounded-full border border-[#EAE3D5] bg-[#FFFCF5]"
-          >
-            <i className="fa-solid fa-arrow-left" />
-          </button>
-
-          <span className="text-xs font-semibold uppercase tracking-[2px] text-[#174735]">
-            A word for you
-          </span>
-
-          <h1 className="mt-3 font-serif text-4xl text-[#1D211D]">
-            {selectedFeeling.name}
-          </h1>
-
-          <div className="my-5 h-[2px] w-9 bg-[#D8AD55]" />
-
-          <div className="rounded-[22px] border border-[#EAE3D5] bg-[#FFFCF5] p-6">
-            <p className="text-sm leading-relaxed text-[#77766E]">
-              Let's explore what's behind this feeling and find comfort
-              through Scripture.
-            </p>
-          </div>
-
-          <button
-            onClick={() => handleNavigate("explore")}
-            className="mt-6 w-full rounded-full bg-[#174735] py-4 text-sm font-semibold text-white"
-          >
-            Explore other feelings
-          </button>
-        </main>
-      );
-    }
-
-    // Profile or fallback
-    return (
-      <HomePage
-        user={user}
-        onNavigate={handleNavigate}
-      />
-    );
+    // Unknown or incomplete address.
+    return user ? <HomePage user={user} {...go} /> : <ExplorePage {...go} />;
   };
 
   return (
     <>
       {renderPage()}
 
-      {showSplash && (
-        <SplashScreen
-          onComplete={() => setShowSplash(false)}
-        />
-      )}
+      {showSplash && <SplashScreen onComplete={hideSplash} />}
     </>
   );
 }

@@ -87,7 +87,7 @@ export default function QuestionsPage({
 
       {/* Page heading */}
       <section className="hh-title relative px-[22px] pb-5 pt-5">
-        <span className="mb-[10px] block text-[10.5px] font-semibold uppercase tracking-[2px] text-[#174735]">
+        <span className="mb-[10px] block text-[11px] font-semibold uppercase tracking-[2px] text-[#174735]">
           {emotionName} / Your situation
         </span>
 
@@ -99,7 +99,7 @@ export default function QuestionsPage({
           </div>
 
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[1.2px] text-[#A7864C]">
+            <p className="text-[12px] font-medium uppercase tracking-[1.2px] text-[#836526]">
               Your situation
             </p>
 
@@ -115,7 +115,7 @@ export default function QuestionsPage({
           Let's understand <em className="font-normal">your heart.</em>
         </h2>
 
-        <p className="mt-3 text-[13.5px] leading-[1.65] text-[#77766E]">
+        <p className="mt-3 text-[13.5px] leading-[1.65] text-[#68675F]">
           Take a moment with these questions. Tap the one that best
           reflects what you're experiencing right now.
         </p>
@@ -123,7 +123,7 @@ export default function QuestionsPage({
 
       {/* Question count */}
       <div className="hh-count flex items-center justify-between px-[22px] pb-3 pt-2">
-        <span className="text-[12px] text-[#77766E]">
+        <span className="text-[12px] text-[#68675F]">
           {loading || error
             ? "Questions"
             : `${questions.length} ${
@@ -131,7 +131,7 @@ export default function QuestionsPage({
               }`}
         </span>
 
-        <span className="text-[10px] font-semibold uppercase tracking-[1.2px] text-[#A7864C]">
+        <span className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#836526]">
           Tap one
         </span>
       </div>
@@ -156,7 +156,7 @@ export default function QuestionsPage({
               <i className="fa-solid fa-circle-exclamation text-lg" />
             </div>
 
-            <p className="text-sm text-[#77766E]">{error}</p>
+            <p className="text-sm text-[#68675F]">{error}</p>
 
             <button
               type="button"
@@ -183,7 +183,7 @@ export default function QuestionsPage({
                   animation: `rise 0.45s ease ${index * 0.04}s both`,
                 }}
               >
-                <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#F3EEE3] text-[11px] font-semibold text-[#A7864C]">
+                <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#F3EEE3] text-[12px] font-semibold text-[#836526]">
                   {String(question.number ?? index + 1).padStart(2, "0")}
                 </span>
 
@@ -191,7 +191,7 @@ export default function QuestionsPage({
                   {question.text}
                 </span>
 
-                <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#F7F2E8] text-[11px] text-[#77766E] transition group-hover:translate-x-1 group-hover:bg-[#E6EEE7] group-hover:text-[#174735]">
+                <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#F7F2E8] text-[12px] text-[#68675F] transition group-hover:translate-x-1 group-hover:bg-[#E6EEE7] group-hover:text-[#174735]">
                   <i className="fa-solid fa-arrow-right" />
                 </span>
               </button>
@@ -208,7 +208,7 @@ export default function QuestionsPage({
             No questions yet.
           </h3>
 
-          <p className="mx-auto mt-2 max-w-[240px] text-[12px] leading-relaxed text-[#77766E]">
+          <p className="mx-auto mt-2 max-w-[240px] text-[12px] leading-relaxed text-[#68675F]">
             We're still preparing questions for this situation. Please
             check back soon.
           </p>
@@ -219,7 +219,7 @@ export default function QuestionsPage({
       <div className="hh-note mx-[22px] mt-7 flex items-start gap-3 rounded-[18px] bg-[#E6EEE7] p-4">
         <i className="fa-solid fa-heart mt-1 text-[14px] text-[#416C4B]" />
 
-        <p className="text-[11.5px] leading-[1.65] text-[#416C4B]">
+        <p className="text-[12px] leading-[1.65] text-[#416C4B]">
           Tap the question that feels closest to your heart. There's no
           rush, and no wrong answer.
         </p>

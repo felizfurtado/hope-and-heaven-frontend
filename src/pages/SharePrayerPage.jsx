@@ -79,7 +79,7 @@ export default function SharePrayerPage({ onNavigate }) {
             placeholder="What would you like us to pray for?"
             className="w-full resize-none rounded-[20px] border border-[#EAE3D5] bg-[#FFFCF5] p-4 font-reading text-[16px] leading-[1.7] text-[#263F32] focus:border-[#174735] focus:outline-none"
           />
-          <p className="mt-1 text-right text-[11px] text-[#8A897E]">
+          <p className="mt-1 text-right text-[12px] text-[#68675F]">
             {text.length} / {MAX}
           </p>
 
@@ -88,7 +88,7 @@ export default function SharePrayerPage({ onNavigate }) {
               <span className="block text-[13px] font-semibold text-[#174735]">
                 Post anonymously
               </span>
-              <span className="mt-1 block text-[11.5px] text-[#77766E]">
+              <span className="mt-1 block text-[12px] text-[#68675F]">
                 Others will see "Someone" instead of your name.
               </span>
             </span>
@@ -105,7 +105,7 @@ export default function SharePrayerPage({ onNavigate }) {
             />
           </label>
 
-          <p className="mt-4 text-center text-[12px] leading-[1.6] text-[#77766E]">
+          <p className="mt-4 text-center text-[12px] leading-[1.6] text-[#68675F]">
             Every request is gently reviewed before it appears, to keep this a
             safe place for everyone.
           </p>
