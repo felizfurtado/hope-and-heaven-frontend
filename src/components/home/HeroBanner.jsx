@@ -9,7 +9,7 @@ export default function HeroBanner() {
         <div
   className="absolute inset-0 animate-[drift_24s_ease-in-out_infinite_alternate] bg-cover"
   style={{
-    backgroundImage: `url('${import.meta.env.BASE_URL}home-banner.png')`,
+    backgroundImage: `url('${import.meta.env.BASE_URL}home-banner.webp')`,
     backgroundPosition: "right",
   }}
 />
