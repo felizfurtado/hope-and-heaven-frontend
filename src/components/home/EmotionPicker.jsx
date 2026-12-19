@@ -43,47 +43,35 @@ export default function EmotionPicker({ onSeeAll, onSelect }) {
   }, []);
 
   return (
-    <section className="px-[22px] pt-6">
-      <div className="mb-4 flex items-center justify-between">
-        <div>
-          <h3 className="font-serif text-[21px] font-medium text-[#1D211D]">
-            Choose what you feel
-          </h3>
-
-          <p className="mt-1 text-[12px] text-[#77766E]">
-            It's okay to feel what you feel.
-          </p>
-        </div>
-
+    <section className="px-5 pt-6">
+      <div className="mb-3 flex items-baseline justify-between">
+        <p className="text-[16px] font-semibold text-[#14251C]">
+          How is your heart today?
+        </p>
         <button
           type="button"
           onClick={onSeeAll}
-          className="flex items-center gap-1 text-[12px] font-semibold text-[#174735]"
+          className="bg-transparent py-1 text-[13px] font-semibold !text-[#174735]"
         >
           See all
-          <i className="fa-solid fa-arrow-right text-[10px]" />
         </button>
       </div>
 
       {loading && (
-        <div className="hh-emo-grid grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-2.5">
           {[1, 2, 3, 4, 5, 6].map((item) => (
-            <div
-              key={item}
-              className="h-[105px] animate-pulse rounded-[18px] bg-[#EAE3D5]"
-            />
+            <div key={item} className="h-[92px] animate-pulse rounded-[22px] bg-[#EDE6D8]" />
           ))}
         </div>
       )}
 
       {!loading && error && (
-        <div className="rounded-[18px] border border-[#EAE3D5] bg-[#FFFCF5] p-4 text-center">
-          <p className="text-sm text-[#77766E]">{error}</p>
-
+        <div className="rounded-[22px] bg-white p-4 text-center">
+          <p className="text-sm text-[#68675F]">{error}</p>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-2 text-sm font-semibold text-[#174735]"
+            className="mt-2 bg-transparent text-sm font-semibold !text-[#174735]"
           >
             Try again
           </button>
@@ -91,7 +79,7 @@ export default function EmotionPicker({ onSeeAll, onSelect }) {
       )}
 
       {!loading && !error && feelings.length > 0 && (
-        <div className="hh-emo-grid grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-2.5">
           {feelings.map((feeling) => {
             const style = emotionStyles[feeling.name] || {
               icon: "fa-solid fa-leaf",
@@ -103,15 +91,12 @@ export default function EmotionPicker({ onSeeAll, onSelect }) {
                 key={feeling.id}
                 type="button"
                 onClick={() => onSelect?.(feeling)}
-                className="flex min-h-[105px] flex-col items-center justify-center gap-2 rounded-[18px] border border-[#EAE3D5] bg-[#FFFCF5] px-2 py-3 transition-all duration-200 hover:-translate-y-1 hover:shadow-sm active:scale-95"
+                className={`flex h-[92px] flex-col items-start justify-between rounded-[22px] p-3 text-left transition duration-200 hover:-translate-y-0.5 active:scale-95 ${style.color}`}
               >
-                <div
-                  className={`grid h-[42px] w-[42px] place-items-center rounded-[14px] text-[18px] ${style.color}`}
-                >
-                  <i className={style.icon} />
-                </div>
-
-                <span className="text-center text-[11.5px] font-medium leading-tight text-[#1D211D]">
+                <span className={`grid h-8 w-8 place-items-center rounded-full bg-white/70 text-[15px] ${style.color.split(" ").find((c) => c.startsWith("text-"))}`}>
+                  <i className={style.icon} aria-hidden="true" />
+                </span>
+                <span className="text-[12px] font-semibold leading-tight text-[#14251C]">
                   {feeling.name}
                 </span>
               </button>
@@ -121,7 +106,7 @@ export default function EmotionPicker({ onSeeAll, onSelect }) {
       )}
 
       {!loading && !error && feelings.length === 0 && (
-        <p className="py-5 text-center text-sm text-[#77766E]">
+        <p className="py-5 text-center text-sm text-[#68675F]">
           No feelings available right now.
         </p>
       )}

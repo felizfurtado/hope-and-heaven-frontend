@@ -2,16 +2,14 @@ import { useEffect, useState } from "react";
 import { apiFetch } from "../../services/api";
 
 export default function VerseCard({ verse, loading, onToast, onSavedChange }) {
-  const [saved, setSaved] = useState(false);
+  const [savedId, setSavedId] = useState(null);
+  const saved = Boolean(verse?.id) && savedId === verse.id;
   const [saving, setSaving] = useState(false);
   const [checkingSaved, setCheckingSaved] = useState(false);
 
   // Check whether this verse is already saved
   useEffect(() => {
-    if (!verse?.id || loading) {
-      setSaved(false);
-      return;
-    }
+    if (!verse?.id || loading) return;
 
     const controller = new AbortController();
 
@@ -30,14 +28,13 @@ export default function VerseCard({ verse, loading, onToast, onSavedChange }) {
 
         const data = await response.json();
 
-        setSaved(
+        const found =
           Array.isArray(data) &&
-          data.some((item) => item.verse_id === verse.id)
-        );
+          data.some((item) => item.verse_id === verse.id);
+        setSavedId(found ? verse.id : null);
       } catch (error) {
         if (error.name !== "AbortError") {
           console.error("Check saved verse error:", error);
-          setSaved(false);
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -85,7 +82,7 @@ export default function VerseCard({ verse, loading, onToast, onSavedChange }) {
       }
 
       const nextState = !saved;
-      setSaved(nextState);
+      setSavedId(nextState ? verse.id : null);
 
       // Let the parent (Home) refresh its saved-verse counter
       onSavedChange?.(nextState);
@@ -107,7 +104,7 @@ export default function VerseCard({ verse, loading, onToast, onSavedChange }) {
   const handleShare = async () => {
     if (!verse) return;
 
-    const text = `${verse.text} — ${verse.reference}`;
+    const text = `${verse.text} — ${verse.reference}\n\nHope & Heaven`;
 
     if (navigator.share) {
       try {
@@ -127,73 +124,57 @@ export default function VerseCard({ verse, loading, onToast, onSavedChange }) {
     }
   };
 
+  const action =
+    "inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-semibold backdrop-blur-md transition active:scale-95 disabled:opacity-50";
+
   return (
-    <section className="mx-[22px] mt-4 rounded-[20px] border border-[#EAE3D5] bg-[#FFFCF5] p-[18px]">
+    <section
+      className="relative mx-4 mt-6 flex min-h-[390px] flex-col justify-between overflow-hidden rounded-[30px] bg-[#1D3A2C] bg-cover p-5 text-white shadow-[0_18px_36px_-18px_rgba(20,54,39,0.55)]"
+      style={{
+        backgroundImage: `linear-gradient(to bottom, rgba(10,30,21,0.15) 25%, rgba(10,30,21,0.92) 88%), url('${import.meta.env.BASE_URL}home-banner.webp')`,
+        backgroundPosition: "90% 30%",
+      }}
+    >
+      <span className="self-start rounded-full bg-black/30 px-3 py-1.5 text-[12px] font-semibold backdrop-blur-md">
+        Verse of the day
+      </span>
 
-      {/* Heading */}
-      <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[1.4px] text-[#174735]">
-        <i className="fa-solid fa-book-bible text-[12px]" />
-        Verse of the Day
-      </div>
+      <div className="pt-40">
+        <blockquote className="font-serif text-[21px] leading-[1.45] [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
+          {loading
+            ? "Finding a verse for you..."
+            : verse
+              ? verse.text
+              : "Unable to load the verse. Please try again later."}
+        </blockquote>
 
-      {/* Verse */}
-      <blockquote className="my-3 font-serif text-[19px] leading-[1.45] text-[#1D211D]">
-        {loading ? (
-          <span className="text-[15px] text-[#77766E]">
-            Finding a verse for you...
-          </span>
-        ) : verse ? (
-          verse.text
-        ) : (
-          <span className="text-[15px] text-[#77766E]">
-            Unable to load verse. Please try again later.
-          </span>
+        {verse && !loading && (
+          <cite className="mt-2 block text-[13px] font-medium not-italic text-[#F0D9A4]">
+            {verse.reference}
+          </cite>
         )}
-      </blockquote>
 
-      {/* Reference */}
-      {verse && !loading && (
-        <cite className="text-[12.5px] not-italic text-[#77766E]">
-          {verse.reference}
-        </cite>
-      )}
-
-      {/* Actions */}
-      <div className="mt-4 flex gap-2">
-
-        {/* Save */}
-        <button
-          type="button"
-          onClick={handleSave}
-          disabled={!verse || loading || saving || checkingSaved}
-          className={`inline-flex items-center gap-2 rounded-full border px-[14px] py-[9px] text-[12.5px] font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 ${
-            saved
-              ? "border-[#174735] bg-[#174735] !text-white"
-              : "border-[#EAE3D5] bg-[#F7F2E8] text-[#1D211D] hover:border-[#174735]"
-          }`}
-        >
-          <i
-            className={`fa-bookmark ${
-              saved ? "fa-solid !text-white" : "fa-regular"
-            }`}
-          />
-
-          <span className={saved ? "!text-white" : "text-[#1D211D]"}>
+        <div className="mt-4 flex gap-2">
+          <button
+            type="button"
+            onClick={handleSave}
+            disabled={!verse || loading || saving || checkingSaved}
+            aria-pressed={saved}
+            className={`${action} ${saved ? "bg-white !text-[#174735]" : "bg-white/20 !text-white"}`}
+          >
+            <i className={`${saved ? "fa-solid" : "fa-regular"} fa-bookmark`} aria-hidden="true" />
             {saving ? "Saving..." : saved ? "Saved" : "Save"}
-          </span>
-        </button>
-
-        {/* Share */}
-        <button
-          type="button"
-          onClick={handleShare}
-          disabled={!verse || loading}
-          className="inline-flex items-center gap-2 rounded-full border border-[#EAE3D5] bg-[#F7F2E8] px-[14px] py-[9px] text-[12.5px] font-medium text-[#1D211D] transition-all duration-200 hover:border-[#174735] active:border-[#174735] active:bg-[#174735] active:!text-white disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          <i className="fa-solid fa-share-nodes active:!text-white" />
-          Share
-        </button>
-
+          </button>
+          <button
+            type="button"
+            onClick={handleShare}
+            disabled={!verse || loading}
+            className={`${action} bg-white/20 !text-white`}
+          >
+            <i className="fa-solid fa-share-nodes" aria-hidden="true" />
+            Share
+          </button>
+        </div>
       </div>
     </section>
   );

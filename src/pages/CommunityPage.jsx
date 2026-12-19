@@ -85,7 +85,7 @@ export default function CommunityPage({ onNavigate }) {
         <button
           type="button"
           onClick={() => onNavigate("prayers")}
-          className="flex w-full items-center gap-4 rounded-[22px] border border-[#EAE3D5] bg-[#FFFCF5] p-5 text-left active:scale-95"
+          className="flex w-full items-center gap-4 rounded-[22px] border border-[#EAE3D5] bg-[#FFFCF5] p-5 text-left transition duration-150 active:scale-[0.98] active:bg-[#F3F7F3]"
         >
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[15px] bg-[#E6EEE7] text-[20px] text-[#174735]">
             <i className="fa-solid fa-hands-praying" aria-hidden="true" />

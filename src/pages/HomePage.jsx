@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 
 import Header from "../components/layout/Header";
-import HeroBanner from "../components/home/HeroBanner";
 import EmotionPicker from "../components/home/EmotionPicker";
 import VerseCard from "../components/home/VerseCard";
 import QuickActions from "../components/home/QuickActions";
@@ -51,28 +50,28 @@ export default function HomePage({ user, onNavigate }) {
     return () => controller.abort();
   }, []);
 
-  // Fetch saved verse count
-  const fetchSavedCount = async () => {
-    try {
-      if (!localStorage.getItem("access")) return;
-
-      // apiFetch adds the token and refreshes it if it has expired
-      const response = await apiFetch("saved-verses/");
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch saved verses");
-      }
-
-      const data = await response.json();
-      setSavedCount(data.length);
-    } catch (error) {
-      console.error("Saved count error:", error);
-    }
-  };
+  // Saved count (verses and passages). Bumped after saving or removing.
+  const [savedVersion, setSavedVersion] = useState(0);
 
   useEffect(() => {
-    fetchSavedCount();
-  }, []);
+    if (!localStorage.getItem("access")) return;
+    let cancelled = false;
+
+    const count = (path) =>
+      apiFetch(path).then((response) =>
+        response.ok ? response.json() : Promise.reject(new Error(path))
+      );
+
+    Promise.all([count("saved-verses/"), count("saved-passages/")])
+      .then(([verses, passages]) => {
+        if (!cancelled) setSavedCount(verses.length + passages.length);
+      })
+      .catch((error) => console.error("Saved count error:", error));
+
+    return () => {
+      cancelled = true;
+    };
+  }, [savedVersion]);
 
   // Toast
   useEffect(() => {
@@ -117,60 +116,46 @@ export default function HomePage({ user, onNavigate }) {
       <Header onNavigate={onNavigate} />
 
       {/* Greeting */}
-      <div className="hh-greeting reveal flex items-end justify-between gap-4 px-[22px] pb-4 [animation-delay:150ms]">
-        <div>
-          <small className="mb-[2px] block text-[12px] text-[#77766E]">
-            {dateLine}
-          </small>
+      <div className="px-5 pt-1 animate-[rise_0.5s_ease_both]">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[13px] font-medium text-[#836526]">{dateLine}</p>
 
-          <h2 className="font-serif text-[23px] font-medium tracking-[-0.3px] text-[#1D211D]">
-            {greeting}, {firstName}
-          </h2>
+          {/* Saved shortcut */}
+          <button
+            type="button"
+            onClick={() => onNavigate?.("saved")}
+            aria-label={`Saved, ${savedCount} ${savedCount === 1 ? "item" : "items"}`}
+            className="flex shrink-0 items-center gap-2 rounded-full border border-[#EAE3D5] bg-white px-3.5 py-2 !text-[#14251C] active:scale-95"
+          >
+            <i className="fa-solid fa-bookmark text-[13px] text-[#B68C52]" aria-hidden="true" />
+            <span className="text-[13px] font-semibold">Saved {savedCount}</span>
+          </button>
         </div>
-
-        {/* Saved verses shortcut */}
-        <button
-          type="button"
-          onClick={() => onNavigate?.("saved")}
-          className="flex shrink-0 items-center gap-[7px] rounded-full border border-[#EAE3D5] bg-[#FFFCF5] px-[13px] py-[8px] text-[12px] transition hover:border-[#174735] hover:shadow-sm"
-        >
-          <i className="fa-solid fa-bookmark text-[12px] text-[#B68C52]" />
-
-          <span className="font-medium text-[#77766E]">
-            Saved
-          </span>
-
-          <span className="font-semibold text-[#1D211D]">
-            {savedCount} {savedCount === 1 ? "verse" : "verses"}
-          </span>
-        </button>
+        <h1 className="mt-2 text-[28px] font-medium leading-[1.15] tracking-[-0.5px] text-[#14251C]">
+          {greeting}, {firstName}
+        </h1>
       </div>
 
-      {/* Hero */}
-      <HeroBanner />
-
-      {/* Emotion selection */}
-      <div className="hh-emotions reveal [animation-delay:450ms]">
+      {/* The main action comes first */}
+      <div className="animate-[rise_0.5s_0.05s_ease_both]">
         <EmotionPicker
-  onSeeAll={() => onNavigate?.("explore")}
-  onSelect={(feeling) => onNavigate?.("subtopics", feeling)}
-/>
+          onSeeAll={() => onNavigate?.("explore")}
+          onSelect={(feeling) => onNavigate?.("subtopics", feeling)}
+        />
       </div>
 
-      {/* Verse of the day */}
-      <div className="hh-verse reveal [animation-delay:600ms]">
+      <div className="animate-[rise_0.5s_0.1s_ease_both]">
         <VerseCard
           verse={dailyVerse}
           loading={verseLoading}
           onToast={showToast}
-          onSavedChange={fetchSavedCount}
+          onSavedChange={() => setSavedVersion((n) => n + 1)}
         />
       </div>
 
-      {/* Quick actions */}
-      <div className="hh-quick reveal [animation-delay:600ms]">
+      <div className="animate-[rise_0.5s_0.15s_ease_both]">
         <QuickActions
-          onSaved={() => onNavigate?.("saved")}
+          onPray={() => onNavigate?.("prayers")}
         />
       </div>
 

@@ -47,7 +47,13 @@ h1, h2, h3, .font-serif {
 button,
 input {
   font: inherit;
-  color: inherit;
+}
+
+@layer base {
+  button,
+  input {
+    color: inherit;
+  }
 }
 
 button {
@@ -158,5 +164,12 @@ input:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Buttons shrink and return smoothly when tapped. */
+@layer base {
+  button {
+    transition: transform 0.15s ease, background-color 0.15s ease;
   }
 }

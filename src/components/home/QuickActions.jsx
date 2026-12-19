@@ -1,42 +1,19 @@
-export default function QuickActions({ onSaved }) {
+export default function QuickActions({ onPray }) {
   return (
-    <section className="mx-[22px] mt-4 grid grid-cols-2 gap-[10px]">
+    <section className="mx-4 mt-3 pb-2">
       <button
         type="button"
-        onClick={onSaved}
-        className="flex items-center gap-3 rounded-2xl border border-[#EAE3D5] bg-[#FFFCF5] p-[14px] text-left transition hover:-translate-y-[2px] hover:shadow-[0_8px_16px_rgba(35,50,37,0.08)]"
+        onClick={onPray}
+        className="flex w-full items-center gap-4 rounded-[26px] bg-[#174735] p-4 text-left !text-white transition duration-200 active:scale-[0.98]"
       >
-        <div className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-xl bg-[#E6EEE7] text-[16px] text-[#174735]">
-          <i className="fa-solid fa-hands-praying" />
-        </div>
-
-        <div>
-          <b className="block text-[13px] font-semibold text-[#1D211D]">
-            Saved Verses
-          </b>
-          <small className="text-[11px] text-[#77766E]">
-            Your favourite scriptures
-          </small>
-        </div>
-      </button>
-
-      <button
-        type="button"
-        disabled
-        className="flex items-center gap-3 rounded-2xl border border-[#EAE3D5] bg-[#FFFCF5] p-[14px] text-left opacity-55 disabled:cursor-not-allowed"
-      >
-        <div className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-xl bg-[#E6EEE7] text-[16px] text-[#174735]">
-          <i className="fa-solid fa-book-bible" />
-        </div>
-
-        <div>
-          <b className="block text-[13px] font-semibold text-[#1D211D]">
-            Asher AI
-          </b>
-          <small className="text-[11px] text-[#77766E]">
-            Coming soon
-          </small>
-        </div>
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/15 text-[18px] text-[#F0D9A4]">
+          <i className="fa-solid fa-hands-praying" aria-hidden="true" />
+        </span>
+        <span className="flex-1">
+          <span className="block text-[15px] font-semibold">Prayer Circle</span>
+          <span className="block text-[12px] text-white/75">Pray with others</span>
+        </span>
+        <i className="fa-solid fa-chevron-right text-[12px] text-white/70" aria-hidden="true" />
       </button>
     </section>
   );

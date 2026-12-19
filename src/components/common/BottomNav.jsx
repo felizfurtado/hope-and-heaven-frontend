@@ -51,7 +51,7 @@ export default function BottomNav({
             className={`hh-nav-item relative flex h-[72px] min-w-[62px] flex-col items-center justify-center gap-[5px] bg-transparent transition-all duration-300 ${
               active
                 ? "text-[#174735] opacity-100"
-                : "text-[#777C75] opacity-70"
+                : "text-[#5F635C]"
             }`}
           >
             {active && (
