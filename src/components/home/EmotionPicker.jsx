@@ -86,23 +86,13 @@ export default function EmotionPicker({ onSeeAll, onSelect }) {
               color: "bg-[#E6EEE7] text-[#416C4B]",
             };
 
-            const slug = feeling.name.toLowerCase().replace(/\s+/g, "-");
-
-            return (
+                        return (
               <button
                 key={feeling.id}
                 type="button"
                 onClick={() => onSelect?.(feeling)}
-                className="relative flex h-[118px] items-end overflow-hidden rounded-[22px] bg-[#2F5143] p-2.5 text-left shadow-[0_10px_20px_-14px_rgba(20,54,39,0.6)] active:scale-95"
+                className="relative flex h-[118px] items-end overflow-hidden rounded-[22px] bg-gradient-to-br from-[#2F5143] to-[#174735] p-2.5 text-left shadow-[0_10px_20px_-14px_rgba(20,54,39,0.6)] active:scale-95"
               >
-                {/* A feeling without a picture keeps the plain green tile. */}
-                <img
-                  src={`${import.meta.env.BASE_URL}feelings/${slug}.webp`}
-                  alt=""
-                  onError={(event) => event.currentTarget.remove()}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-                <span className="absolute inset-0 bg-gradient-to-t from-[#0A1E15]/90 via-[#0A1E15]/25 to-transparent" />
                 <span className="absolute left-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-white/85 text-[13px] text-[#174735]">
                   <i className={style.icon} aria-hidden="true" />
                 </span>

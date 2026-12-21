@@ -45,6 +45,8 @@ function App() {
 
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [mode, setMode] = useState("signin"); // signin | signup
+  const [form, setForm] = useState({ name: "", email: "", password: "" });
 
   // Splash screen: only on the first open of a visit.
   const [showSplash, setShowSplash] = useState(
@@ -83,6 +85,19 @@ function App() {
       window.removeEventListener("auth:expired", expired);
       window.removeEventListener("storage", otherTab);
     };
+  }, []);
+
+  const finishLogin = useCallback((data) => {
+    localStorage.setItem("access", data.access);
+    localStorage.setItem("refresh", data.refresh);
+    localStorage.setItem("user", JSON.stringify(data.user));
+    setUser(data.user);
+    setMessage("");
+    setForm({ name: "", email: "", password: "" });
+    if (fromHash(window.location.hash).page === "login") {
+      window.history.replaceState(null, "", "#/home");
+      setRoute(fromHash("#/home"));
+    }
   }, []);
 
   const showLogin =
@@ -124,17 +139,7 @@ function App() {
               throw new Error(data.error || "Login failed");
             }
 
-            localStorage.setItem("access", data.access);
-            localStorage.setItem("refresh", data.refresh);
-            localStorage.setItem("user", JSON.stringify(data.user));
-
-            setUser(data.user);
-            setMessage("");
-            // Stay on the page they were on; leave the login page itself.
-            if (fromHash(window.location.hash).page === "login") {
-              window.history.replaceState(null, "", "#/home");
-              setRoute(fromHash("#/home"));
-            }
+            finishLogin(data);
           } catch (error) {
             setMessage(error.message || "Something went wrong.");
           } finally {
@@ -161,7 +166,43 @@ function App() {
     }, 200);
 
     return () => clearInterval(timer);
-  }, [showLogin]);
+  }, [showLogin, finishLogin]);
+
+  const handleEmailSubmit = async (event) => {
+    event.preventDefault();
+    if (loading) return;
+    setLoading(true);
+    setMessage("");
+
+    try {
+      const result = await fetch(
+        apiUrl(mode === "signup" ? "auth/register/" : "auth/login/"),
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(form),
+        }
+      );
+      const data = await result.json().catch(() => ({}));
+      if (!result.ok) {
+        throw new Error(
+          data.error ||
+            (result.status === 429
+              ? "Too many attempts. Please wait a moment."
+              : "Something went wrong.")
+        );
+      }
+      finishLogin(data);
+    } catch (error) {
+      setMessage(
+        error instanceof TypeError
+          ? "Can't reach the server. Please try again."
+          : error.message
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // Go to a page. Going to the page we came from is a real "back".
   const handleNavigate = (page, data = null) => {
@@ -202,60 +243,122 @@ function App() {
     setRoute(fromHash("#/home"));
   };
 
-  // Google sign-in screen
-  const renderLogin = () => (
-    <div className="flex min-h-screen items-center justify-center bg-[#F7F2E8] px-5">
-      <div className="w-full max-w-[380px] rounded-3xl border border-[#EAE3D5] bg-[#FFFCF5] p-8 text-center shadow-sm">
-        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E6EEE7]">
-          <i className="fa-solid fa-cross text-2xl text-[#174735]" />
-        </div>
+  // Sign-in screen
+  const renderLogin = () => {
+    const signup = mode === "signup";
+    const input =
+      "h-12 w-full rounded-[14px] border border-[#EAE3D5] bg-white px-4 text-[14px] text-[#1D211D] outline-none focus:border-[#174735]";
 
-        <h1 className="font-serif text-4xl font-bold text-[#174735]">
-          Hope &amp; Heaven
-        </h1>
-        <p className="mt-1 text-[12px] font-semibold uppercase tracking-[3px] text-[#836526]">
-          By Asher
-        </p>
-
-        <p className="mt-2 text-sm text-[#68675F]">
-          You are never alone.
-        </p>
-
-        <div className="my-8">
-          <p className="font-serif text-xl text-[#1D211D]">
-            Welcome home.
-          </p>
-
-          <p className="mt-2 text-sm text-[#68675F]">
-            Continue your journey with God.
-          </p>
-        </div>
-
-        <div
-          id="google-button"
-          className="flex min-h-10 justify-center"
-        />
-
-        <p role="status" className="mt-4 text-xs text-[#68675F]">
-          {loading ? "Please wait..." : message}
-        </p>
-
-        <button
-          type="button"
-          onClick={() => handleNavigate("explore")}
-          className="mt-3 bg-transparent text-[13px] font-semibold underline !text-[#174735]"
+    return (
+      <main className="mx-auto min-h-screen w-full max-w-[430px] bg-[#F7F2E8] pb-10 min-[600px]:my-5 min-[600px]:min-h-[850px] min-[600px]:rounded-[25px] min-[600px]:shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
+        {/* Hero */}
+        <section
+          className="relative overflow-hidden bg-[#174735] bg-cover bg-center px-6 pb-16 pt-14 text-center min-[600px]:rounded-t-[25px]"
+          style={{
+            backgroundImage: `linear-gradient(to bottom, rgba(10,30,21,0.72), rgba(23,71,53,0.92)), url('${import.meta.env.BASE_URL}community-banner.webp')`,
+          }}
         >
-          Read without signing in
-        </button>
+          <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-full bg-white/15 text-[26px] text-[#E9D6AD] backdrop-blur">
+            <i className="fa-solid fa-cross" aria-hidden="true" />
+          </div>
+          <h1 className="font-serif text-[38px] font-semibold leading-[1.1] text-[#FFFCF5]">
+            Hope &amp; Heaven
+          </h1>
+          <p className="mt-2 text-[11px] font-semibold uppercase tracking-[3px] text-[#E9D6AD]">
+            By Asher
+          </p>
+          <div className="mx-auto my-4 h-[2px] w-[34px] rounded-full bg-[#D8AD55]" />
+          <p className="font-serif text-[19px] italic text-white/95">
+            You are never alone.
+          </p>
+        </section>
 
-        <p className="mt-5 text-xs leading-relaxed text-[#68675F]">
-          By signing in you accept our{" "}
-          <a href="#/terms" className="underline">Terms</a> and{" "}
-          <a href="#/privacy" className="underline">Privacy Policy</a>.
-        </p>
-      </div>
-    </div>
-  );
+        {/* Form card */}
+        <section className="relative -mt-8 px-5">
+          <div className="rounded-[26px] border border-[#EAE3D5] bg-[#FFFCF5] p-6 shadow-[0_14px_30px_-18px_rgba(23,71,53,0.45)]">
+            <h2 className="text-center font-serif text-[22px] font-semibold text-[#174735]">
+              {signup ? "Create your account" : "Welcome home"}
+            </h2>
+            <p className="mt-1 text-center text-[13px] text-[#68675F]">
+              {signup ? "Begin your journey with God." : "Continue your journey with God."}
+            </p>
+
+            <form onSubmit={handleEmailSubmit} className="mt-5 space-y-3">
+              {signup && (
+                <input
+                  type="text"
+                  autoComplete="name"
+                  placeholder="Your name"
+                  aria-label="Your name"
+                  maxLength={60}
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className={input}
+                />
+              )}
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="Email"
+                aria-label="Email"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                className={input}
+              />
+              <input
+                type="password"
+                required
+                autoComplete={signup ? "new-password" : "current-password"}
+                placeholder={signup ? "Password (8+ characters)" : "Password"}
+                aria-label="Password"
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                className={input}
+              />
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="h-12 w-full rounded-full bg-[#174735] text-[14px] font-semibold !text-white active:scale-[0.98] disabled:opacity-60"
+              >
+                {loading ? "Please wait..." : signup ? "Create account" : "Sign in"}
+              </button>
+            </form>
+
+            <p role="status" className="mt-3 min-h-[18px] text-center text-[12.5px] text-[#9A3B2E]">
+              {message}
+            </p>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMode(signup ? "signin" : "signup");
+                setMessage("");
+              }}
+              className="mt-1 block w-full bg-transparent text-center text-[13px] font-semibold !text-[#174735]"
+            >
+              {signup ? "Already have an account? Sign in" : "New here? Create an account"}
+            </button>
+
+            <div className="my-5 flex items-center gap-3 text-[11px] uppercase tracking-[2px] text-[#9B9686]">
+              <span className="h-px flex-1 bg-[#EAE3D5]" />
+              or
+              <span className="h-px flex-1 bg-[#EAE3D5]" />
+            </div>
+
+            <div id="google-button" className="flex min-h-10 justify-center" />
+
+            <p className="mt-5 text-center text-xs leading-relaxed text-[#68675F]">
+              By continuing you accept our{" "}
+              <a href="#/terms" className="underline">Terms</a> and{" "}
+              <a href="#/privacy" className="underline">Privacy Policy</a>.
+            </p>
+          </div>
+        </section>
+      </main>
+    );
+  };
 
   // Render current page
   const renderPage = () => {

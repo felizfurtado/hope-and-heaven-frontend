@@ -3,9 +3,9 @@ import Header from "../components/layout/Header";
 import BottomNav from "../components/common/BottomNav";
 
 const SPACES = [
+  ["saint-stories", "fa-book-open", "Saint Stories", "Lives of people who kept trusting God."],
   ["prayers", "fa-hands-praying", "Prayer Circle", "Share a prayer request or pray for others."],
   ["stories", "fa-seedling", "Stories of Hope", "Read and share how God met people in hard seasons."],
-  ["saint-stories", "fa-book-open", "Saint Stories", "Lives of people who kept trusting God."],
 ];
 
 export default function CommunityPage({ onNavigate }) {

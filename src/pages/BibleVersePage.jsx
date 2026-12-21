@@ -530,21 +530,36 @@ export default function BibleVersePage({
         )}
 
         {/* Finish */}
-        <section className="px-[22px] pt-8">
-          <p className="text-center font-serif text-[20px] italic text-[#174735]">
-            Carry His peace with you.
-          </p>
-          <p className="mt-2 text-center text-[12px] text-[#68675F]">
-            You can return to this moment whenever you need it.
-          </p>
+        <section className="px-[22px] pt-10">
+          <div className="rounded-[26px] border border-[#EAE3D5] bg-gradient-to-b from-[#FFFCF5] to-[#F0E8D9] px-6 py-8 text-center">
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#E6EEE7] text-[22px] text-[#174735]">
+              <i className="fa-solid fa-dove" aria-hidden="true" />
+            </span>
+            <p className="mt-4 font-serif text-[24px] italic leading-snug text-[#174735]">
+              Go in peace.
+            </p>
+            <div className="mx-auto my-3 h-[2px] w-[34px] rounded-full bg-[#D8AD55]" />
+            <p className="text-[13px] leading-[1.7] text-[#68675F]">
+              Carry these words with you today. You can come back to this
+              moment whenever you need it.
+            </p>
 
-          <button
-            onClick={() => onNavigate?.("explore")}
-            className="mt-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#174735] text-[13px] font-semibold !text-white"
-          >
-            Finish reflection
-            <i className="fa-solid fa-arrow-right text-[12px]" />
-          </button>
+            <button
+              type="button"
+              onClick={() => onNavigate?.(user ? "home" : "explore")}
+              className="mt-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#174735] text-[14px] font-semibold !text-white shadow-[0_10px_20px_-12px_rgba(23,71,53,0.8)] active:scale-[0.98]"
+            >
+              <i className="fa-solid fa-hands-praying text-[13px]" aria-hidden="true" />
+              Amen
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate?.("explore")}
+              className="mt-3 bg-transparent text-[13px] font-semibold !text-[#174735]"
+            >
+              Explore other feelings
+            </button>
+          </div>
         </section>
 
       <BottomNav activePage="explore" onNavigate={onNavigate} />

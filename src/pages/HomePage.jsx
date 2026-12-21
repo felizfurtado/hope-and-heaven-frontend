@@ -136,15 +136,7 @@ export default function HomePage({ user, onNavigate }) {
         </h1>
       </div>
 
-      {/* The main action comes first */}
       <div className="animate-[rise_0.5s_0.05s_ease_both]">
-        <EmotionPicker
-          onSeeAll={() => onNavigate?.("explore")}
-          onSelect={(feeling) => onNavigate?.("subtopics", feeling)}
-        />
-      </div>
-
-      <div className="animate-[rise_0.5s_0.1s_ease_both]">
         <VerseCard
           verse={dailyVerse}
           loading={verseLoading}
@@ -153,9 +145,18 @@ export default function HomePage({ user, onNavigate }) {
         />
       </div>
 
+      {/* Feelings */}
+      <div className="animate-[rise_0.5s_0.1s_ease_both]">
+        <EmotionPicker
+          onSeeAll={() => onNavigate?.("explore")}
+          onSelect={(feeling) => onNavigate?.("subtopics", feeling)}
+        />
+      </div>
+
       <div className="animate-[rise_0.5s_0.15s_ease_both]">
         <QuickActions
           onPray={() => onNavigate?.("prayers")}
+          onSaints={() => onNavigate?.("saint-stories")}
         />
       </div>
 
