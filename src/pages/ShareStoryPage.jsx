@@ -1,21 +1,13 @@
 import { useEffect, useState } from "react";
-import CategoryChips from "../components/community/CategoryChips";
-import PrayerLayout from "../components/prayer/PrayerLayout";
-import {
-  SAINTS,
-  createSaintStory,
-  createStory,
-  saintImage,
-} from "../services/community";
-
-const FIELD =
-  "w-full rounded-[18px] border border-[#EAE3D5] bg-[#FFFCF5] p-4 text-[16px] font-normal text-[#263F32] focus:border-[#174735] focus:outline-none";
+import CategoryPick from "../ui/CategoryPick";
+import { Btn, Head } from "../ui/ui";
+import { SAINTS, createSaintStory, createStory, saintImage } from "../services/community";
 
 const EMPTY = {
   title: "",
   text: "",
   category: "other",
-  is_anonymous: false,
+  is_anonymous: true,
   saint_name: "",
   saint_slug: "",
 };
@@ -95,126 +87,41 @@ export default function ShareStoryPage({ kind, onNavigate }) {
     }));
 
   return (
-    <PrayerLayout
-      eyebrow={saint ? "Saint Stories" : "Stories of Hope"}
-      title={saint ? "Add a saint story" : "Share your story"}
-      onBack={() => onNavigate(back)}
-      backLabel="Back to stories"
-      onNavigate={onNavigate}
-    >
-      <form onSubmit={submit} className="space-y-4 px-[22px]">
+    <>
+      <Head title={saint ? "Add a saint story" : "Share your story"} back={`/${back}`} />
+      <form className="body" onSubmit={submit} noValidate style={{ gap: 24 }}>
+        <h2 className="title">{saint ? "Tell their story" : "How did God bring you through?"}</h2>
         {saint && (
           <>
-            <label className="block text-[13px] font-semibold text-[#174735]">
-              Portrait (optional)
-              <span className="mt-2 flex items-center gap-3">
-                {form.saint_slug && (
-                  <img
-                    src={saintImage(form.saint_slug)}
-                    alt=""
-                    className="h-16 w-12 rounded-[8px] object-cover"
-                  />
-                )}
-                <select
-                  value={form.saint_slug}
-                  onChange={(e) => pickSaint(e.target.value)}
-                  className={FIELD}
-                >
-                  <option value="">No picture</option>
-                  {SAINTS.map((slug) => (
-                    <option key={slug} value={slug}>
-                      {nameFrom(slug)}
-                    </option>
-                  ))}
-                </select>
-              </span>
-            </label>
-            <label className="block text-[13px] font-semibold text-[#174735]">
-              Saint's name
-              <input
-                value={form.saint_name}
-                onChange={(e) => set("saint_name", e.target.value)}
-                maxLength={80}
-                className={`${FIELD} mt-2`}
-              />
-            </label>
-          </>
-        )}
-
-        <label className="block text-[13px] font-semibold text-[#174735]">
-          Title
-          <input
-            value={form.title}
-            onChange={(e) => set("title", e.target.value)}
-            maxLength={120}
-            placeholder="Give your story a title"
-            className={`${FIELD} mt-2 font-serif`}
-          />
-        </label>
-
-        <label className="block text-[13px] font-semibold text-[#174735]">
-          {saint ? "Story" : "Your story"}
-          <textarea
-            value={form.text}
-            onChange={(e) => set("text", e.target.value)}
-            maxLength={max}
-            rows={14}
-            placeholder={
-              saint
-                ? "Write the story here"
-                : "What happened, and where did you find hope?"
-            }
-            className={`${FIELD} mt-2 resize-y font-reading leading-[1.8]`}
-          />
-          <span className="mt-1 block text-right text-[12px] font-normal text-[#68675F]">
-            {form.text.length.toLocaleString()} / {max.toLocaleString()}
-          </span>
-        </label>
-
-        {!saint && (
-          <>
-            <div>
-              <p className="mb-2 text-[13px] font-semibold text-[#174735]">
-                Category
-              </p>
-              <CategoryChips
-                label="Story category"
-                value={form.category}
-                onChange={(value) => set("category", value)}
-              />
+            <div className="field">
+              <label htmlFor="portrait">Portrait (optional)</label>
+              <select id="portrait" className="input" value={form.saint_slug} onChange={(e) => pickSaint(e.target.value)}>
+                <option value="">No picture</option>
+                {SAINTS.map((slug) => <option key={slug} value={slug}>{nameFrom(slug)}</option>)}
+              </select>
+              {form.saint_slug && <img src={saintImage(form.saint_slug)} alt="" style={{ width: 64, height: 84, objectFit: "cover", borderRadius: 12 }} />}
             </div>
-
-            <label className="flex items-center gap-3 rounded-[18px] border border-[#EAE3D5] bg-[#FFFCF5] p-4 text-[13px] text-[#263F32]">
-              <input
-                type="checkbox"
-                checked={form.is_anonymous}
-                onChange={(e) => set("is_anonymous", e.target.checked)}
-                className="h-5 w-5 accent-[#174735]"
-              />
-              Post anonymously. Others will see "Someone".
-            </label>
-
-            <p className="text-center text-[12px] leading-[1.6] text-[#68675F]">
-              Your story appears as soon as you post it. Please leave out other
-              people's private details.
-            </p>
+            <div className="field"><label htmlFor="saint">Saint’s name</label><input id="saint" className="input" maxLength={80} value={form.saint_name} onChange={(e) => set("saint_name", e.target.value)} /></div>
           </>
         )}
-
-        {error && (
-          <p role="alert" className="text-center text-[12.5px] text-[#9A4A3A]">
-            {error}
-          </p>
+        <div className="field"><label htmlFor="title">Title</label><input id="title" className="input" maxLength={120} value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="Give it a short title" /></div>
+        {!saint && (
+          <div className="field"><span className="label">What is it about?</span><CategoryPick label="Story category" value={form.category} onChange={(v) => set("category", v)} /></div>
         )}
-
-        <button
-          type="submit"
-          disabled={!ready || sending}
-          className="flex h-[52px] w-full items-center justify-center rounded-full bg-[#174735] text-[13px] font-semibold !text-white disabled:opacity-50"
-        >
-          {sending ? "Posting..." : "Post story"}
-        </button>
+        <div className="field">
+          <label htmlFor="story">{saint ? "Story" : "Your story"}</label>
+          <textarea id="story" className="input" style={{ minHeight: 210 }} maxLength={max} value={form.text} onChange={(e) => set("text", e.target.value)} placeholder={saint ? "Write the story here" : "What were you going through? What changed?"} />
+          <p className="tiny muted" style={{ textAlign: "right" }}>{form.text.length.toLocaleString()} / {max.toLocaleString()}</p>
+        </div>
+        {!saint && (
+          <label className="line" style={{ minHeight: 44, fontWeight: 500 }}><input type="checkbox" checked={form.is_anonymous} onChange={(e) => set("is_anonymous", e.target.checked)} style={{ width: 24, height: 24, accentColor: "var(--green)" }} />Hide my name</label>
+        )}
+        <div className="stack">
+          {error && <p className="error" role="alert">{error}</p>}
+          <Btn type="submit" disabled={!ready || sending}>{sending ? "Posting…" : "Publish story"}</Btn>
+          {!saint && <p className="small muted center">Your story appears as soon as you post it. Please leave out other people’s private details.</p>}
+        </div>
       </form>
-    </PrayerLayout>
+    </>
   );
 }

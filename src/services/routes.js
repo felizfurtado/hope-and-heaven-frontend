@@ -8,6 +8,9 @@ const PARAMS = {
   "admin-user": ["u"],
   story: ["id"],
   "saint-story": ["id"],
+  saint: ["id"],
+  journey: ["id"],
+  "journey-day": ["id", "day"],
 };
 
 export const toHash = ({ page, params }) => {

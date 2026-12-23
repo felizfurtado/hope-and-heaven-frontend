@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import BottomNav from "../components/common/BottomNav";
-import InnerPageHeader from "../components/layout/InnerPageHeader";
-import UserAvatar from "../components/admin/UserAvatar";
 import { apiFetch } from "../services/api";
-import { formatDate, isRecent, timeAgo } from "../utils/adminFormat";
+import { isRecent, timeAgo } from "../utils/adminFormat";
+import { Icon } from "../ui/Icon";
+import { Badge, Failed, Head, Loading } from "../ui/ui";
 
 const FILTERS = [
   { id: "all", label: "All" },
@@ -76,202 +75,34 @@ export default function AdminPage({ onNavigate }) {
 
   const summary = data?.summary;
 
-  const stats = [
-    { label: "Total users", value: summary?.total },
-    { label: "Active · 7 days", value: summary?.active_last_7_days },
-    { label: "New · 7 days", value: summary?.joined_last_7_days },
-  ];
+  const stats = [["Total", summary?.total], ["Active, 7 days", summary?.active_last_7_days], ["New, 7 days", summary?.joined_last_7_days]];
 
   return (
-    <main className="hh-page hh-admin relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] text-[#1D211D] shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
-      {/* Background glow */}
-      <div className="pointer-events-none absolute -right-[90px] -top-[120px] h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(216,173,85,0.20),transparent_68%)]" />
-
-      <InnerPageHeader
-        onBack={() => onNavigate("profile")}
-        backLabel="Back to profile"
-      />
-
-      {/* Page heading */}
-      <section className="hh-title relative animate-[rise_0.6s_ease_both] px-[22px] pb-5 pt-5">
-        <span className="mb-[10px] block text-[11px] font-semibold uppercase tracking-[2px] text-[#174735]">
-          Admin
-        </span>
-
-        <h1 className="font-serif text-[29px] font-medium leading-[1.2]">
-          Who has <em className="font-normal">signed in.</em>
-        </h1>
-
-        <div className="my-4 h-[2px] w-[34px] rounded-full bg-[#D8AD55]" />
-
-        <p className="max-w-[315px] text-[13.5px] leading-[1.65] text-[#68675F]">
-          Everyone with a Hope &amp; Heaven account, most recent sign-in
-          first. Tap a person for their details.
-        </p>
-      </section>
-
-      {/* Stats */}
-      <div className="grid grid-cols-3 gap-2 px-[22px]">
-        {stats.map((stat) => (
-          <div
-            key={stat.label}
-            className="rounded-[16px] border border-[#EAE3D5] bg-[#FFFCF5] px-3 py-3 text-center"
-          >
-            <p className="font-serif text-[24px] leading-none text-[#174735]">
-              {loading || error ? "–" : stat.value}
-            </p>
-            <p className="mt-2 text-[11px] font-semibold uppercase tracking-[1px] text-[#836526]">
-              {stat.label}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      {/* Search */}
-      <div className="hh-search relative mx-[22px] mt-5">
-        <i className="fa-solid fa-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[14px] text-[#68675F]" />
-
-        <input
-          type="search"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search by name or email..."
-          aria-label="Search users"
-          className="h-[50px] w-full rounded-[16px] border border-[#EAE3D5] bg-[#FFFCF5] pl-[42px] pr-4 text-[14px] outline-none transition placeholder:text-[#9A988E] focus:border-[#174735] focus:ring-[3px] focus:ring-[#174735]/10"
-        />
-      </div>
-
-      {/* Filters */}
-      <div className="flex gap-2 overflow-x-auto px-[22px] pt-4 [scrollbar-width:none]">
-        {FILTERS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setFilter(item.id)}
-            aria-pressed={filter === item.id}
-            className={`shrink-0 rounded-full border px-4 py-[7px] text-[12px] font-semibold transition ${
-              filter === item.id
-                ? "border-[#174735] bg-[#174735] !text-white"
-                : "border-[#EAE3D5] bg-[#FFFCF5] text-[#68675F] hover:border-[#C6BDAA]"
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Loading */}
-      {loading && (
-        <div className="hh-list space-y-3 px-[22px] pt-5">
-          {[1, 2, 3, 4].map((item) => (
-            <div
-              key={item}
-              className="h-[84px] animate-pulse rounded-[19px] border border-[#EAE3D5] bg-[#FFFCF5]"
-            />
-          ))}
+    <>
+      <Head title="Admin" back="/profile" />
+      <div className="body" style={{ gap: 20 }}>
+        <header><h2 className="title">Who has signed in</h2><p className="muted line" style={{ gap: 6, marginTop: 8 }}><Icon name="lock" size={16} />Only admins can see this</p></header>
+        <div className="card green center" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", padding: "18px 8px" }}>
+          {stats.map(([label, value]) => <div key={label}><p className="title" style={{ color: "var(--gold-soft)" }}>{value ?? "–"}</p><p className="tiny">{label}</p></div>)}
         </div>
-      )}
-
-      {/* Error */}
-      {!loading && error && (
-        <div className="px-[22px] pt-5">
-          <div className="rounded-[20px] border border-[#EAE3D5] bg-[#FFFCF5] p-6 text-center">
-            <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-[#E6EEE7] text-[#416C4B]">
-              <i className="fa-solid fa-circle-exclamation text-lg" />
-            </div>
-
-            <p className="text-sm text-[#68675F]">{error}</p>
-
-            <button
-              type="button"
-              onClick={() => setReloadKey((key) => key + 1)}
-              className="mt-4 rounded-full bg-[#174735] px-5 py-2 text-xs font-semibold !text-white transition hover:bg-[#103629]"
-            >
-              Try again
-            </button>
+        <input type="search" className="input" aria-label="Search users" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name or email" />
+        <div className="chips">{FILTERS.map((f) => <button key={f.id} type="button" className="chip" aria-pressed={f.id === filter} onClick={() => setFilter(f.id)}>{f.label}</button>)}</div>
+        {loading && <Loading />}
+        {!loading && error && <Failed text={error} onRetry={() => setReloadKey((k) => k + 1)} />}
+        {!loading && !error && (
+          <div className="rows">
+            {users.slice(0, limit).map((user) => (
+              <button key={user.id} type="button" className="row" onClick={() => onNavigate("admin-user", { userId: user.id })}>
+                <Badge letter={(user.full_name || user.email || "?")[0].toUpperCase()} />
+                <span className="label" style={{ minWidth: 0, overflowWrap: "anywhere" }}><span className="strong">{user.full_name}</span>{user.is_superuser ? " · Admin" : ""}<br /><span className="value">{user.email || "No email"}</span></span>
+                <span className="tiny muted">{timeAgo(user.last_login)}</span>
+              </button>
+            ))}
+            {!users.length && <p className="row muted">No one matches that search.</p>}
           </div>
-        </div>
-      )}
-
-      {/* Users */}
-      {!loading && !error && (
-        <>
-          <div className="hh-count px-[22px] pb-3 pt-5 text-[12px] text-[#68675F]">
-            <strong className="font-semibold text-[#1D211D]">
-              {users.length}
-            </strong>{" "}
-            {users.length === 1 ? "user" : "users"}
-          </div>
-
-          {users.length > 0 ? (
-            <section className="hh-list space-y-3 px-[22px]">
-              {users.slice(0, limit).map((user, index) => (
-                <button
-                  key={user.id}
-                  type="button"
-                  onClick={() => onNavigate("admin-user", { userId: user.id })}
-                  className="group flex w-full items-center gap-3 rounded-[19px] border border-[#EAE3D5] bg-[#FFFCF5] p-4 text-left transition duration-200 hover:-translate-y-[2px] hover:border-[#C6BDAA] hover:shadow-[0_8px_18px_rgba(35,50,37,0.07)] active:scale-[0.99]"
-                  style={{
-                    animation: `rise 0.45s ease ${Math.min(index, 10) * 0.04}s both`,
-                  }}
-                >
-                  <UserAvatar user={user} />
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <h3 className="truncate font-serif text-[15.5px] font-medium text-[#1D211D]">
-                        {user.full_name}
-                      </h3>
-
-                      {user.is_superuser && (
-                        <span className="shrink-0 rounded-full bg-[#E6EEE7] px-2 py-[2px] text-[11px] font-bold uppercase tracking-[1px] text-[#174735]">
-                          Admin
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="truncate text-[12px] text-[#68675F]">
-                      {user.email || "No email"}
-                    </p>
-
-                    <p className="mt-1 text-[12px] text-[#836526]">
-                      <i className="fa-regular fa-clock mr-1" />
-                      {timeAgo(user.last_login)}
-                      <span className="text-[#B7B0A2]">
-                        {" "}
-                        · Joined {formatDate(user.date_joined)}
-                      </span>
-                    </p>
-                  </div>
-
-                  <div className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#F7F2E8] text-[12px] text-[#68675F] transition group-hover:translate-x-1 group-hover:bg-[#E6EEE7] group-hover:text-[#174735]">
-                    <i className="fa-solid fa-arrow-right" />
-                  </div>
-                </button>
-              ))}
-              {users.length > limit && (
-                <button
-                  type="button"
-                  onClick={() => setLimit(limit + 50)}
-                  className="w-full rounded-full border border-[#D8CFBC] bg-[#FFFCF5] py-3 text-[13px] font-semibold !text-[#174735]"
-                >
-                  Show more
-                </button>
-              )}
-            </section>
-          ) : (
-            <div className="mx-[22px] rounded-[20px] border border-dashed border-[#D8CFBC] bg-[#FFFCF5] px-5 py-7 text-center">
-              <i className="fa-solid fa-magnifying-glass mb-3 text-[22px] text-[#174735]" />
-              <p className="font-serif text-[16px]">No user found</p>
-              <small className="mt-1 block text-[12.5px] text-[#68675F]">
-                Try a different search.
-              </small>
-            </div>
-          )}
-        </>
-      )}
-
-      <BottomNav activePage="profile" onNavigate={onNavigate} />
-    </main>
+        )}
+        {!loading && users.length > limit && <button type="button" className="btn mid soft" onClick={() => setLimit(limit + 50)}>Show more</button>}
+      </div>
+    </>
   );
 }

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import BottomNav from "../components/common/BottomNav";
 import InnerPageHeader from "../components/layout/InnerPageHeader";
 import UserAvatar from "../components/admin/UserAvatar";
 import { apiFetch } from "../services/api";
@@ -71,7 +70,7 @@ export default function AdminUserPage({ userId, onNavigate }) {
     : [];
 
   return (
-    <main className="hh-page hh-admin relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] pb-[112px] text-[#1D211D] shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
+    <main className="hh-page hh-admin relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-[#F7F2E8] text-[#1D211D] ">
       {/* Background glow */}
       <div className="pointer-events-none absolute -right-[90px] -top-[120px] h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(216,173,85,0.20),transparent_68%)]" />
 
@@ -257,7 +256,6 @@ export default function AdminUserPage({ userId, onNavigate }) {
         </>
       )}
 
-      <BottomNav activePage="profile" onNavigate={onNavigate} />
     </main>
   );
 }

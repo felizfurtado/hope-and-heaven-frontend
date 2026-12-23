@@ -1,84 +1,30 @@
-import PrayerLayout from "../components/prayer/PrayerLayout";
+import { useState } from "react";
+import { Btn, Card, Head } from "../ui/ui";
 import { ELSEWHERE, orderedHelplines } from "../config/helplines";
 
-export default function PrayerHelpPage({ onNavigate }) {
-  const { likely, groups } = orderedHelplines();
+// Numbers come from config/helplines.js, the one place to edit them.
+export default function PrayerHelpPage({ user, onNavigate }) {
+  const [{ groups }] = useState(orderedHelplines);
+  const [code, setCode] = useState(groups[0].code);
+  const group = groups.find((g) => g.code === code);
 
   return (
-    <PrayerLayout
-      eyebrow="You matter"
-      title="You're not alone. Please reach out to someone now"
-      intro="What you are carrying is heavy, and you don't have to carry it by yourself. If you are in immediate danger, call your emergency number now."
-      onBack={() => onNavigate("prayers")}
-      backLabel="Back to Prayer Circle"
-      onNavigate={onNavigate}
-    >
-      <div className="space-y-3 px-[22px]">
-        {groups.map((group) => (
-          <section
-            key={group.code}
-            className={`rounded-[22px] border bg-[#FFFCF5] p-5 ${
-              group.code === likely ? "border-[#174735]" : "border-[#EAE3D5]"
-            }`}
-          >
-            <h2 className="font-serif text-[19px] text-[#174735]">
-              {group.country}
-            </h2>
-
-            {group.lines.map((line) => (
-              <div key={line.number} className="mt-4">
-                <p className="text-[13px] font-semibold text-[#263F32]">
-                  {line.name}
-                </p>
-                <p className="mt-0.5 text-[12px] text-[#68675F]">
-                  {line.hours}
-                </p>
-                <div className="mt-2 flex gap-2">
-                  <a
-                    href={`tel:${line.number}`}
-                    className="flex h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-[#174735] text-[14px] font-semibold text-white"
-                  >
-                    <i className="fa-solid fa-phone text-[12px]" />
-                    Call {line.display}
-                  </a>
-                  {line.canText && (
-                    <a
-                      href={`sms:${line.number}`}
-                      className="flex h-[46px] flex-1 items-center justify-center gap-2 rounded-full border border-[#174735] text-[14px] font-semibold text-[#174735]"
-                    >
-                      <i className="fa-solid fa-comment text-[12px]" />
-                      Text {line.display}
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </section>
+    <>
+      <Head title="Help right now" onBack={() => onNavigate(user ? "home" : "explore")} />
+      <div className="body" style={{ gap: 20 }}>
+        <header><h2 className="title">You matter. Please talk to someone now.</h2><p className="text" style={{ marginTop: 12 }}>If you might hurt yourself or you’re not safe, call now.</p></header>
+        <div className="field"><label htmlFor="country">Country</label><select id="country" className="input" value={code} onChange={(e) => setCode(e.target.value)}>{groups.map((g) => <option key={g.code} value={g.code}>{g.country}</option>)}</select></div>
+        {group.lines.map((line) => (
+          <Card key={line.number} className="stack">
+            <div><h3 className="strong text">{line.name}</h3><p className="muted">{line.hours}</p></div>
+            <Btn href={`tel:${line.number}`} kind={/emergency|police|ambulance/i.test(line.name) ? "red" : ""} icon="phone">Call {line.display}</Btn>
+            {line.canText && <Btn href={`sms:${line.number}`} kind="soft" icon="chat">Text {line.display}</Btn>}
+          </Card>
         ))}
-
-        <p className="px-2 text-center text-[13px] font-semibold text-[#263F32]">
-          {ELSEWHERE}
-        </p>
-
-        <section className="rounded-[22px] border border-[#EAE3D5] bg-[#F0E8D9] p-5">
-          <h2 className="font-serif text-[19px] text-[#174735]">
-            Talk to a priest you trust
-          </h2>
-          <p className="mt-2 text-[13px] leading-[1.65] text-[#55574E]">
-            You can also reach out to a priest, a family member or a close
-            friend. Tell them how you are really feeling, and ask them to stay
-            with you.
-          </p>
-        </section>
-
-        <section className="rounded-[24px] bg-[#174735] p-6 text-center text-[#FFFCF5]">
-          <p className="font-reading text-[16px] italic leading-[1.9]">
-            Lord Jesus, you are close to the broken-hearted. Stay with me now.
-            Give me courage to reach out, and send someone to walk beside me.
-            Amen.
-          </p>
-        </section>
+        <p className="muted">{ELSEWHERE}</p>
+        <Card kind="gold"><h3 className="strong text">Can’t call?</h3><p className="text" style={{ marginTop: 4 }}>Tell someone near you: “I’m not okay. Can you stay with me?” A priest, a family member or a close friend can help.</p></Card>
+        <Card kind="green"><p className="text">Lord Jesus, you are close to the broken-hearted. Stay with me now. Give me courage to reach out, and send someone to walk beside me. Amen.</p></Card>
       </div>
-    </PrayerLayout>
+    </>
   );
 }

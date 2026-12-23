@@ -12,19 +12,12 @@ export default function HeldNotice({ state, onPublish }) {
   if (!state) return null;
 
   return (
-    <div className="mt-3 rounded-[14px] bg-[#F6ECD3] px-4 py-3 text-[12px] leading-[1.6] text-[#5E4A22]">
-      <i className="fa-solid fa-shield-heart mr-1.5" aria-hidden="true" />
+    <div className="card gold small" style={{ marginTop: 12, padding: "12px 16px" }}>
       {WHY[state] || "Not public."}
       {onPublish && (
-        <button
-          type="button"
-          onClick={() => onPublish().catch((err) => setError(err.message))}
-          className="ml-2 bg-transparent font-bold underline !text-[#174735]"
-        >
-          Publish
-        </button>
+        <button type="button" className="chip" style={{ marginLeft: 8 }} onClick={() => onPublish().catch((err) => setError(err.message))}>Publish</button>
       )}
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert" className="error">{error}</p>}
     </div>
   );
 }

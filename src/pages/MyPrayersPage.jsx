@@ -1,6 +1,6 @@
 import { useState } from "react";
-import PrayerLayout from "../components/prayer/PrayerLayout";
-import PrayerList from "../components/prayer/PrayerList";
+import PrayerHeader from "../ui/PrayerHeader";
+import { Btn, Card, Paged, Tag } from "../ui/ui";
 import timeAgo from "../components/prayer/timeAgo";
 import usePagedPrayers from "../components/prayer/usePagedPrayers";
 import { deletePrayer, listMyPrayers, saveUpdate } from "../services/prayers";
@@ -8,12 +8,11 @@ import { deletePrayer, listMyPrayers, saveUpdate } from "../services/prayers";
 const MAX_UPDATE = 300;
 
 const STATUS = {
-  pending: ["Not public yet", "bg-[#F3EBDD] text-[#8A6D35]"],
-  hidden: ["Hidden after reports", "bg-[#F3EBDD] text-[#8A6D35]"],
-  approved: ["Live", "bg-[#E6EEE7] text-[#2F5D3A]"],
-  rejected: ["Not approved", "bg-[#EEEBE4] text-[#6F6D65]"],
-  // Crisis-flagged: worded gently, with a link to help.
-  flagged: ["Not published", "bg-[#EEEBE4] text-[#6F6D65]"],
+  pending: "Not public yet",
+  hidden: "Hidden after reports",
+  approved: "Live",
+  rejected: "Not approved",
+  flagged: "Not published",
 };
 
 const UPDATE_NOTE = {
@@ -28,7 +27,7 @@ function MyPrayerCard({ item, onChange, onRemove, onHelp }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  const [label, labelStyle] = STATUS[item.status] || STATUS.pending;
+  const label = STATUS[item.status] || STATUS.pending;
   const needsHelpLink =
     item.status === "flagged" || item.update_status === "flagged";
   const canUpdate =
@@ -87,150 +86,56 @@ function MyPrayerCard({ item, onChange, onRemove, onHelp }) {
     }
   };
 
+  const count = item.prayer_count;
+
   return (
-    <article className="rounded-[22px] border border-[#EAE3D5] bg-[#FFFCF5] p-5">
-      <div className="flex items-center justify-between gap-3">
-        <span className={`rounded-full px-3 py-1 text-[11px] font-semibold ${labelStyle}`}>
-          {label}
-        </span>
-        <span className="text-[12px] text-[#68675F]">
-          {timeAgo(item.created_at)}
-        </span>
-      </div>
-
-      <p className="mt-4 whitespace-pre-line break-words font-reading text-[17px] leading-[1.75] text-[#1F3328]">
-        {item.text}
-      </p>
-
+    <Card>
+      <div className="line"><span className="grow"><Tag>{label}</Tag></span><span className="tiny muted">{timeAgo(item.created_at)}</span></div>
       {item.status === "approved" && (
-        <p className="mt-3 text-[12.5px] text-[#68675F]">
-          <i
-            className={`${item.prayer_count > 0 ? "fa-solid" : "fa-regular"} fa-heart mr-2 text-[14px] text-[#C4973F]`}
-            aria-hidden="true"
-          />
-          {item.prayer_count} {item.prayer_count === 1 ? "person" : "people"} prayed
-        </p>
+        <h2 className="heading" style={{ marginTop: 14 }}>{count ? `${count} ${count === 1 ? "person" : "people"} prayed for you` : "Your request is in the circle"}</h2>
       )}
+      <p className="text" style={{ margin: "10px 0 8px", whiteSpace: "pre-line", overflowWrap: "anywhere" }}>{item.text}</p>
 
       {item.update_text && mode !== "editing" && (
-        <div className="mt-4 rounded-[16px] bg-[#E6EEE7] p-4">
-          <p className="text-[11px] font-bold uppercase tracking-[1.3px] text-[#416C4B]">
-            Update
-          </p>
-          <p className="mt-1 whitespace-pre-line break-words font-reading text-[14px] leading-[1.65] text-[#263F32]">
-            {item.update_text}
-          </p>
-          {UPDATE_NOTE[item.update_status] && (
-            <p className="mt-2 text-[12px] text-[#68675F]">
-              {UPDATE_NOTE[item.update_status]}
-            </p>
-          )}
+        <div className="card gold" style={{ padding: 14, marginTop: 10 }}>
+          <p className="small strong gold-text">Update</p>
+          <p className="text" style={{ marginTop: 4, whiteSpace: "pre-line" }}>{item.update_text}</p>
+          {UPDATE_NOTE[item.update_status] && <p className="tiny muted">{UPDATE_NOTE[item.update_status]}</p>}
         </div>
       )}
 
-      {needsHelpLink && (
-        <button
-          type="button"
-          onClick={onHelp}
-          className="mt-3 bg-transparent text-[12.5px] font-semibold underline !text-[#174735]"
-        >
-          Need help now?
-        </button>
-      )}
+      {needsHelpLink && <button type="button" className="link red" onClick={onHelp}>Need help now?</button>}
 
       {mode === "editing" && (
-        <form onSubmit={handleSave} className="mt-4">
-          <label htmlFor={`update-${item.id}`} className="sr-only">
-            Your update
-          </label>
-          <textarea
-            id={`update-${item.id}`}
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            maxLength={MAX_UPDATE}
-            rows={3}
-            placeholder="e.g. Thank you, the surgery went well"
-            className="w-full resize-none rounded-[14px] border border-[#EAE3D5] bg-white p-3 font-reading text-[16px] leading-[1.6] text-[#263F32] focus:border-[#174735] focus:outline-none"
-          />
-          <div className="mt-1 flex justify-between text-[12px] text-[#68675F]">
-            <span>Others see your update right away.</span>
-            <span>
-              {draft.length} / {MAX_UPDATE}
-            </span>
-          </div>
-          <div className="mt-3 flex gap-2">
-            <button
-              type="submit"
-              disabled={!draft.trim() || busy}
-              className="rounded-full bg-[#174735] px-5 py-2 text-[12px] font-semibold !text-white disabled:opacity-50"
-            >
-              {busy ? "Saving..." : "Save update"}
-            </button>
-            <button
-              type="button"
-              onClick={() => open("view")}
-              disabled={busy}
-              className="rounded-full bg-transparent px-4 py-2 text-[12px] !text-[#68675F]"
-            >
-              Cancel
-            </button>
+        <form onSubmit={handleSave} className="stack" style={{ marginTop: 14 }}>
+          <textarea className="input" aria-label="Your update" style={{ minHeight: 100 }} value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={MAX_UPDATE} placeholder="e.g. Thank you, the surgery went well" />
+          <p className="tiny muted">Others see your update right away. {draft.length} / {MAX_UPDATE}</p>
+          <div className="two">
+            <Btn mid kind="soft" disabled={busy} onClick={() => open("view")}>Cancel</Btn>
+            <Btn mid type="submit" disabled={!draft.trim() || busy}>{busy ? "Saving…" : "Save update"}</Btn>
           </div>
         </form>
       )}
 
       {mode === "view" && (
-        <div className="mt-4 flex items-center gap-2">
-          {canUpdate && (
-            <button
-              type="button"
-              onClick={() => open("editing")}
-              className="rounded-full border border-[#D8CFBC] bg-[#F7F2E8] px-4 py-2 text-[12px] font-semibold !text-[#174735]"
-            >
-              {item.update_text ? "Edit update" : "Add update"}
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => open("deleting")}
-            className="ml-auto bg-transparent py-2 text-[12px] !text-[#9A4A3A]"
-          >
-            Delete
-          </button>
+        <div className={canUpdate ? "two" : "stack"} style={{ marginTop: 14 }}>
+          {canUpdate && <Btn mid onClick={() => open("editing")}>{item.update_text ? "Edit update" : "Add update"}</Btn>}
+          <Btn mid kind="red" icon="trash" onClick={() => open("deleting")}>Delete</Btn>
         </div>
       )}
 
       {mode === "deleting" && (
-        <div className="mt-4 border-t border-[#EAE3D5] pt-3">
-          <p className="text-[12.5px] text-[#263F32]">
-            Delete this request? This can't be undone.
-          </p>
-          <div className="mt-3 flex gap-2">
-            <button
-              type="button"
-              onClick={handleDelete}
-              disabled={busy}
-              className="rounded-full bg-[#9A4A3A] px-5 py-2 text-[12px] font-semibold !text-white disabled:opacity-50"
-            >
-              {busy ? "Deleting..." : "Yes, delete"}
-            </button>
-            <button
-              type="button"
-              onClick={() => open("view")}
-              disabled={busy}
-              className="rounded-full bg-transparent px-4 py-2 text-[12px] !text-[#68675F]"
-            >
-              Keep it
-            </button>
+        <div className="stack tight center" style={{ marginTop: 14 }}>
+          <p className="small">Delete this request? This can’t be undone.</p>
+          <div className="two">
+            <Btn mid kind="soft" disabled={busy} onClick={() => open("view")}>Cancel</Btn>
+            <Btn mid kind="red" disabled={busy} onClick={handleDelete}>{busy ? "Deleting…" : "Delete"}</Btn>
           </div>
         </div>
       )}
 
-      {error && (
-        <p role="alert" className="mt-2 text-[12px] text-[#9A4A3A]">
-          {error}
-        </p>
-      )}
-    </article>
+      {error && <p role="alert" className="error small">{error}</p>}
+    </Card>
   );
 }
 
@@ -238,26 +143,20 @@ export default function MyPrayersPage({ onNavigate }) {
   const list = usePagedPrayers(listMyPrayers);
 
   return (
-    <PrayerLayout
-      eyebrow="Prayer Circle"
-      title="My requests"
-      onBack={() => onNavigate("prayers")}
-      backLabel="Back to Prayer Circle"
-      onNavigate={onNavigate}
-    >
-      <PrayerList
-        list={list}
-        emptyText="You haven't shared a prayer request yet"
-        renderItem={(item) => (
-          <MyPrayerCard
-            key={item.id}
-            item={item}
-            onChange={list.updateItem}
-            onRemove={list.removeItem}
-            onHelp={() => onNavigate("prayer-help")}
+    <>
+      <PrayerHeader mine />
+      <div className="body">
+        <Btn to="/prayer-new" kind="gold" icon="pen">Request prayer</Btn>
+        <div style={{ marginTop: -12 }}>
+          <Paged
+            list={list}
+            empty="You haven’t asked for prayer yet. Whatever it is, you don’t have to carry it alone."
+            render={(item) => (
+              <MyPrayerCard key={item.id} item={item} onChange={list.updateItem} onRemove={list.removeItem} onHelp={() => onNavigate("prayer-help")} />
+            )}
           />
-        )}
-      />
-    </PrayerLayout>
+        </div>
+      </div>
+    </>
   );
 }

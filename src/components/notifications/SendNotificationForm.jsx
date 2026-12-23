@@ -32,70 +32,18 @@ export default function SendNotificationForm({ onSent }) {
   };
 
   if (!open) {
-    return (
-      <div className="px-5 pb-5">
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#174735] py-3.5 text-[12.5px] font-semibold !text-white"
-        >
-          <i className="fa-solid fa-plus" aria-hidden="true" />
-          New notification
-        </button>
-      </div>
-    );
+    return <button type="button" className="btn mid" onClick={() => setOpen(true)}>New notification</button>;
   }
 
-  const field =
-    "w-full rounded-[14px] border border-[#EAE3D5] bg-white p-3 text-[16px] text-[#1F3328] focus:border-[#174735] focus:outline-none";
-
   return (
-    <form onSubmit={handleSubmit} className="px-5 pb-5">
-      <div className="space-y-3 rounded-[24px] border border-[#EAE3D5] bg-[#FFFCF5] p-5">
-        <input
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
-          maxLength={100}
-          placeholder="Title"
-          aria-label="Title"
-          className={field}
-        />
-        <textarea
-          value={message}
-          onChange={(event) => setMessage(event.target.value)}
-          maxLength={500}
-          rows={4}
-          placeholder="Message"
-          aria-label="Message"
-          className={`${field} resize-none font-reading`}
-        />
-        <p className="text-right text-[12px] text-[#68675F]">
-          {message.length} / 500
-        </p>
-
-        {error && (
-          <p role="alert" className="text-[12px] text-[#9A4A3A]">
-            {error}
-          </p>
-        )}
-
-        <div className="flex gap-2">
-          <button
-            type="submit"
-            disabled={!ready}
-            className="rounded-full bg-[#174735] px-5 py-2.5 text-[12px] font-semibold !text-white disabled:opacity-50"
-          >
-            {sending ? "Sending..." : "Send to everyone"}
-          </button>
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            disabled={sending}
-            className="rounded-full px-4 py-2.5 text-[12px] !text-[#68675F]"
-          >
-            Cancel
-          </button>
-        </div>
+    <form onSubmit={handleSubmit} className="card stack">
+      <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={100} placeholder="Title" aria-label="Title" />
+      <textarea className="input" style={{ minHeight: 110 }} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={500} placeholder="Message" aria-label="Message" />
+      <p className="tiny muted" style={{ textAlign: "right" }}>{message.length} / 500</p>
+      {error && <p role="alert" className="error">{error}</p>}
+      <div className="two">
+        <button type="button" className="btn mid soft" onClick={() => setOpen(false)} disabled={sending}>Cancel</button>
+        <button type="submit" className="btn mid" disabled={!ready}>{sending ? "Sending…" : "Send to everyone"}</button>
       </div>
     </form>
   );

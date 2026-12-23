@@ -1,175 +1,221 @@
-
 @import "tailwindcss";
+/* The approved design. In the "components" layer so the few pages that still
+   use Tailwind utilities keep working. */
+@import "./ui/design.css" layer(components);
 
 @theme {
-  --font-sans: "DM Sans", sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
-  /* Comfortable reading serif for questions, verses, reflections, prayers */
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-reading: "Lora", Georgia, serif;
 }
 
+/* The app's own fonts, in place of the design's Newsreader and Figtree. */
 :root {
-  --cream: #F7F2E8;
-  --card: #FFFCF5;
-  --green: #174735;
-  --green-dark: #103629;
-  --green-soft: #E6EEE7;
-  --gold: #D8AD55;
-  --text: #1D211D;
-  --muted: #77766E;
-  --border: #EAE3D5;
-  --font-heading: "Playfair Display", serif;
-  --font-body: "DM Sans", sans-serif;
+  --serif: "Plus Jakarta Sans", system-ui, sans-serif;
+  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --reading: "Lora", Georgia, serif;
+  /* One warm gold for buttons, the selected tab and soft backgrounds. */
+  --gold-pale: #f0dca6;
+  --gold-soft: #f0dca6;
+  --t-display: 2.25rem;
+  --t-title: 1.875rem;
+  --t-heading: 1.4375rem;
+  --t-card: 1.25rem;
 }
 
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
+@layer components {
+  .display, .title, .heading, .card-title { font-weight: 600; }
+  /* Verses and long reading stay in Lora, as before. */
+  .verse, .text, .tab-card blockquote { font-family: var(--reading); }
+  .verse { font-weight: 500; }
+  .saints h3 { font-weight: 600; letter-spacing: -0.01em; font-size: 1rem; }
+  .badge.letter { font-weight: 600; }
 
-html {
-  scroll-behavior: smooth;
-}
+  /* Box shapes from the old app: rounded rectangles instead of arches. */
+  .feelings a, .feelings .feeling { min-height: 112px; border-radius: 22px; padding: 14px 4px; }
+  /* No arches anywhere: pictures and small icon boxes are circles. */
+  .badge, .badge.letter { height: 44px; border-radius: 50%; }
+  .row .row-icon { height: 36px; border-radius: 50%; }
+  .arch, .saints .arch, .arch.s { aspect-ratio: 1; border-radius: 50%; }
+  .arch.s { width: 64px; height: 64px; }
+  /* keep the drawing's proportions and show the top part, where the face is */
+  .arch svg { width: 100%; height: auto; }
+  .arch img { object-position: center top; }
+  .saints a { text-align: center; }
+  .avatar { flex: none; width: 76px; height: 76px; padding: 3px; border: 2px solid var(--gold); border-radius: 50%; }
+  .avatar > * { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .avatar > span { display: grid; place-items: center; background: var(--green); color: var(--gold); font: 600 1.875rem / 1 var(--serif); }
+  .card, .rows { border-radius: 22px; }
 
-body {
-  margin: 0;
-  background: #E8E1D4;
-  color: var(--text);
-  font-family: "DM Sans", sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+  /* Home: the new picture header carrying the old app's brand and greeting. */
+  .home-hero { height: 300px; }
+  .home-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10, 30, 21, 0.45), transparent 35%, transparent 45%, rgba(10, 30, 21, 0.75)); }
+  .home-brand, .home-hello { position: absolute; left: 20px; right: 16px; z-index: 1; }
+  .home-brand { top: calc(14px + env(safe-area-inset-top)); display: flex; align-items: center; gap: 8px; }
+  .home-brand .logo { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--cream); }
+  .home-brand img { width: 36px; height: 36px; object-fit: contain; }
+  .home-brand .grow { flex: 1; min-width: 0; margin-left: 2px; }
+  .home-brand .title { font-size: 1.1875rem; line-height: 1.1; white-space: nowrap; }
+  .home-brand .by { margin-top: 3px; font-size: 9px; font-weight: 700; letter-spacing: 3px; }
+  .home-hello { bottom: 58px; }
+  .home-hello p { color: var(--gold-soft); }
+  .home-hello h1 { margin-top: 4px; }
+  .home-today { position: relative; z-index: 2; margin-top: -40px; }
 
-h1, h2, h3, .font-serif {
-  font-family: var(--font-heading);
-}
+  .pill { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 0; border-radius: 20px; background: rgba(13, 42, 32, 0.5); color: #fff; font-size: 0.8125rem; font-weight: 600; }
+  .pill.on, .pill.light { background: #fff; color: var(--green); }
+  .pill:disabled { opacity: 0.55; }
+
+  .home-banner { position: relative; display: flex; align-items: flex-end; min-height: 144px; padding: 16px; overflow: hidden; border-radius: 28px; background: var(--green); color: #fff; }
+  .home-banner > svg { position: absolute; top: 0; right: 0; width: 100%; height: 100%; }
+  .home-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(10, 30, 21, 0.85), rgba(10, 30, 21, 0.15)); }
+  .home-banner > div { position: relative; z-index: 1; }
+  .home-banner .pill { margin-top: 10px; min-height: 30px; padding: 5px 14px; }
 
 
-button,
-input {
-  font: inherit;
-}
+  /* Feeling tiles carry the design's drawing for that feeling. */
+  .feelings.drawn .feeling { position: relative; justify-content: flex-end; height: 124px; padding: 0 4px 10px; overflow: hidden; border: 0; background: var(--green); color: #fff; }
+  .feelings.drawn svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .feelings.drawn .feeling::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(8, 26, 19, 0.85)); }
+  .feelings.drawn span { position: relative; z-index: 1; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
 
-@layer base {
-  button,
-  input {
-    color: inherit;
+  /* Wooden cross standing on the hill, against the sun. */
+  .home-hero > .home-cross { position: absolute; top: 58px; left: 72%; width: 84px; height: 126px; transform: translateX(-50%); filter: drop-shadow(0 4px 6px rgba(10, 30, 21, 0.3)); }
+
+  /* ---------- movement: one soft lift, no zoom or brightness jumps ---------- */
+  .btn, .round, .chip, .card, .row, .pill, .save-verse, .home-help, .feelings a, .feelings .feeling, .home-banner, .feature, .nav a, .tabs a, .arch {
+    transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.35s ease, background-color 0.25s ease, color 0.25s ease;
   }
-}
-
-button {
-  cursor: pointer;
-}
-
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
-}
-
-
-
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
+  @media (hover: hover) {
+    .btn:not(:disabled):hover, .round:not(:disabled):hover, .chip:hover, .pill:not(:disabled):hover, .save-verse:not(:disabled):hover, .home-help:hover,
+    a.card:hover, button.card:hover, .home-banner:hover, .feature:hover, .feelings a:hover, .feelings .feeling:hover, .saints a:hover .arch {
+      transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(20, 54, 39, 0.45);
+    }
+    .row:hover { background: var(--gold-pale); }
+    .nav a:not([aria-current]):hover { background: rgba(255, 255, 255, 0.12); }
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* =====================================================================
-   LARGE PHONES, TABLETS & DESKTOP (600px and up): centred app column
-   The phone design is shown unchanged in a centred column on a designed
-   background. Phones (< 600px) are untouched: every rule below sits
-   inside a min-width media query and targets only hh-* hook classes.
-   ===================================================================== */
-@media (min-width: 600px) {
-  :root {
-    --hh-col: 430px;
-    --hh-col-radius: 30px;
-    --hh-col-gap: 24px;
+  .btn:not(:disabled):active, .round:active, .chip:active, .pill:active, .save-verse:not(:disabled):active, .home-help:active,
+  a.card:active, button.card:active, .home-banner:active, .feature:active, .feelings a:active, .feelings .feeling:active, .saints a:active .arch {
+    transform: scale(0.98); transition-duration: 0.12s;
   }
 
-  /* Designed backdrop */
-  body {
-    min-height: 100vh;
-    background: #E8E1D4;
+  .home-help { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 22px; background: #9d5a50; color: #fff; box-shadow: 0 10px 20px -14px rgba(90, 45, 40, 0.6); }
+  .home-help .grow { flex: 1; min-width: 0; line-height: 1.35; }
+  .home-help .mark { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #f6ebe6; color: #9d5a50; }
 
+  /* Verse heart and share: coloured circle on hover and press. */
+  @media (hover: hover) { .verse-tools .round:not(:disabled):hover { background: var(--gold-soft); filter: none; } }
+  .verse-tools .round:not(:disabled):active { background: var(--gold-soft); }
+
+  .verse-tools { display: flex; align-items: center; gap: 8px; }
+  .save-verse { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 16px; border: 0; border-radius: 20px; background: var(--gold-pale); color: var(--green); font-size: 0.8125rem; font-weight: 600; }
+  .save-verse.on { background: var(--green); color: #fff; }
+  .save-verse:disabled { opacity: 0.55; }
+
+  .home-banner[aria-disabled="true"], .home-banner[aria-disabled="true"]:hover { transform: none; box-shadow: none; }
+  .home-banner[aria-disabled="true"] > svg, .home-banner[aria-disabled="true"]:hover > svg { transform: none; }
+
+  /* Buttons are green. Red stays for help and emergency only. */
+  .btn.gold { background: var(--green); color: #fff; }
+  .btn.soft { background: #2f6553; color: #fff; }
+  .save-verse, .home-hero .pill.light { background: var(--green); color: #fff; }
+  .save-verse.on { background: #2f6553; }
+  .home-banner .pill.light { background: #2f6553; color: #fff; }
+  @media (hover: hover) {
+    .btn:not(.red):not(.white):not(:disabled):hover { background: #245944; color: #fff; }
+    .save-verse:not(:disabled):hover, .home-hero .pill.light:hover { background: #2f6553; color: #fff; }
   }
- 
 
-  /* Outer page wrappers become transparent so the backdrop shows */
-  .hh-page-outer { padding: 0; background: transparent; }
+  /* The save button is a bookmark, in the app's green. */
+  .round.heart { color: var(--green); }
 
-  /* The app column */
-  .hh-page {
-    max-width: var(--hh-col);
-    margin: var(--hh-col-gap) auto;
-    height: calc(100vh - var(--hh-col-gap) * 2);
-    min-height: 0;
-    border-radius: var(--hh-col-radius);
-    background-color: #F7F2E8;
-    box-shadow:
-      0 0 0 1px rgba(23, 71, 53, .08),
-      0 40px 80px -30px rgba(23, 50, 35, .45),
-      0 12px 30px -18px rgba(23, 50, 35, .3);
-    /* The column scrolls inside itself so it always lines up with the nav */
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: none;
-  }
-  .hh-page::-webkit-scrollbar { display: none; }
-  /* Clip the rounded corners cleanly (avoids dark corner artefacts) */
-  .hh-page {
-    clip-path: inset(0 round var(--hh-col-radius));
-    isolation: isolate;
-  }
-  /* clip-path hides box-shadow, so the column's shadow is drawn behind it */
-  body::after {
-    content: "";
-    position: fixed;
-    z-index: -1;
-    top: var(--hh-col-gap);
-    left: 50%;
-    width: var(--hh-col);
-    height: calc(100vh - var(--hh-col-gap) * 2);
-    translate: -50% 0;
-    border-radius: var(--hh-col-radius);
-    pointer-events: none;
-    box-shadow:
-      0 0 0 1px rgba(23, 71, 53, .08),
-      0 40px 80px -30px rgba(23, 50, 35, .45),
-      0 12px 30px -18px rgba(23, 50, 35, .3);
-  }
-  .hh-page-outer { height: 100vh; overflow: hidden; }
+  /* Every page but Home: the old app's plain header. */
+  .home-brand.plain { position: static; min-height: 76px; padding: calc(12px + env(safe-area-inset-top)) 16px 6px 20px; color: var(--green); }
+  .home-brand.plain .logo { background: none; }
+  .home-brand.plain img { width: 46px; height: 46px; }
+  .home-brand.plain .by { color: var(--muted); }
+  /* Comfort, Prayer and Stories share one green title card. */
+  .tab-card { flex: none; margin: 8px 16px 0; padding: 22px 18px 18px; border-radius: 28px; color: #fff; background: radial-gradient(circle at 100% 0, rgba(240, 220, 166, 0.4), transparent 55%), linear-gradient(150deg, #2f6553, var(--green) 70%); box-shadow: 0 18px 32px -20px rgba(20, 54, 39, 0.6); }
+  .tab-card h1, .tab-card > p { padding: 0 4px; }
+  .tab-card > p { margin-top: 4px; color: var(--on-green); }
+  .tab-card blockquote { margin: 18px 4px 8px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.2); font-style: italic; font-size: 1.0625rem; line-height: 1.55; }
+  .tab-card cite { display: block; padding: 0 4px; color: var(--gold-soft); font-size: 0.8125rem; font-style: normal; font-weight: 600; }
+  .tabs.card-tabs { margin: 18px 0 0; background: rgba(8, 28, 20, 0.45); }
+  .tabs.card-tabs a { color: #fff; }
+  .tabs.card-tabs a[aria-current] { background: var(--cream); color: var(--green); }
+  @media (hover: hover) { .tabs.card-tabs a:not([aria-current]):hover { background: rgba(255, 255, 255, 0.16); } }
 
-  /* Every page leaves room for the nav at the bottom of the column */
-  .hh-page { padding-bottom: 112px; }
+  /* Inner pages: your own header, then a title with the gold line. */
+  .plain-head { flex: none; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; min-height: 76px; padding: calc(12px + env(safe-area-inset-top)) 16px 6px; }
+  .plain-head .round { border: 1px solid #e6dfce; background: var(--card); color: var(--green); }
+  .brand-mid { display: flex; justify-content: center; align-items: center; gap: 9px; color: var(--green); }
+  .brand-mid img { width: 40px; height: 40px; object-fit: contain; }
+  .brand-mid > span { display: flex; flex-direction: column; }
+  .brand-name { font-family: var(--serif); font-size: 1.1875rem; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+  .brand-by { margin-top: 3px; font-size: 9px; font-weight: 600; letter-spacing: 3px; text-align: center; }
+  .page-title { padding: 10px 20px 0; color: var(--green); }
+  .page-title .rule { display: block; width: 36px; height: 3px; margin-top: 10px; border-radius: 2px; background: #d8ad55; }
 
-  /* Bottom nav sits inside the column */
-  .hh-nav {
-    bottom: var(--hh-col-gap);
-    max-width: var(--hh-col);
-    border-radius: 0 0 var(--hh-col-radius) var(--hh-col-radius);
-  }
-}
+  .note { display: flex; align-items: flex-start; gap: 8px; padding: 14px; border: 1px solid #e6dfce; border-radius: 20px; background: var(--card); }
+  .note.unread { background: #eef3e8; border-color: #c9dbc9; }
+  .note-open { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 12px; padding: 0; border: 0; background: none; text-align: left; overflow-wrap: anywhere; }
+  .note-open .grow { flex: 1; min-width: 0; }
+  .note-icon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--green); color: var(--gold-soft); }
+  .note-title { display: block; font-size: 0.9375rem; font-weight: 600; line-height: 1.35; }
+  .note-text { display: block; margin-top: 2px; white-space: pre-line; font-size: 0.875rem; line-height: 1.5; color: var(--muted); }
+  .note-time { display: block; margin-top: 6px; font-size: 0.75rem; color: var(--muted); }
+  .note-delete { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--red); color: #fff; }
+  .note-clear { align-self: center; margin-top: 6px; }
+  .note-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 56px 16px; text-align: center; }
+  .note-empty > span { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 10px; border-radius: 50%; background: #e3ebe0; color: var(--green); }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+  /* Delete and sign out match the Call button. */
+  .btn.red:not(:disabled):hover { background: #8f3e30; color: #fff; }
+  .btn.small-red { width: auto; min-height: 36px; padding: 6px 18px; font-size: 0.8125rem; }
 
-/* Buttons shrink and return smoothly when tapped. */
-@layer base {
-  button {
-    transition: transform 0.15s ease, background-color 0.15s ease;
+
+
+  /* No bare buttons: text links and icon buttons all sit on a background. */
+  .link { align-self: center; padding: 10px 22px; border-radius: 24px; background: #e3ebe0; color: var(--green); }
+  .link.muted { color: var(--green); }
+  .link.red { background: #f4e3de; color: #8f3e30; }
+  .round.clear { background: #e3ebe0; }
+  @media (hover: hover) { .link:hover { background: #d3e2d2; } .link.red:hover { background: #edd3cc; } }
+
+  /* Feelings heading on Home and Comfort. */
+  .ask-head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+  .ask-head .mark { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(140deg, #2f6553, var(--green)); color: var(--gold-soft); box-shadow: 0 10px 18px -10px rgba(20, 54, 39, 0.7); }
+  .ask-head .grow { flex: 1; min-width: 0; }
+  .ask-head h2 { font-family: var(--serif); font-size: 1.375rem; font-weight: 700; line-height: 1.2; color: var(--green); }
+  .ask-head p { margin-top: 2px; font-size: 0.875rem; color: #8a6a1f; }
+  .ask-head .free { flex: none; padding: 5px 14px; border-radius: 14px; background: var(--gold-soft); color: var(--green); font-size: 0.8125rem; font-weight: 700; }
+
+  .ask-head a.free { padding: 8px 14px; white-space: nowrap; }
+  @media (max-width: 420px) { .ask-head { gap: 10px; } .ask-head .mark { width: 42px; height: 42px; } .ask-head h2 { font-size: 1.0625rem; } }
+
+  /* Bigger words on the picture banners (Home and Comfort). */
+  .home-banner { min-height: 164px; padding: 18px; }
+  .home-banner .heading { font-size: 1.625rem; font-weight: 700; line-height: 1.2; }
+  .home-banner .small { margin-top: 4px; font-size: 1rem; line-height: 1.4; }
+  .home-banner .pill { min-height: 36px; margin-top: 12px; padding: 7px 18px; font-size: 0.9375rem; }
+
+  /* Today's saint: bigger words. */
+  .feature.today > div .tiny { font-size: 1.0625rem; }
+  .feature.today > div .title { font-size: 2.75rem; line-height: 1.1; }
+  .feature.today > div .small { font-size: 1.0625rem; }
+
+  .head-card { padding-bottom: 22px; }
+
+  /* Settings: your name and photo sit on the same green as the title cards. */
+  .card.me-card { border: 0; color: #fff; background: radial-gradient(circle at 100% 0, rgba(240, 220, 166, 0.4), transparent 55%), linear-gradient(150deg, #2f6553, var(--green) 70%); box-shadow: 0 18px 32px -20px rgba(20, 54, 39, 0.6); }
+  .me-card .avatar > span { background: var(--cream); color: var(--green); }
+
+  /* Settings: everything turns green under the pointer. */
+  @media (hover: hover) {
+    .settings .row:hover { background: var(--green); color: #fff; }
+    .settings .row:hover .value { color: var(--on-green); }
+    .settings .row:hover .row-icon { background: var(--cream); color: var(--green); }
+    .settings .btn:not(:disabled):hover, .settings .btn.red:not(:disabled):hover { background: var(--green); color: #fff; }
+    .plain-head:has(~ .settings) .round:hover { background: var(--green); border-color: var(--green); color: #fff; }
   }
 }

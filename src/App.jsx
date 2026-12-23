@@ -9,7 +9,19 @@ import SplashScreen from "./components/layout/SplashScreen";
 import { apiUrl } from "./services/api";
 import { fromHash, toHash } from "./services/routes";
 import BibleVersePage from "./pages/BibleVersePage";
-import CommunityPage from "./pages/CommunityPage";
+import PrayerSentPage from "./pages/PrayerSentPage";
+import SaintPage from "./pages/SaintPage";
+import JourneysPage from "./pages/JourneysPage";
+import JourneyPage from "./pages/JourneyPage";
+import JourneyDayPage from "./pages/JourneyDayPage";
+import AboutPage from "./pages/AboutPage";
+import ComfortPage from "./pages/ComfortPage";
+import SupportPage from "./pages/SupportPage";
+import Shell from "./ui/Shell";
+import Link from "./ui/Link";
+import { SignInScene } from "./ui/art/Scenes";
+import { applyTextSize } from "./ui/lib";
+import { forgetAccount, loadAccount } from "./ui/account";
 import ProfilePage from "./pages/ProfilePage";
 import NotificationsPage from "./pages/NotificationsPage";
 import AdminPage from "./pages/AdminPage";
@@ -29,10 +41,12 @@ const GOOGLE_CLIENT_ID =
 // Pages that work without signing in.
 const PUBLIC_PAGES = [
   "explore", "subtopics", "questions", "reflection",
-  "prayer-help", "privacy", "terms",
+  "prayer-help", "privacy", "terms", "about", "support",
+  "saint", "journeys", "journey", "journey-day", "comfort",
 ];
 
 const SPLASH_KEY = "hh-splash-seen";
+applyTextSize();
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -69,6 +83,11 @@ function App() {
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
+
+  const signedIn = Boolean(user);
+  useEffect(() => {
+    if (signedIn) loadAccount();
+  }, [signedIn]);
 
   useEffect(() => {
     const expired = () => {
@@ -152,8 +171,8 @@ function App() {
         theme: "outline",
         size: "large",
         text: "continue_with",
-        shape: "rectangular",
-        width: 280,
+        shape: "pill",
+        width: 320,
       });
 
       return true;
@@ -236,6 +255,7 @@ function App() {
     localStorage.removeItem("access");
     localStorage.removeItem("refresh");
     localStorage.removeItem("user");
+    forgetAccount();
 
     setUser(null);
     setMessage("");
@@ -246,117 +266,42 @@ function App() {
   // Sign-in screen
   const renderLogin = () => {
     const signup = mode === "signup";
-    const input =
-      "h-12 w-full rounded-[14px] border border-[#EAE3D5] bg-white px-4 text-[14px] text-[#1D211D] outline-none focus:border-[#174735]";
+    const field = (name, props) => (
+      <input className="input" value={form[name]} onChange={(e) => setForm({ ...form, [name]: e.target.value })} {...props} />
+    );
 
     return (
-      <main className="mx-auto min-h-screen w-full max-w-[430px] bg-[#F7F2E8] pb-10 min-[600px]:my-5 min-[600px]:min-h-[850px] min-[600px]:rounded-[25px] min-[600px]:shadow-[0_10px_45px_rgba(0,0,0,0.10)]">
-        {/* Hero */}
-        <section
-          className="relative overflow-hidden bg-[#174735] bg-cover bg-center px-6 pb-16 pt-14 text-center min-[600px]:rounded-t-[25px]"
-          style={{
-            backgroundImage: `linear-gradient(to bottom, rgba(10,30,21,0.72), rgba(23,71,53,0.92)), url('${import.meta.env.BASE_URL}community-banner.webp')`,
-          }}
-        >
-          <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-full bg-white/15 text-[26px] text-[#E9D6AD] backdrop-blur">
-            <i className="fa-solid fa-cross" aria-hidden="true" />
+      <>
+        <div className="hero" style={{ aspectRatio: "400 / 470" }}><SignInScene /></div>
+        <div className="body grow sign-in" style={{ paddingTop: 20, gap: 24 }}>
+          <div>
+            <p className="strong" style={{ color: "var(--gold-soft)" }}>Hope &amp; Heaven</p>
+            <h1 className="display" style={{ margin: "10px 0 14px", fontSize: "2.25rem" }}>You are never alone.</h1>
+            <p className="text" style={{ color: "var(--on-green)" }}>Tell us how you feel. Get a verse, a prayer, and people praying for you.</p>
           </div>
-          <h1 className="font-serif text-[38px] font-semibold leading-[1.1] text-[#FFFCF5]">
-            Hope &amp; Heaven
-          </h1>
-          <p className="mt-2 text-[11px] font-semibold uppercase tracking-[3px] text-[#E9D6AD]">
-            By Asher
-          </p>
-          <div className="mx-auto my-4 h-[2px] w-[34px] rounded-full bg-[#D8AD55]" />
-          <p className="font-serif text-[19px] italic text-white/95">
-            You are never alone.
-          </p>
-        </section>
 
-        {/* Form card */}
-        <section className="relative -mt-8 px-5">
-          <div className="rounded-[26px] border border-[#EAE3D5] bg-[#FFFCF5] p-6 shadow-[0_14px_30px_-18px_rgba(23,71,53,0.45)]">
-            <h2 className="text-center font-serif text-[22px] font-semibold text-[#174735]">
-              {signup ? "Create your account" : "Welcome home"}
-            </h2>
-            <p className="mt-1 text-center text-[13px] text-[#68675F]">
-              {signup ? "Begin your journey with God." : "Continue your journey with God."}
-            </p>
+          <div className="actions">
+            <div id="google-button" style={{ display: "flex", justifyContent: "center", minHeight: 44 }} />
+            <p role="status" className="center strong" style={{ color: "var(--gold-soft)" }}>{message}</p>
+          </div>
 
-            <form onSubmit={handleEmailSubmit} className="mt-5 space-y-3">
-              {signup && (
-                <input
-                  type="text"
-                  autoComplete="name"
-                  placeholder="Your name"
-                  aria-label="Your name"
-                  maxLength={60}
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className={input}
-                />
-              )}
-              <input
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="Email"
-                aria-label="Email"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className={input}
-              />
-              <input
-                type="password"
-                required
-                autoComplete={signup ? "new-password" : "current-password"}
-                placeholder={signup ? "Password (8+ characters)" : "Password"}
-                aria-label="Password"
-                value={form.password}
-                onChange={(e) => setForm({ ...form, password: e.target.value })}
-                className={input}
-              />
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="h-12 w-full rounded-full bg-[#174735] text-[14px] font-semibold !text-white active:scale-[0.98] disabled:opacity-60"
-              >
-                {loading ? "Please wait..." : signup ? "Create account" : "Sign in"}
-              </button>
-            </form>
-
-            <p role="status" className="mt-3 min-h-[18px] text-center text-[12.5px] text-[#9A3B2E]">
-              {message}
-            </p>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMode(signup ? "signin" : "signup");
-                setMessage("");
-              }}
-              className="mt-1 block w-full bg-transparent text-center text-[13px] font-semibold !text-[#174735]"
-            >
+          <form onSubmit={handleEmailSubmit} className="stack">
+            <p className="small center" style={{ color: "var(--on-green)" }}>{signup ? "Create an account with email" : "Or sign in with email"}</p>
+            {signup && field("name", { type: "text", autoComplete: "name", placeholder: "Your name", "aria-label": "Your name", maxLength: 60 })}
+            {field("email", { type: "email", required: true, autoComplete: "email", placeholder: "Email", "aria-label": "Email" })}
+            {field("password", { type: "password", required: true, autoComplete: signup ? "new-password" : "current-password", placeholder: signup ? "Password (8+ characters)" : "Password", "aria-label": "Password" })}
+            <button type="submit" className="btn gold" disabled={loading}>{loading ? "Please wait…" : signup ? "Create account" : "Sign in"}</button>
+            <button type="button" className="link" onClick={() => { setMode(signup ? "signin" : "signup"); setMessage(""); }}>
               {signup ? "Already have an account? Sign in" : "New here? Create an account"}
             </button>
+          </form>
 
-            <div className="my-5 flex items-center gap-3 text-[11px] uppercase tracking-[2px] text-[#9B9686]">
-              <span className="h-px flex-1 bg-[#EAE3D5]" />
-              or
-              <span className="h-px flex-1 bg-[#EAE3D5]" />
-            </div>
-
-            <div id="google-button" className="flex min-h-10 justify-center" />
-
-            <p className="mt-5 text-center text-xs leading-relaxed text-[#68675F]">
-              By continuing you accept our{" "}
-              <a href="#/terms" className="underline">Terms</a> and{" "}
-              <a href="#/privacy" className="underline">Privacy Policy</a>.
-            </p>
+          <div className="actions push">
+            <Link to="/explore" className="link">Continue as guest</Link>
+            <p className="tiny center" style={{ color: "var(--on-green)" }}>By continuing, you agree to our <a href="#/terms" style={{ textDecoration: "underline" }}>Terms</a> and <a href="#/privacy" style={{ textDecoration: "underline" }}>Privacy Policy</a>.</p>
           </div>
-        </section>
-      </main>
+        </div>
+      </>
     );
   };
 
@@ -370,7 +315,7 @@ function App() {
     const situation = params.s
       ? { id: Number(params.s), title: params.st || "" }
       : null;
-    const go = { onNavigate: handleNavigate };
+    const go = { onNavigate: handleNavigate, user };
 
     switch (currentPage) {
       case "explore":
@@ -385,16 +330,7 @@ function App() {
         break;
       case "reflection":
         if (feeling && situation && params.q) {
-          return (
-            <BibleVersePage
-              key={params.q}
-              feeling={feeling}
-              situation={situation}
-              questionId={Number(params.q)}
-              user={user}
-              {...go}
-            />
-          );
+          return <BibleVersePage key={params.q} feeling={feeling} questionId={Number(params.q)} {...go} />;
         }
         break;
       case "privacy":
@@ -405,11 +341,25 @@ function App() {
       case "saved":
         return <SavedPage {...go} />;
       case "profile":
-        return <ProfilePage user={user} onLogout={handleLogout} {...go} />;
+        return <ProfilePage onLogout={handleLogout} {...go} />;
       case "notifications":
         return <NotificationsPage {...go} />;
-      case "community":
-        return <CommunityPage {...go} />;
+      case "prayer-sent":
+        return <PrayerSentPage />;
+      case "saint":
+        return <SaintPage key={params.id} id={params.id} />;
+      case "journeys":
+        return <JourneysPage />;
+      case "journey":
+        return <JourneyPage id={params.id} />;
+      case "journey-day":
+        return <JourneyDayPage key={`${params.id}-${params.day}`} id={params.id} day={params.day} {...go} />;
+      case "comfort":
+        return <ComfortPage {...go} />;
+      case "about":
+        return <AboutPage {...go} />;
+      case "support":
+        return <SupportPage {...go} />;
       case "prayers":
         return <PrayerCirclePage {...go} />;
       case "prayer-new":
@@ -442,13 +392,19 @@ function App() {
         break;
     }
 
-    // Unknown or incomplete address.
-    return user ? <HomePage user={user} {...go} /> : <ExplorePage {...go} />;
+    // Unknown or incomplete address (and the old community page).
+    if (currentPage === "community") return <PrayerCirclePage {...go} />;
+    return user ? <HomePage {...go} /> : <ExplorePage {...go} />;
   };
+
+  // Which tab lights up, and whether the screen is the dark green one.
+  const shellPage = showLogin ? "login" : { community: "prayers" }[currentPage] || currentPage;
 
   return (
     <>
-      {renderPage()}
+      <Shell page={shellPage} dark={showLogin || currentPage === "prayer-sent"}>
+        {renderPage()}
+      </Shell>
 
       {showSplash && <SplashScreen onComplete={hideSplash} />}
     </>
