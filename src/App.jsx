@@ -20,6 +20,7 @@ import SupportPage from "./pages/SupportPage";
 import Shell from "./ui/Shell";
 import Link from "./ui/Link";
 import { SignInScene } from "./ui/art/Scenes";
+import logo from "./assets/logo3.png";
 import { applyTextSize } from "./ui/lib";
 import { forgetAccount, loadAccount } from "./ui/account";
 import ProfilePage from "./pages/ProfilePage";
@@ -271,37 +272,38 @@ function App() {
     );
 
     return (
-      <>
-        <div className="hero" style={{ aspectRatio: "400 / 470" }}><SignInScene /></div>
-        <div className="body grow sign-in" style={{ paddingTop: 20, gap: 24 }}>
-          <div>
-            <p className="strong" style={{ color: "var(--gold-soft)" }}>Hope &amp; Heaven</p>
-            <h1 className="display" style={{ margin: "10px 0 14px", fontSize: "2.25rem" }}>You are never alone.</h1>
-            <p className="text" style={{ color: "var(--on-green)" }}>Tell us how you feel. Get a verse, a prayer, and people praying for you.</p>
+      <div className="auth">
+        <div className="auth-hero">
+          <SignInScene />
+          <div className="auth-words">
+            <span className="auth-brand"><img src={logo} alt="" />Hope &amp; Heaven</span>
+            <h1>You are never alone.</h1>
+            <p>A verse, a prayer and people praying for you.</p>
           </div>
+        </div>
 
-          <div className="actions">
-            <div id="google-button" style={{ display: "flex", justifyContent: "center", minHeight: 44 }} />
-            <p role="status" className="center strong" style={{ color: "var(--gold-soft)" }}>{message}</p>
-          </div>
+        <div className="auth-sheet">
+          <h2>{signup ? "Create your account" : "Welcome back"}</h2>
+          <div id="google-button" className="auth-google" />
+          <p className="auth-or">or use email</p>
 
-          <form onSubmit={handleEmailSubmit} className="stack">
-            <p className="small center" style={{ color: "var(--on-green)" }}>{signup ? "Create an account with email" : "Or sign in with email"}</p>
+          <form onSubmit={handleEmailSubmit} className="auth-form">
             {signup && field("name", { type: "text", autoComplete: "name", placeholder: "Your name", "aria-label": "Your name", maxLength: 60 })}
             {field("email", { type: "email", required: true, autoComplete: "email", placeholder: "Email", "aria-label": "Email" })}
             {field("password", { type: "password", required: true, autoComplete: signup ? "new-password" : "current-password", placeholder: signup ? "Password (8+ characters)" : "Password", "aria-label": "Password" })}
-            <button type="submit" className="btn gold" disabled={loading}>{loading ? "Please wait…" : signup ? "Create account" : "Sign in"}</button>
-            <button type="button" className="link" onClick={() => { setMode(signup ? "signin" : "signup"); setMessage(""); }}>
-              {signup ? "Already have an account? Sign in" : "New here? Create an account"}
-            </button>
+            {message && <p role="status" className="auth-message">{message}</p>}
+            <button type="submit" className="btn" disabled={loading}>{loading ? "Please wait…" : signup ? "Create account" : "Sign in"}</button>
           </form>
 
-          <div className="actions push">
+          <div className="auth-links">
+            <button type="button" className="link" onClick={() => { setMode(signup ? "signin" : "signup"); setMessage(""); }}>
+              {signup ? "Sign in instead" : "Create account"}
+            </button>
             <Link to="/explore" className="link">Continue as guest</Link>
-            <p className="tiny center" style={{ color: "var(--on-green)" }}>By continuing, you agree to our <a href="#/terms" style={{ textDecoration: "underline" }}>Terms</a> and <a href="#/privacy" style={{ textDecoration: "underline" }}>Privacy Policy</a>.</p>
           </div>
+          <p className="auth-terms">By continuing, you agree to our <a href="#/terms">Terms</a> and <a href="#/privacy">Privacy Policy</a>.</p>
         </div>
-      </>
+      </div>
     );
   };
 
