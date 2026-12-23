@@ -19,7 +19,7 @@ import ComfortPage from "./pages/ComfortPage";
 import SupportPage from "./pages/SupportPage";
 import Shell from "./ui/Shell";
 import Link from "./ui/Link";
-import { SignInScene } from "./ui/art/Scenes";
+import { WelcomeScene } from "./ui/art/Banners";
 import logo from "./assets/logo3.png";
 import { applyTextSize } from "./ui/lib";
 import { forgetAccount, loadAccount } from "./ui/account";
@@ -168,8 +168,8 @@ function App() {
         },
       });
 
-      // Google's own button, as wide as the form. It draws once per call, so
-      // clear the last one first.
+      // Google's own button. Google stops at 40px tall, so it is drawn smaller
+      // and scaled by 1.3 in CSS to match the Sign in button. Clear the old one.
       buttonContainer.replaceChildren();
       window.google.accounts.id.renderButton(buttonContainer, {
         theme: "outline",
@@ -177,7 +177,7 @@ function App() {
         text: mode === "signup" ? "signup_with" : "signin_with",
         shape: "pill",
         logo_alignment: "center",
-        width: Math.min(buttonContainer.offsetWidth || 320, 400),
+        width: Math.floor(Math.min(buttonContainer.offsetWidth || 325, 520) / 1.3),
       });
 
       return true;
@@ -278,7 +278,7 @@ function App() {
     return (
       <div className="auth">
         <div className="auth-hero">
-          <SignInScene />
+          <WelcomeScene />
           <Link to="/explore" className="auth-guest">Continue as guest</Link>
           <div className="auth-brand">
             <img src={logo} alt="" />

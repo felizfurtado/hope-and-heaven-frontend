@@ -73,3 +73,40 @@ export function CircleScene() {
     </svg>
   );
 }
+
+// Top of the sign-in screen. Everything that matters sits in the middle, so it
+// stays whole whether the space is short and wide or tall.
+export function WelcomeScene() {
+  return (
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="wc-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2F6553" />
+          <stop offset="0.5" stopColor="#A9BC93" />
+          <stop offset="0.8" stopColor="#F8E2AC" />
+        </linearGradient>
+        <radialGradient id="wc-glow">
+          <stop offset="0" stopColor="#FFF3CF" stopOpacity="0.95" />
+          <stop offset="1" stopColor="#FFF3CF" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="400" height="300" fill="url(#wc-sky)" />
+      <circle cx="262" cy="150" r="110" fill="url(#wc-glow)" />
+      <circle cx="262" cy="150" r="38" fill="#F0C15A" />
+      <path d="M0 190 Q90 150 200 182 T400 172 V300 H0z" fill="#6F9A7F" />
+      <path d="M0 222 Q110 188 220 214 T400 206 V300 H0z" fill="#3E705B" />
+      <path d="M0 250 Q120 224 250 248 T400 242 V300 H0z" fill="#14392C" />
+      {/* church */}
+      <path d="M92 196 h54 v-24 l-27 -18 -27 18z" fill="#F3E7C6" />
+      <path d="M88 174 l31 -22 31 22z" fill="#A4564A" />
+      <path d="M110 158 v-20 h18 v20z" fill="#F3E7C6" />
+      <path d="M108 139 l11 -14 11 14z" fill="#A4564A" />
+      <path d="M119 125 v-14 M114 115 h10" stroke="#F0C15A" strokeWidth="3" />
+      <path d="M113 196 v-12 a6 6 0 0 1 12 0 v12z" fill="#8a6a2f" />
+      {/* dove */}
+      <path d="M168 138 q14 -4 19 5 q4 -18 23 -22 q-4 17 -12 26 q12 0 18 -6 q-7 20 -28 18 q-15 -1 -20 -21z" fill="#FFFDF5" />
+      {/* trees */}
+      <path d="M318 206 q-10 -22 0 -46 q10 24 0 46z M336 208 q-8 -16 0 -34 q8 18 0 34z" fill="#1d4735" />
+    </svg>
+  );
+}
