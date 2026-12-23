@@ -173,7 +173,7 @@ export default function HomePage({ user, onNavigate }) {
             <div>
               <p className="heading">Prayer Circle</p>
               <p className="small">Pray with others</p>
-              <span className="pill light"><Icon name="pray" size={15} />Open</span>
+              <span className="pill light"><Icon name="people" size={15} />Open</span>
             </div>
           </Link>
           <HelpButton />

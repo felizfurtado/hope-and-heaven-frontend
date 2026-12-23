@@ -92,7 +92,7 @@
       transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(20, 54, 39, 0.45);
     }
     .row:hover { background: var(--gold-pale); }
-    .nav a:not([aria-current]):hover { background: rgba(255, 255, 255, 0.12); }
+    .nav a:not([aria-current]):hover { background: #d5e6d8; color: var(--green); }
   }
   .btn:not(:disabled):active, .round:active, .chip:active, .pill:active, .save-verse:not(:disabled):active, .home-help:active,
   a.card:active, button.card:active, .home-banner:active, .feature:active, .feelings a:active, .feelings .feeling:active, .saints a:active .arch {
@@ -266,4 +266,32 @@
   .safety button:disabled { opacity: 0.6; }
   @media (hover: hover) { .safety button:hover:not(:disabled) { border-color: #e8c6bd; background: #f8e7e2; color: #8f3e30; } }
   .line > .safety button { flex: none; padding-inline: 18px; }
+
+  /* A saint for each feeling. */
+  .feelings.drawn.saints-row .feeling { height: 162px; padding-bottom: 9px; }
+  .feelings.drawn.saints-row .feeling::after { inset: 64% 0 0; background: linear-gradient(transparent, rgba(8, 26, 19, 0.92) 62%); }
+  .feelings.drawn.saints-row span { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+  .feelings.drawn.saints-row small { margin-top: 1px; font-size: 0.6875rem; font-weight: 500; color: var(--gold-soft); white-space: nowrap; }
+
+  /* "See all" on Home. */
+  .ask-head a.free { transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+  @media (hover: hover) { .ask-head a.free:hover { background: var(--green); color: #fff; transform: translateY(-2px); } }
+  .ask-head a.free:active { transform: scale(0.96); }
+
+  /* Open, Start and Read on the picture banners turn dark green on hover. */
+  .home-banner .pill { transition: background 0.2s ease, box-shadow 0.2s ease; }
+  @media (hover: hover) {
+    .home-banner:not([aria-disabled="true"]) .pill.light:hover { background: #0d2a20; color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45); }
+  }
+  .home-banner:not([aria-disabled="true"]) .pill.light:active { background: #0d2a20; }
+
+  /* Bell and profile: green circles with white icons, on every page. */
+  .home-brand .round, .plain-head .round[aria-label="Notifications"] { background: var(--green); border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; }
+  @media (hover: hover) {
+    .home-brand .round:hover, .plain-head .round[aria-label="Notifications"]:hover,
+    .plain-head:has(~ .settings) .round[aria-label="Notifications"]:hover { background: #2f6553; color: #fff; }
+  }
+
+  /* Bottom bar: the current tab is white; others turn light green on hover. */
+  .nav a[aria-current] { background: #fff; color: var(--green); box-shadow: 0 4px 12px rgba(5, 20, 14, 0.35); }
 }

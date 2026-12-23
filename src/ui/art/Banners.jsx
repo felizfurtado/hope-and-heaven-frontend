@@ -33,43 +33,31 @@ export function ComfortScene() {
   );
 }
 
-// Candles standing in a ring.
+
+// Doves rising together at sunrise: many prayers going up.
 export function CircleScene() {
-  // [x, foot, height] for each candle, back of the ring first.
-  const ring = [[232, 78, 26], [268, 70, 30], [304, 78, 26], [208, 100, 34], [328, 100, 34], [230, 124, 42], [306, 124, 42], [268, 134, 50]];
+  const dove = "M0 14 q12 -4 18 4 q3 -18 22 -22 q-3 16 -12 24 q11 1 18 -5 q-6 19 -27 17 q-15 -1 -19 -18z";
   return (
     <svg {...frame}>
       <defs>
-        <radialGradient id="pc-room" cx="0.74" cy="0.55" r="0.65">
-          <stop offset="0" stopColor="#8a5a22" />
-          <stop offset="0.45" stopColor="#35462a" />
-          <stop offset="1" stopColor="#0f2b20" />
-        </radialGradient>
-        <radialGradient id="pc-glow">
-          <stop offset="0" stopColor="#ffd98a" stopOpacity="0.75" />
-          <stop offset="1" stopColor="#ffd98a" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="pc-wax" x1="0" x2="1">
-          <stop offset="0" stopColor="#fff8e6" />
-          <stop offset="1" stopColor="#d9bd8a" />
+        <linearGradient id="pc-sky" x1="0" y1="0" x2="1" y2="0.6">
+          <stop offset="0" stopColor="#10301f" />
+          <stop offset="0.5" stopColor="#35634f" />
+          <stop offset="1" stopColor="#d9a65c" />
         </linearGradient>
+        <radialGradient id="pc-sun">
+          <stop offset="0" stopColor="#fff1c6" />
+          <stop offset="1" stopColor="#fff1c6" stopOpacity="0" />
+        </radialGradient>
       </defs>
-      <rect width="360" height="150" fill="url(#pc-room)" />
-      <ellipse cx="268" cy="108" rx="62" ry="30" fill="none" stroke="#f0c873" strokeWidth="1.5" strokeDasharray="2 6" strokeLinecap="round" />
-      <path d="M264 84h8v12h10v7h-10v25h-8v-25h-10v-7h10z" fill="#ffe7a8" opacity="0.55" />
-      {ring.map(([x, foot, h]) => {
-        const w = 8 + h / 10;
-        const top = foot - h;
-        return (
-          <g key={x + "-" + foot}>
-            <circle cx={x} cy={top - 8} r={h * 0.5} fill="url(#pc-glow)" />
-            <ellipse cx={x} cy={foot} rx={w} ry="3.5" fill="#0a2017" opacity="0.6" />
-            <rect x={x - w / 2} y={top} width={w} height={h} rx="2.5" fill="url(#pc-wax)" />
-            <path d={`M${x} ${top - 16} q7 9 0 14 q-7 -5 0 -14z`} fill="#ffb648" />
-            <path d={`M${x} ${top - 9} q3.500 4.500 0 6.500 q-3.500 -2 0 -6.500z`} fill="#fff3c4" />
-          </g>
-        );
-      })}
+      <rect width="360" height="150" fill="url(#pc-sky)" />
+      <circle cx="290" cy="112" r="92" fill="url(#pc-sun)" />
+      <circle cx="290" cy="112" r="26" fill="#ffe09a" />
+      <path d="M130 150 Q210 100 292 120 T360 108 V150z" fill="#3e705b" />
+      <path d="M60 150 Q180 118 270 136 T360 130 V150z" fill="#14392c" />
+      <path d={dove} transform="translate(214 62) scale(1.15)" fill="#fffdf5" />
+      <path d={dove} transform="translate(276 30) scale(0.85)" fill="#fffdf5" opacity="0.95" />
+      <path d={dove} transform="translate(314 62) scale(0.6)" fill="#fffdf5" opacity="0.85" />
     </svg>
   );
 }

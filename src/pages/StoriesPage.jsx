@@ -62,7 +62,7 @@ export default function StoriesPage({ kind }) {
     if (!saints) return undefined;
     let cancelled = false;
     getCommunityMe()
-      .then((d) => !cancelled && setCanModerate(Boolean(d?.can_moderate)))
+      .then((d) => !cancelled && setCanModerate(Boolean(d?.can_add_saint_story)))
       .catch(() => {});
     return () => {
       cancelled = true;
