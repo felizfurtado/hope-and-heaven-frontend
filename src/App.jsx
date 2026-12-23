@@ -168,12 +168,16 @@ function App() {
         },
       });
 
+      // Google's own button, as wide as the form. It draws once per call, so
+      // clear the last one first.
+      buttonContainer.replaceChildren();
       window.google.accounts.id.renderButton(buttonContainer, {
         theme: "outline",
         size: "large",
-        text: "continue_with",
+        text: mode === "signup" ? "signup_with" : "signin_with",
         shape: "pill",
-        width: 320,
+        logo_alignment: "center",
+        width: Math.min(buttonContainer.offsetWidth || 320, 400),
       });
 
       return true;
@@ -186,7 +190,7 @@ function App() {
     }, 200);
 
     return () => clearInterval(timer);
-  }, [showLogin, finishLogin]);
+  }, [showLogin, finishLogin, mode]);
 
   const handleEmailSubmit = async (event) => {
     event.preventDefault();
@@ -275,31 +279,35 @@ function App() {
       <div className="auth">
         <div className="auth-hero">
           <SignInScene />
-          <div className="auth-words">
-            <span className="auth-brand"><img src={logo} alt="" />Hope &amp; Heaven</span>
-            <h1>You are never alone.</h1>
-            <p>A verse, a prayer and people praying for you.</p>
+          <Link to="/explore" className="auth-guest">Continue as guest</Link>
+          <div className="auth-brand">
+            <img src={logo} alt="" />
+            <p>Hope &amp; Heaven</p>
           </div>
         </div>
 
         <div className="auth-sheet">
-          <h2>{signup ? "Create your account" : "Welcome back"}</h2>
-          <div id="google-button" className="auth-google" />
-          <p className="auth-or">or use email</p>
+          <div className="auth-title">
+            <h1>{signup ? "Create account" : "Welcome back"}</h1>
+            <p>{signup ? "Join us. You are never alone." : "You are never alone."}</p>
+          </div>
 
           <form onSubmit={handleEmailSubmit} className="auth-form">
             {signup && field("name", { type: "text", autoComplete: "name", placeholder: "Your name", "aria-label": "Your name", maxLength: 60 })}
             {field("email", { type: "email", required: true, autoComplete: "email", placeholder: "Email", "aria-label": "Email" })}
             {field("password", { type: "password", required: true, autoComplete: signup ? "new-password" : "current-password", placeholder: signup ? "Password (8+ characters)" : "Password", "aria-label": "Password" })}
             {message && <p role="status" className="auth-message">{message}</p>}
-            <button type="submit" className="btn" disabled={loading}>{loading ? "Please wait…" : signup ? "Create account" : "Sign in"}</button>
+            <button type="submit" className="btn" disabled={loading}>{loading ? "Please wait…" : signup ? "Sign up" : "Sign in"}</button>
           </form>
 
-          <div className="auth-links">
-            <button type="button" className="link" onClick={() => { setMode(signup ? "signin" : "signup"); setMessage(""); }}>
-              {signup ? "Sign in instead" : "Create account"}
+          <p className="auth-or">or</p>
+          <div id="google-button" className="auth-google" />
+
+          <div className="auth-switch">
+            <span>{signup ? "Have an account?" : "New here?"}</span>
+            <button type="button" onClick={() => { setMode(signup ? "signin" : "signup"); setMessage(""); }}>
+              {signup ? "Sign in" : "Create account"}
             </button>
-            <Link to="/explore" className="link">Continue as guest</Link>
           </div>
           <p className="auth-terms">By continuing, you agree to our <a href="#/terms">Terms</a> and <a href="#/privacy">Privacy Policy</a>.</p>
         </div>
