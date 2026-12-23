@@ -6,7 +6,7 @@ const PAGES = {
   privacy: {
     title: "Privacy Policy",
     sections: [
-      ["What we collect", "When you sign in with Google we receive your name, email address and profile picture. We store what you add: prayer requests and updates, the prayers you tap, reports, saved verses and your last sign-in time."],
+      ["What we collect", "When you sign in with Google we receive your name, email address and profile picture. We store what you add: prayer requests and updates, the prayers you tap, reports, people you block, saved verses and your last sign-in time."],
       ["Who can see it", "Prayer requests and stories are visible to signed-in users as soon as you post them. If you post anonymously, others see \"Someone\", but our administrators can still tell who posted. Administrators can see your name, email, sign-in times and saved verses."],
       ["On your device", "Your browser keeps your sign-in and basic profile so you stay signed in."],
       ["Other services", "Google provides sign-in and fonts, and cdnjs provides icons. They receive technical details such as your IP address. We do not sell your information."],

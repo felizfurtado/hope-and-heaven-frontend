@@ -75,7 +75,7 @@ export default function ProfilePage({ user, onLogout }) {
           )}
         </div>
         <Section title="Your spiritual space"><Rows items={[{ icon: "save", label: "My saved verses", value: saved, to: "/saved" }, { icon: "pray", label: "My prayer requests", to: "/prayer-mine" }, { icon: "path", label: "My journeys", to: "/journeys" }]} /></Section>
-        <Section title="Preferences"><Rows items={[{ icon: "text", label: "Text size", value: TEXT_SIZES[size][0], onClick: nextSize }]} /></Section>
+        <Section title="Preferences"><Rows items={[{ icon: "text", label: "Text size", value: TEXT_SIZES[size][0], onClick: nextSize }, { icon: "people", label: "Blocked people", to: "/blocked" }]} /></Section>
         <Section title="Hope &amp; Heaven"><Rows items={[{ icon: "info", label: "About Hope & Heaven", to: "/about" }, { icon: "chat", label: "Help and support", to: "/support" }, { icon: "doc", label: "Privacy policy", to: "/privacy" }, { icon: "doc", label: "Terms", to: "/terms" }, { icon: "phone", label: "Help right now", to: "/prayer-help" }]} /></Section>
         <div className="actions">
           <Btn kind="red" icon="out" onClick={() => window.confirm("Sign out of Hope & Heaven?") && onLogout()}>Sign out</Btn>

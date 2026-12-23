@@ -91,6 +91,14 @@ export const togglePrayed = (id) =>
 export const reportPrayer = (id, reason) =>
   request(`prayers/${id}/report/`, { method: "POST", body: { reason } });
 
+export const blockPrayerAuthor = (id) =>
+  request(`prayers/${id}/block/`, { method: "POST" });
+
+export const listBlocks = () => request("blocks/");
+
+export const unblock = (id) =>
+  request(`blocks/${id}/`, { method: "DELETE" });
+
 export const saveUpdate = (id, updateText) =>
   request(`prayers/${id}/`, {
     method: "PATCH",

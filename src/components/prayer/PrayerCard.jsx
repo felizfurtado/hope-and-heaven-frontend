@@ -1,18 +1,21 @@
 import { useRef, useState } from "react";
 import { categoryLabel } from "../../services/community";
 import {
+  blockPrayerAuthor,
   deletePrayer,
+  reportPrayer,
   publishPrayer,
   togglePrayed,
 } from "../../services/prayers";
 import DeleteButton from "../community/DeleteButton";
 import HeldNotice from "../community/HeldNotice";
+import ReportBlock from "../community/ReportBlock";
 import timeAgo from "./timeAgo";
 import { Badge, Card, Tag } from "../../ui/ui";
 import { Icon } from "../../ui/Icon";
 
 // One prayer in the Prayer Circle feed, styled like a notification card.
-export default function PrayerCard({ item, onChange, onRemove }) {
+export default function PrayerCard({ item, onChange, onRemove, onBlocked }) {
   const [prayError, setPrayError] = useState("");
   const praying = useRef(false); // ignores taps while one is being saved
 
@@ -88,6 +91,16 @@ export default function PrayerCard({ item, onChange, onRemove }) {
       {item.can_delete && !item.is_mine && <div style={{ marginTop: 12 }}><DeleteButton onDelete={handleDelete} /></div>}
 
       {prayError && <p role="alert" className="error small">{prayError}</p>}
+
+      {!item.is_mine && !item.state && (
+        <ReportBlock
+          onReport={() => reportPrayer(item.id, "Reported from the Prayer Circle")}
+          onBlock={async () => {
+            await blockPrayerAuthor(item.id);
+            onBlocked(item.id);
+          }}
+        />
+      )}
 
     </Card>
   );

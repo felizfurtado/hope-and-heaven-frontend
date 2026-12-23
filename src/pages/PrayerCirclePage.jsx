@@ -14,7 +14,7 @@ function Feed({ category }) {
       list={list}
       empty={category ? "No requests in this category yet." : "Be the first to ask for prayer."}
       render={(item) => (
-        <PrayerCard key={item.id} item={item} onChange={list.updateItem} onRemove={list.removeItem} />
+        <PrayerCard key={item.id} item={item} onChange={list.updateItem} onRemove={list.removeItem} onBlocked={(id) => { list.removeItem(id); list.retry(); }} />
       )}
     />
   );

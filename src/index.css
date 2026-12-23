@@ -258,4 +258,12 @@
     .auth-switch { margin-top: 10px; }
     .auth-terms { margin-top: 8px; }
   }
+
+  /* Report and Block, set apart under other people's posts. */
+  .safety-area { margin-top: 18px; padding-top: 16px; border-top: 1px solid #ebe5d5; }
+  .safety { display: flex; gap: 10px; }
+  .safety button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 8px 12px; border: 1px solid #e2dccb; border-radius: 21px; background: var(--card); color: var(--muted); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+  .safety button:disabled { opacity: 0.6; }
+  @media (hover: hover) { .safety button:hover:not(:disabled) { border-color: #e8c6bd; background: #f8e7e2; color: #8f3e30; } }
+  .line > .safety button { flex: none; padding-inline: 18px; }
 }

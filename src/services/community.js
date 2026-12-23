@@ -54,3 +54,6 @@ export const createSaintStory = (body) =>
   request("saint-stories/", { method: "POST", body });
 export const deleteSaintStory = (id) =>
   request(`saint-stories/${id}/`, { method: "DELETE" });
+
+export const blockStoryAuthor = (id) =>
+  request(`stories/${id}/block/`, { method: "POST" });

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import HomePage from "./pages/HomePage";
 import ExplorePage from "./pages/ExplorePage";
 import SubtopicPage from "./pages/SubtopicPage";
+import BlockedPage from "./pages/BlockedPage";
 import SavedPage from "./pages/SavedPage";
 import QuestionsPage from "./pages/QuestionsPage";
 import SplashScreen from "./components/layout/SplashScreen";
@@ -348,6 +349,9 @@ function App() {
         return <LegalPage kind={currentPage} {...go} />;
       case "prayer-help":
         return <PrayerHelpPage {...go} />;
+      case "blocked":
+        return <BlockedPage />;
+
       case "saved":
         return <SavedPage {...go} />;
       case "profile":

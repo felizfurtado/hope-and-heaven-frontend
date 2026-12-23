@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import DeleteButton from "../components/community/DeleteButton";
 import HeldNotice from "../components/community/HeldNotice";
+import ReportBlock from "../components/community/ReportBlock";
 import timeAgo from "../components/prayer/timeAgo";
 import { Btn, Failed, Head, Loading, Tag } from "../ui/ui";
 import { send, store, useStored } from "../ui/account";
 import {
+  blockStoryAuthor,
   categoryLabel,
   deleteSaintStory,
   deleteStory,
@@ -23,7 +25,6 @@ export default function StoryPage({ kind, id, onNavigate }) {
   const back = saint ? "saint-stories" : "stories";
   const [story, setStory] = useState(null);
   const [error, setError] = useState("");
-  const [reported, setReported] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -48,11 +49,6 @@ export default function StoryPage({ kind, id, onNavigate }) {
     await publishStory(id);
     setStory((current) => ({ ...current, state: "" }));
   };
-
-  const report = () =>
-    reportStory(id, "Reported from the story page")
-      .then(() => setReported("Thank you, we'll look at it."))
-      .catch((err) => setReported(err.message));
 
   const hope = useStored("hh-hope", NONE);
   const gave = hope.includes(id);
@@ -84,8 +80,15 @@ export default function StoryPage({ kind, id, onNavigate }) {
               {!saint && <Btn kind="gold" icon={gave ? "check" : undefined} aria-pressed={gave} onClick={toggleHope}>{gave ? "Encouraged you" : "This encouraged me"}</Btn>}
               {!saint && <Btn to="/story-new" icon="pen">Share your story</Btn>}
               {story.can_delete && <DeleteButton onDelete={remove} />}
-              {!saint && !story.is_mine && !reported && <button type="button" className="link muted" onClick={report}>Report this story</button>}
-              {reported && <p role="status" className="small muted center">{reported}</p>}
+              {!saint && !story.is_mine && !story.state && (
+                <ReportBlock
+                  onReport={() => reportStory(id, "Reported from the story page")}
+                  onBlock={async () => {
+                    await blockStoryAuthor(id);
+                    onNavigate(back);
+                  }}
+                />
+              )}
             </div>
           </>
         )}
