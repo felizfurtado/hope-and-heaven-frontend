@@ -51,7 +51,7 @@
   :root .ca-line:hover { background: var(--green); color: #fff; }
   :root .pc-outline:not(:disabled):hover { background: var(--green); color: #fff; }
   :root :is(.ca-round, .ca-prev, .pc-close, .pc-rail button, .hm-round):hover { transform: translateY(-2px) scale(1.07); box-shadow: var(--lift); }
-  :root :is(.ca-prev:hover, .pc-close:hover, .cf-scene-header .round:hover) .icon { transform: translateX(-3px); }
+  :root :is(.ca-prev:hover, .pc-close:hover, .cf-scene-header .round:not([aria-label="Home"]):hover) .icon { transform: translateX(-3px); }
   :root .btn:not(:disabled):hover .icon { transform: scale(1.18) rotate(-6deg); }
   :root .ca-round:hover .icon { transform: scale(1.14); }
   :root :is(.hm-saved, .ca-story):hover { transform: translateY(-1px); filter: brightness(1.3); }

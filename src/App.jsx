@@ -7,7 +7,7 @@ import BlockedPage from "./pages/BlockedPage";
 import SavedPage from "./pages/SavedPage";
 import QuestionsPage from "./pages/QuestionsPage";
 import PageLoader from "./components/layout/PageLoader";
-import GetStartedPage from "./pages/GetStartedPage";
+import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import { apiUrl } from "./services/api";
 import { fromHash, toHash } from "./services/routes";
@@ -120,7 +120,7 @@ function App() {
   const showLogin =
     !user && (currentPage === "login" || !PUBLIC_PAGES.includes(currentPage));
 
-  // Before sign-in: the welcome page first, unless someone asked to sign in.
+  // Before sign-in: the public home page first, unless someone asked to sign in.
   const showWelcome = showLogin && currentPage !== "login" && !started;
 
   // Google authentication
@@ -284,9 +284,6 @@ function App() {
 
   // Render current page
   const renderPage = () => {
-    if (showWelcome) {
-      return <GetStartedPage logoSrc={logo} onGetStarted={() => setStarted(true)} termsUrl="#/terms" privacyUrl="#/privacy" />;
-    }
     if (showLogin) return renderLogin();
 
     const feeling = params.f
@@ -378,14 +375,34 @@ function App() {
     return user ? <HomePage {...go} /> : <ExplorePage {...go} />;
   };
 
+  // From the public page to the sign-in form, on "log in" or "create account".
+  const openSignIn = (next) => {
+    setMode(next);
+    setMessage("");
+    setStarted(true);
+    window.scrollTo({ top: 0 });
+  };
+
   // Which tab lights up, and whether the screen is the dark green one.
   const shellPage = showLogin ? "login" : { community: "prayers" }[currentPage] || currentPage;
 
   return (
     <>
-      <Shell page={shellPage} dark={showLogin || currentPage === "prayer-sent"}>
-        {renderPage()}
-      </Shell>
+      {showWelcome ? (
+        // Outside the app frame: this page uses the whole screen, on computers too.
+        <LandingPage
+          logoSrc={logo}
+          onGetStarted={() => openSignIn("signup")}
+          onLogin={() => openSignIn("signin")}
+          termsUrl="#/terms"
+          privacyUrl="#/privacy"
+          contactEmail="support@hopeandheaven.com"
+        />
+      ) : (
+        <Shell page={shellPage} dark={showLogin || currentPage === "prayer-sent"}>
+          {renderPage()}
+        </Shell>
+      )}
 
       {showLoader && <PageLoader logoSrc={logo} delay={0} />}
     </>

@@ -3,11 +3,15 @@ import { getPage, request } from "./prayers";
 
 export const listNotifications = (cursor) => getPage("notifications/", cursor);
 
-// { total, unread, can_send }
-export const getNotificationSummary = () => request("notifications/summary/");
+// { total, unread, can_send, prayers_today }. "Today" starts at this device's midnight.
+export const getNotificationSummary = () => {
+  const midnight = new Date();
+  midnight.setHours(0, 0, 0, 0);
+  return request(`notifications/summary/?since=${encodeURIComponent(midnight.toISOString())}`);
+};
 
-export const sendNotification = (title, message) =>
-  request("notifications/", { method: "POST", body: { title, message } });
+export const sendNotification = (title, message, svg = "") =>
+  request("notifications/", { method: "POST", body: { title, message, svg } });
 
 export const markRead = (id) =>
   request(`notifications/${id}/read/`, { method: "POST" });

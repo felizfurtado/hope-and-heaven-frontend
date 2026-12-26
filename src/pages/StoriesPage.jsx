@@ -1,13 +1,13 @@
-import { createElement, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "../ui/Link";
 import { drawnSaint } from "../ui/lib";
 import BrandBar from "../ui/BrandBar";
 import { Icon } from "../ui/Icon";
 import { TodayMaximilianArt } from "../ui/art/StoriesArt";
-import { PadrePioArt, SadArt } from "../ui/art/HomeArt";
 import { Btn, Failed, Loading, SaintArt } from "../ui/ui";
 import CategoryPick from "../ui/CategoryPick";
 import AllSaints from "../components/community/AllSaints";
+import saintPicture from "../components/community/saintPicture";
 import StoryFeed from "../components/community/StoryFeed";
 import PrayerGrid from "../components/prayer/PrayerGrid";
 import { openAt } from "../components/prayer/feed";
@@ -15,7 +15,7 @@ import { useStored } from "../ui/account";
 import "../ui/prayer-circle.css";
 import { SAINTS } from "../ui/data";
 import usePagedPrayers from "../components/prayer/usePagedPrayers";
-import { getCommunityMe, listSaintStories, listStories, saintImage } from "../services/community";
+import { getCommunityMe, listSaintStories, listStories } from "../services/community";
 import "../ui/stories.css";
 
 const NONE = [];
@@ -113,15 +113,6 @@ function useSaints(enabled) {
     });
   }
   return saints;
-}
-
-const DRAWINGS = { "st-monica": SadArt, "st-padre-pio": PadrePioArt };
-
-function saintPicture(saint) {
-  if (saint.drawn) return <SaintArt saint={saint.drawn} />;
-  const Drawing = DRAWINGS[saint.slug];
-  if (Drawing) return createElement(Drawing, { viewBox: "50 40 300 400" });
-  return saint.slug ? <img src={saintImage(saint.slug)} alt="" loading="lazy" /> : null;
 }
 
 // kind: "hope" (the People tab) or "saint" (the Saints tab).

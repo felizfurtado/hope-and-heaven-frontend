@@ -60,3 +60,7 @@
 .hm .hm-round { position: relative; }
 .hm-save:disabled { opacity: 0.55; }
 .hm-header { top: calc(14px + env(safe-area-inset-top)); }
+
+/* Bell and profile look the same as on the other pages. */
+.hm .hm-top .hm-round, .hm header .hm-round { background: var(--green); border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; }
+.hm header .hm-round:hover { background: #2f6553; color: #fff; }
