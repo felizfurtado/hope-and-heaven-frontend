@@ -1,0 +1,62 @@
+/* Home: the supplied styles, unchanged apart from the additions at the end. */
+.hm { position: relative; max-width: 480px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: 0 16px calc(110px + env(safe-area-inset-bottom)); box-sizing: border-box; background: #efe7d3; color: #1b2a24; font-family: "Red Hat Text", system-ui, sans-serif; }
+.hm *, .hm *::before { box-sizing: border-box; }
+.hm button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.hm button:focus-visible { outline: 3px solid #b98a1f; outline-offset: 2px; }
+.hm h1, .hm h2, .hm p { margin: 0; }
+
+.hm-scene { position: relative; height: 340px; margin: 0 -16px; overflow: hidden; background: #142a22; color: #fff; }
+.hm-scene-fade { position: absolute; inset: 0 0 auto; height: 90px; background: linear-gradient(rgba(20,42,34,0.75), rgba(20,42,34,0)); }
+.hm-header { position: absolute; left: 16px; right: 16px; top: 14px; display: flex; align-items: center; gap: 8px; height: 48px; }
+.hm-logo { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: #efe7d3; }
+.hm-logo img { width: 32px; height: 32px; object-fit: contain; }
+.hm-brand { flex: 1; min-width: 0; margin-left: 2px; }
+.hm-brand-name { font-size: 19px; font-family: "Red Hat Display", sans-serif; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+.hm-brand-by { margin-top: 2px; font-size: 10px; font-weight: 600; letter-spacing: 0.24em; }
+.hm .hm-round { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #efe7d3; color: #1b352c; }
+.hm-hello { position: absolute; left: 20px; right: 20px; bottom: 56px; }
+.hm-hello p { font-size: 14px; font-weight: 500; color: #f0dca7; }
+.hm-hello h1 { margin-top: 2px; font-size: 29px; line-height: 1.25; font-family: "Red Hat Display", sans-serif; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.hm-verse { position: relative; margin-top: -42px; padding: 20px 20px 16px; border: 1px solid #e3ddcb; border-radius: 28px; background: #fffefa; box-shadow: 0 8px 20px rgba(27,53,44,0.1); }
+.hm-verse-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: #55645c; }
+.hm-verse-top h2 { font-size: 15px; font-weight: 600; color: #745812; }
+.hm-verse > p { margin: 12px 0 16px; font: 400 23px/1.4 Lora, serif; }
+.hm-verse-actions { display: flex; align-items: center; gap: 8px; }
+.hm .hm-save { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 22px; background: #1b352c; color: #fff; font-size: 15px; font-weight: 600; }
+.hm .hm-save[aria-pressed="true"] { background: #f0dca7; color: #1b352c; }
+.hm .hm-share { background: #e0eadf; }
+.hm .hm-saved { min-height: 44px; margin-left: auto; padding: 0 4px; font-size: 14px; font-weight: 600; color: #1b352c; }
+
+.hm-title { display: flex; align-items: center; justify-content: space-between; margin: 28px 0 14px; }
+.hm-title h2 { font-size: 19px; line-height: 1.3; font-family: "Red Hat Display", sans-serif; font-weight: 800; color: #1b352c; }
+.hm-title p { margin-top: 2px; font-size: 15px; line-height: 1.35; color: #745812; }
+.hm .hm-all { flex: none; height: 44px; padding: 0 16px; border-radius: 22px; background: #f0dca7; color: #1b352c; font-size: 14px; font-weight: 600; }
+
+.hm-faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; }
+.hm .hm-faces button { display: flex; flex-direction: column; align-items: center; gap: 8px; border-radius: 20px; font-size: 14px; font-weight: 600; white-space: nowrap; color: #1b352c; }
+.hm-face { position: relative; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; transition: transform 0.15s; }
+.hm-faces button:active .hm-face { transform: scale(0.95); }
+
+.hm-explore { display: grid; gap: 10px; }
+.hm-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.hm .hm-banner { position: relative; display: block; width: 100%; height: 200px; border-radius: 26px; overflow: hidden; background: #143d33; color: #fff; }
+.hm-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,24,20,0.72) 0%, rgba(8,24,20,0.45) 42%, rgba(8,24,20,0) 60%); }
+.hm-banner-text { position: absolute; z-index: 1; left: 18px; bottom: 18px; width: 52%; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; font-size: 15px; line-height: 1.4; }
+.hm-banner-text strong { font-size: 25px; line-height: 1.15; font-family: "Red Hat Display", sans-serif; font-weight: 800; letter-spacing: -0.02em; }
+.hm-pill { display: flex; align-items: center; height: 40px; margin-top: 8px; padding: 0 20px; border-radius: 20px; background: #f0dca7; color: #1b352c; font-weight: 600; }
+.hm .hm-card { position: relative; display: block; height: 205px; border-radius: 26px; overflow: hidden; background: #142a22; color: #fff; }
+.hm-card-art { position: absolute; inset: 0 0 auto; height: 150px; }
+.hm-card::after { content: ""; position: absolute; inset: auto 0 0; height: 122px; background: linear-gradient(rgba(20,42,34,0), #142a22 52%); }
+.hm-card-text { position: absolute; z-index: 1; left: 16px; right: 12px; bottom: 14px; font-size: 14px; line-height: 1.35; }
+.hm-card-text strong { display: block; margin-bottom: 2px; font-size: 19px; line-height: 1.25; font-family: "Red Hat Display", sans-serif; font-weight: 800; }
+
+@media (max-width: 350px) { .hm-brand-name { font-size: 16px; } .hm-logo { width: 40px; height: 40px; } .hm-face { width: 80px; height: 80px; } .hm-verse > p { font-size: 20px; } .hm-hello h1 { font-size: 25px; } .hm-banner-text { width: 60%; } }
+
+/* ---------- Additions for this app ---------- */
+/* The app already has a bottom bar, so the page needs less room underneath. */
+.hm { width: 100%; padding-bottom: 16px; }
+.hm a.hm-all, .hm a.hm-saved { display: flex; align-items: center; }
+.hm .hm-round { position: relative; }
+.hm-save:disabled { opacity: 0.55; }
+.hm-header { top: calc(14px + env(safe-area-inset-top)); }

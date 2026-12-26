@@ -1,8 +1,12 @@
 import { useState } from "react";
+import PrayerFeed from "../components/prayer/PrayerFeed";
+import PrayerGrid from "../components/prayer/PrayerGrid";
+import { openAt } from "../components/prayer/feed";
 import PrayerHeader from "../ui/PrayerHeader";
-import { Btn, Card, Paged, Tag } from "../ui/ui";
+import { Btn, Card, Failed, Loading, Tag } from "../ui/ui";
 import timeAgo from "../components/prayer/timeAgo";
 import usePagedPrayers from "../components/prayer/usePagedPrayers";
+import "../ui/prayer-circle.css";
 import { deletePrayer, listMyPrayers, saveUpdate } from "../services/prayers";
 
 const MAX_UPDATE = 300;
@@ -139,24 +143,56 @@ function MyPrayerCard({ item, onChange, onRemove, onHelp }) {
   );
 }
 
+const tileNote = (item) =>
+  item.status === "approved" ? item.prayer_count : STATUS[item.status] || STATUS.pending;
+
 export default function MyPrayersPage({ onNavigate }) {
   const list = usePagedPrayers(listMyPrayers);
+  const [open, setOpen] = useState(null); // the full-screen view
+
+  let content;
+  if (list.loading) content = <Loading />;
+  else if (list.error) content = <Failed text={list.error} onRetry={list.retry} />;
+  else {
+    content = (
+      <>
+        {list.items.length > 0 ? (
+          <PrayerGrid items={list.items} note={tileNote} onOpen={(i) => setOpen(openAt(list.items, i))} />
+        ) : (
+          <div className="pc-note">
+            <h2>You haven’t asked for prayer yet.</h2>
+            <p>Whatever it is, you don’t have to carry it alone.</p>
+          </div>
+        )}
+        {(list.hasMore || list.moreError) && (
+          <div className="pc-note">
+            {list.moreError && <p className="error" role="alert">{list.moreError}</p>}
+            {list.hasMore && <button type="button" className="pc-outline" disabled={list.loadingMore} onClick={list.loadMore}>{list.loadingMore ? "Loading…" : "Show earlier requests"}</button>}
+          </div>
+        )}
+      </>
+    );
+  }
 
   return (
     <>
       <PrayerHeader mine />
-      <div className="body">
+      <div className="pc-actions">
         <Btn to="/prayer-new" kind="gold" icon="pen">Request prayer</Btn>
-        <div style={{ marginTop: -12 }}>
-          <Paged
-            list={list}
-            empty="You haven’t asked for prayer yet. Whatever it is, you don’t have to carry it alone."
-            render={(item) => (
-              <MyPrayerCard key={item.id} item={item} onChange={list.updateItem} onRemove={list.removeItem} onHelp={() => onNavigate("prayer-help")} />
-            )}
-          />
-        </div>
       </div>
+      <div className="pc-content">{content}</div>
+
+      {open && (
+        <PrayerFeed
+          {...open}
+          mine
+          list={list}
+          onClose={() => setOpen(null)}
+          details={(item) => (
+            <MyPrayerCard key={item.id} item={item} onChange={list.updateItem} onRemove={list.removeItem} onHelp={() => onNavigate("prayer-help")} />
+          )}
+        />
+      )}
     </>
   );
 }

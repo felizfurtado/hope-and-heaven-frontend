@@ -1,0 +1,45 @@
+/* Stories: the supplied styles, then additions for this app. */
+.st { position: relative; max-width: 480px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: 0 16px calc(110px + env(safe-area-inset-bottom)); box-sizing: border-box; background: #efe7d3; color: #1b2a24; font-family: "Red Hat Text", system-ui, sans-serif; }
+.st * { box-sizing: border-box; }
+.st h1, .st h2, .st p { margin: 0; }
+
+
+.st-hero { margin-top: 8px; padding: 22px 18px 18px; border-radius: 28px; color: #fff; background: radial-gradient(circle at 100% 0%, #6b7d5e 0%, rgba(107,125,94,0) 62%), linear-gradient(165deg, #2c614f 0%, #1b352c 85%); box-shadow: 0 10px 22px rgba(27,53,44,0.2); }
+.st-hero h1 { margin: 0 4px; font: 800 30px/1.1 "Red Hat Display", sans-serif; letter-spacing: -0.02em; }
+.st-hero p { margin: 4px 4px 0; font-size: 16px; line-height: 1.4; color: #e0eadf; }
+.st-switch { display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; padding: 4px; border-radius: 27px; background: #142a22; }
+.st .st-tab { height: 46px; border-radius: 23px; font-size: 15px; font-weight: 600; text-align: center; }
+.st .st-tab-on { background: #efe7d3; color: #1b352c; }
+
+.st .st-today { position: relative; display: block; width: 100%; height: 292px; margin-top: 22px; border-radius: 28px; overflow: hidden; background: #2b3a22; color: #fff; }
+.st-today-wide { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.st-today-art { position: absolute; top: 0; right: 0; bottom: 0; width: 64%; }
+.st-today-art img { width: 100%; height: 100%; object-fit: cover; }
+.st-today-fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(90deg, rgba(30,24,10,0.82) 0%, rgba(30,24,10,0.55) 38%, rgba(30,24,10,0) 62%); }
+.st-today-blend { background: linear-gradient(90deg, #2b3a22 36%, rgba(43,58,34,0) 68%); }
+.st-today-text { position: absolute; left: 20px; bottom: 20px; width: 50%; display: flex; flex-direction: column; align-items: flex-start; font-size: 15px; line-height: 1.4; }
+.st-today-label { font-weight: 600; color: #f0dca7; }
+.st-today-text strong { margin: 4px 0 6px; font: 800 30px/1.08 "Red Hat Display", sans-serif; letter-spacing: -0.02em; }
+.st-pill { display: flex; align-items: center; height: 42px; margin-top: 14px; padding: 0 22px; border-radius: 21px; background: #f0dca7; color: #1b352c; font-weight: 600; }
+
+
+.st .st-main { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 54px; margin-top: 30px; border-radius: 27px; background: #1b352c; color: #fff; font-size: 16px; font-weight: 600; }
+.st .st-main-top { margin-top: 22px; }
+.st-people { display: grid; gap: 12px; margin-top: 16px; }
+.st .st-story { display: block; width: 100%; padding: 20px; border: 1px solid #e3ddcb; border-radius: 26px; background: #fffefa; }
+.st-story strong { display: block; font: 800 19px/1.3 "Red Hat Display", sans-serif; letter-spacing: -0.02em; }
+.st-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 8px; font: 400 16px/1.55 Lora, serif; }
+.st-by { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 14px; font-weight: 600; }
+.st-avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #f0dca7; color: #6b4a0c; font-size: 15px; }
+.st-min { margin-left: auto; font-weight: 400; color: #55645c; }
+.st-empty { padding: 56px 20px; text-align: center; }
+.st-empty h2 { font: 800 21px/1.3 "Red Hat Display", sans-serif; letter-spacing: -0.02em; color: #1b352c; }
+.st-empty p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #55645c; }
+
+/* ---------- Additions for this app ---------- */
+.st { width: 100%; min-height: 0; padding-bottom: 16px; }
+/* The same header as Comfort and Prayer: full width, same spacing and buttons. */
+.st .home-brand.plain { margin: 0 -16px; }
+.st .home-brand .by { margin-top: 3px; }
+.st .st-tab { display: flex; align-items: center; justify-content: center; }
+.st-people-tab { margin: 0 -16px; }

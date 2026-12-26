@@ -1,0 +1,87 @@
+/* ==========================================================
+   Hover and press movement for the whole app, in one place.
+   `:root` keeps these above the base styles of each page.
+   Hover only runs with a mouse; phones get the press effect.
+   ========================================================== */
+:root { --ease: cubic-bezier(0.22, 1, 0.36, 1); --lift: 0 18px 34px -16px rgba(12, 40, 29, 0.55); }
+
+/* ---------- how things move ---------- */
+:root :is(.cf-card, .cf-banner, .hm-banner, .hm-card, .hm-verse, .cf-list button, .pc-tile, .feature, .card:is(a, button)) {
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), filter 0.35s ease, border-radius 0.45s var(--ease);
+}
+:root :is(.btn, .round, .chip, .pill, .hm-save, .hm-all, .hm-saved, .hm-pill, .cf-pill, .pc-outline, .pc-close, .pc-rail button, .pc-read, .pc-end button, .ca-round, .ca-continue, .ca-prev, .ca-dark, .ca-line, .ca-story, .link, .nav a, .tabs a, .input, .cf-search, .as-search) {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, filter 0.25s ease;
+}
+:root :is(.cf-card, .cf-banner, .hm-banner, .hm-card-art, .hm-face, .cf-face > span, .feature) > :is(svg, img) { transition: transform 0.9s var(--ease); }
+:root :is(.cf-arrow, .nav a .icon, .btn .icon, .ca-round .icon, .ca-prev .icon, .pc-close .icon, .hm-all, .cf-card > span, .hm-card-text, .pc-tile-text, .pc-tile-note, .cf-face, .hm-face) {
+  transition: transform 0.45s var(--ease), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+/* A band of light that crosses a banner once. */
+.cf-banner, .hm-banner { isolation: isolate; }
+.cf-banner::before, .hm-banner::before {
+  content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; left: 0; width: 45%; pointer-events: none; opacity: 0;
+  background: linear-gradient(100deg, transparent, rgba(255, 246, 214, 0.22), transparent);
+  transform: translateX(-120%) skewX(-12deg);
+}
+
+@media (hover: hover) {
+  /* picture cards and banners: lift, zoom the picture, sweep the light */
+  :root :is(.cf-card, a.cf-banner, .hm-banner, .hm-card, .feature):hover { transform: translateY(-5px); box-shadow: var(--lift); }
+  :root :is(.cf-card, a.cf-banner, .hm-banner, .feature):hover > :is(svg, img),
+  :root .hm-card:hover .hm-card-art > svg { transform: scale(1.08); }
+  :root :is(a.cf-banner, .hm-banner):hover::before { opacity: 1; transform: translateX(320%) skewX(-12deg); transition: transform 0.95s var(--ease), opacity 0.2s ease; }
+  :root :is(.cf-card:hover > span, .hm-card:hover .hm-card-text) { transform: translateY(-4px); }
+  :root :is(.hm-banner, a.cf-banner):hover :is(.hm-pill, .cf-pill) { transform: translateX(5px); box-shadow: 0 8px 18px -8px rgba(240, 220, 166, 0.7); }
+  :root .hm-verse:hover { transform: translateY(-3px); box-shadow: var(--lift); }
+
+  /* round feeling pictures: rise, with a gold ring */
+  :root .hm-faces button:hover .hm-face { transform: translateY(-4px) scale(1.06); box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px #c9982e, var(--lift); }
+  :root .cf-faces button:hover .cf-face { transform: translateY(-3px) scale(1.08); border-color: rgba(201, 152, 46, 0.55); }
+  :root .cf-faces button[aria-pressed="true"]:hover .cf-face { border-color: #c9982e; }
+  :root :is(.hm-faces, .cf-faces) button:hover :is(.hm-face, .cf-face > span) > svg { transform: scale(1.12); }
+
+  /* rows of topics and questions: nudge, arrow runs ahead */
+  :root .cf-list button:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -18px rgba(12, 40, 29, 0.6); filter: brightness(0.975) saturate(1.15); }
+  :root .cf-list button:hover .cf-arrow { transform: translateX(4px) scale(1.1); box-shadow: 0 8px 16px -8px rgba(12, 40, 29, 0.7); }
+
+  /* buttons */
+  :root :is(.hm-save, .hm-all, .pc-outline, .pc-read, .pc-end button, .ca-continue, .ca-dark, .ca-line):not(:disabled):hover { transform: translateY(-2px); box-shadow: var(--lift); }
+  :root :is(.ca-continue, .hm-all, .pc-end button):hover { filter: brightness(1.04); }
+  :root .ca-line:hover { background: var(--green); color: #fff; }
+  :root .pc-outline:not(:disabled):hover { background: var(--green); color: #fff; }
+  :root :is(.ca-round, .ca-prev, .pc-close, .pc-rail button, .hm-round):hover { transform: translateY(-2px) scale(1.07); box-shadow: var(--lift); }
+  :root :is(.ca-prev:hover, .pc-close:hover, .cf-scene-header .round:hover) .icon { transform: translateX(-3px); }
+  :root .btn:not(:disabled):hover .icon { transform: scale(1.18) rotate(-6deg); }
+  :root .ca-round:hover .icon { transform: scale(1.14); }
+  :root :is(.hm-saved, .ca-story):hover { transform: translateY(-1px); filter: brightness(1.3); }
+  :root :is(.input, .cf-search, .as-search):hover { border-color: var(--green-2); box-shadow: 0 0 0 4px rgba(30, 77, 60, 0.08); }
+
+  /* bottom bar */
+  :root .nav a:hover .icon { transform: translateY(-3px) scale(1.12); }
+}
+
+/* Stories page */
+:root :is(.st-today, .as-window, .st-main, .st-pill) { transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), filter 0.3s ease; }
+:root :is(.as-window, .st-today-wide, .st-today-art) > svg { transition: transform 0.9s var(--ease); }
+@media (hover: hover) {
+  :root :is(.st-today, .st-main):hover { transform: translateY(-4px); box-shadow: var(--lift); }
+  :root .st-today:hover :is(.st-today-wide, .st-today-art) > svg { transform: scale(1.06); }
+  :root .st-today:hover .st-pill { transform: translateX(5px); }
+  :root .as-saint:hover .as-window { transform: translateY(-5px); box-shadow: var(--lift); }
+  :root .as-saint:hover .as-window > svg { transform: scale(1.08); }
+}
+:root :is(.st-today, .st-main):active, :root .as-saint:active .as-window { transform: scale(0.97); transition-duration: 0.12s; }
+
+/* ---------- press (mouse and touch) ---------- */
+:root :is(.cf-card, a.cf-banner, .hm-banner, .hm-card, .cf-list button, .pc-tile, .feature):active { transform: scale(0.97); transition-duration: 0.12s; }
+:root :is(.hm-save, .hm-all, .pc-outline, .pc-read, .pc-end button, .ca-round, .ca-continue, .ca-prev, .ca-dark, .ca-line, .pc-close, .pc-rail button):not(:disabled):active { transform: scale(0.93); transition-duration: 0.1s; }
+:root :is(.hm-faces button:active .hm-face, .cf-faces button:active .cf-face) { transform: scale(0.93); transition-duration: 0.1s; }
+
+/* A candle or heart that has just been tapped pops. */
+:root :is(.pc-pray, .ca-save)[aria-pressed="true"] .icon { animation: hh-pop 0.5s var(--ease); }
+@keyframes hh-pop { 40% { transform: scale(1.35); } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root *, :root *::before, :root *::after { transition: none !important; animation: none !important; }
+}

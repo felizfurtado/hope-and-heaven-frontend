@@ -38,6 +38,7 @@ const PATHS = {
   find: "M10.5 4 a6.5 6.5 0 1 0 0.01 0z M15.5 15.5 L20 20",
   flag: "M5 21 V4 h12 l-2.5 4 2.5 4 H5",
   down: "M6 9 l6 6 6 -6",
+  more: "M5 12 h.01 M12 12 h.01 M19 12 h.01",
 };
 
 export function Icon({ name, size = 24, fill = "none", width = 1.9 }) {

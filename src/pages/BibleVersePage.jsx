@@ -1,12 +1,28 @@
-import { useEffect, useState } from "react";
-import * as Feelings from "../ui/art/Feelings";
+import { createElement, useEffect, useState } from "react";
+import CandlesPicture from "../components/comfort/CandlesPicture";
+import FeelingPicture from "../components/comfort/FeelingArt";
+import { paragraphs, sentences, splitVerses, thought } from "../components/comfort/answerText";
+import { feelingPicture } from "../components/comfort/feelingPictures";
 import Link from "../ui/Link";
 import { Icon } from "../ui/Icon";
-import { Btn, Card, Failed, Head, Heart, Loading, Round, SaintArt } from "../ui/ui";
-import { drawnSaint, feelingFor, share } from "../ui/lib";
+import { Failed, Round, SaintArt } from "../ui/ui";
+import { drawnSaint, share, toast } from "../ui/lib";
 import { apiFetch } from "../services/api";
+import { AngryArt, AnxiousArt, FarFromGodArt, GratefulArt, SadArt, TemptedArt } from "../ui/art/HomeArt";
+import "../ui/answer.css";
 
-// Split a block of text into paragraphs on blank lines.
+// Saints who appear in the Home drawings are shown with that same drawing.
+const DRAWINGS = {
+  "st. monica": SadArt,
+  "st. dymphna": AnxiousArt,
+  "st. jerome": AngryArt,
+  "st. francis of assisi": GratefulArt,
+  "st. augustine": FarFromGodArt,
+  "st. augustine of hippo": FarFromGodArt,
+  "st. michael": TemptedArt,
+  "st. michael the archangel": TemptedArt,
+};
+
 // Pick one passage at random, avoiding the one shown last time for this
 // question (remembered in localStorage) when there are 2 or more.
 const pickPassage = (questionId, passages) => {
@@ -37,18 +53,14 @@ const pickPassage = (questionId, passages) => {
   return chosen;
 };
 
-const toParagraphs = (text) =>
-  (text || "")
-    .split(/\n\s*\n/)
-    .map((part) => part.trim())
-    .filter(Boolean);
+const NIGHT = "#142a22";
 
+// The answer to a question, on one scrolling page.
 export default function BibleVersePage({ feeling, questionId, user, onNavigate }) {
   const [state, setState] = useState({ data: null, passage: null, error: "" });
   const [attempt, setAttempt] = useState(0);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [notice, setNotice] = useState("");
   const { data, passage, error } = state;
   const passageId = passage?.id;
 
@@ -77,98 +89,128 @@ export default function BibleVersePage({ feeling, questionId, user, onNavigate }
     };
   }, [user, passageId]);
 
-  const toggle = async () => {
+  const toggleSave = async () => {
     if (!user) return onNavigate("login");
+    if (saving) return;
+    const next = !saved;
+    setSaved(next);
     setSaving(true);
-    setNotice("");
     try {
-      const response = saved
-        ? await apiFetch(`saved-passages/${passageId}/`, { method: "DELETE" })
-        : await apiFetch("saved-passages/", {
+      const response = next
+        ? await apiFetch("saved-passages/", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ passage_id: passageId }),
-          });
+          })
+        : await apiFetch(`saved-passages/${passageId}/`, { method: "DELETE" });
       if (!response.ok) throw new Error();
-      setSaved(!saved);
     } catch {
-      setNotice("Couldn’t save just now. Please try again.");
+      setSaved(!next);
+      toast("Couldn’t save just now. Please try again.");
     } finally {
       setSaving(false);
     }
   };
 
+  const picture = feelingPicture(feeling?.name) || feelingPicture("Anxiety");
+  const { bg, tint, accent } = picture;
   const back = () => onNavigate("questions");
 
-  if (!data) {
+  if (!passage) {
+    const message = error || (data && "We’re still preparing Scripture for this question.");
     return (
-      <>
-        <Head title="Reflection" onBack={back} />
-        <div className="body">
-          {error ? <Failed text={error} onRetry={() => setAttempt((n) => n + 1)} /> : <Loading />}
+      <div className="ca" style={{ background: bg }}>
+        <div className="ca-wait">
+          <Round onClick={back} icon="back" label="Back" kind="light" />
+          {message
+            ? <Failed text={message} onRetry={error ? () => setAttempt((n) => n + 1) : undefined} />
+            : <p role="status">One moment…</p>}
         </div>
-      </>
+      </div>
     );
   }
 
-  const look = feelingFor(feeling?.name) || feelingFor("Anxiety");
-  const Art = Feelings[look.art + "Wide"];
+  const steps = sentences(passage.takeaway);
+  const { lead, body } = thought(passage.reflection);
   const saintName = data.question?.saint;
   const saintSlug = data.question?.saint_slug;
   const drawn = drawnSaint(saintSlug);
-  const thoughts = toParagraphs(passage?.reflection);
-  const longVerse = (passage?.verse_text || "").length > 160;
+  const drawing = DRAWINGS[saintName?.toLowerCase()];
+  const verseText = `“${passage.verse_text}” ${passage.bible_reference}`;
 
   return (
-    <>
-      <div className="hero" style={{ minHeight: 312, display: "flex", alignItems: "flex-end", padding: "120px 20px 24px" }}>
-        <Art className="fill" />
-        <div className="hero-top">
-          <Round onClick={back} icon="back" label="Back" kind="light" />
-          {passage && <Heart on={saved} kind="light" label={saved ? "Remove from saved verses" : "Save verse"} disabled={saving} onClick={toggle} />}
-          {passage && <Round icon="share" label="Share verse" kind="light" onClick={() => share(passage.bible_reference, `“${passage.verse_text}” ${passage.bible_reference}`)} />}
-        </div>
-        <div style={{ position: "relative", textShadow: "0 1px 10px rgba(0,0,0,0.45)" }}>
-          <h1 className="title" style={{ fontSize: longVerse ? "1.1875rem" : "1.5rem", lineHeight: 1.35, whiteSpace: "pre-line" }}>
-            {passage ? passage.verse_text : "We’re still preparing Scripture for this question."}
-          </h1>
-          {passage && <p className="strong" style={{ marginTop: 12, color: "var(--gold-soft)" }}>{passage.bible_reference}{passage.translation ? ` · ${passage.translation}` : ""}</p>}
-        </div>
+    <div className="ca" style={{ background: bg }}>
+      <div className="ca-scene">
+        <FeelingPicture name={feeling?.name || "Anxiety"} part="scene" />
+        <div className="ca-fade" style={{ background: `linear-gradient(${bg}66, ${bg}00 34%, ${bg}00 62%, ${bg})` }} />
       </div>
-      <div className="body">
-        {notice && <p className="error" role="alert">{notice}</p>}
-        <p className="muted">{data.question?.text}</p>
-        {(thoughts.length > 0 || passage?.takeaway) && (
-          <section className="stack tight">
-            <h2 className="heading">A thought for you</h2>
-            {thoughts.map((t, i) => <p key={i} className="text">{t}</p>)}
-            {passage.takeaway && <p className="text strong">{passage.takeaway}</p>}
-          </section>
+
+      <header className="ca-header">
+        <button type="button" className="ca-round" aria-label="Back" onClick={back}><Icon name="back" size={22} /></button>
+        <button type="button" className="ca-round ca-save" style={saved ? { background: "#f0dca7" } : undefined} aria-label="Save" aria-pressed={saved} onClick={toggleSave}>
+          <Icon name="save" size={20} fill={saved ? "currentColor" : "none"} />
+        </button>
+        <button type="button" className="ca-round" aria-label="Share the verse" onClick={() => share(passage.bible_reference, verseText)}>
+          <Icon name="share" size={20} />
+        </button>
+      </header>
+
+      <section className="ca-verse">
+        <h1>{data.question?.text}</h1>
+        <blockquote>
+          {splitVerses(passage.verse_text).map((v, i) => (
+            <span key={i}>{v.number && <sup>{v.number}</sup>}{v.text} </span>
+          ))}
+        </blockquote>
+        <cite>{passage.bible_reference}{passage.translation ? `, ${passage.translation}` : ""}</cite>
+      </section>
+
+      <section className="ca-sheet ca-light">
+        <h2>A thought for you</h2>
+        {lead && <p className="ca-lead" style={{ color: accent }}>{lead}</p>}
+        {body.map((text, i) => <p key={i} className="ca-body">{text}</p>)}
+
+        {steps.length > 0 && (
+          <div className="ca-step">
+            <h2>Your step for today</h2>
+            <ol className="ca-steps">
+              {steps.map((text, i) => (
+                <li key={i}>
+                  {steps.length > 1 && <span className="ca-number" style={{ background: tint, color: accent }}>{i + 1}</span>}
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         )}
-        {passage?.prayer && (
-          <Card kind="gold" className="stack tight">
-            <h2 className="heading">Pray with me</h2>
-            <p className="text" style={{ color: "#40330f", whiteSpace: "pre-line" }}>{passage.prayer}</p>
-          </Card>
-        )}
-        {saintName && (drawn ? (
-          <Link to={`/saint?id=${drawn.id}`} className="card line" style={{ padding: 14 }}>
-            <span className="arch s"><SaintArt saint={drawn} /></span>
-            <span className="grow"><span className="small muted">{saintName} understands this</span><br /><span className="card-title">Read the story</span></span>
-            <Icon name="chev" size={20} />
-          </Link>
-        ) : (
-          <Card className="line" style={{ padding: 14 }}>
-            {saintSlug && <span className="arch s"><img src={`${import.meta.env.BASE_URL}saints/${saintSlug}.webp`} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /></span>}
-            <span className="grow"><span className="small muted">A saint to walk with you</span><br /><span className="card-title">{saintName}</span></span>
-          </Card>
-        ))}
-        <div className="actions">
-          <Btn to="/prayer-new" icon="pray">Request prayer</Btn>
-          <Btn to="/journeys" kind="soft">Start a journey</Btn>
-          <Link to="/prayer-help" className="link red">I need help right now</Link>
+      </section>
+
+      <section className="ca-sheet ca-prayer">
+        <div className="ca-candles">
+          <CandlesPicture />
+          <div className="ca-fade" style={{ background: `linear-gradient(${NIGHT}00 45%, ${NIGHT} 96%)` }} />
         </div>
-      </div>
-    </>
+        <h2>Pray with me</h2>
+        {paragraphs(passage.prayer).map((text, i) => <p key={i}>{text}</p>)}
+      </section>
+
+      <section className="ca-sheet ca-end">
+        {saintName && (
+          <>
+            {(drawing || drawn || saintSlug) && (
+              <span className="ca-portrait">
+                {drawing ? createElement(drawing, { viewBox: "60 40 280 280" }) : drawn ? <SaintArt saint={drawn} /> : <img src={`${import.meta.env.BASE_URL}saints/${saintSlug}.webp`} alt="" />}
+              </span>
+            )}
+            <h2>{saintName} understands this</h2>
+            {drawn && <Link to={`/saint?id=${drawn.id}`} className="ca-story">Read the story</Link>}
+          </>
+        )}
+        <div className="ca-next">
+          <Link to="/prayer-new" className="ca-dark"><Icon name="pray" size={20} />Request prayer</Link>
+          <Link to="/journeys" className="ca-line">Journeys (coming soon)</Link>
+        </div>
+      </section>
+    </div>
   );
 }

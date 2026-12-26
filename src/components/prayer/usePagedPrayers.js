@@ -46,7 +46,8 @@ export default function usePagedPrayers(fetchPage, pollMs = 0) {
         const page = await fetchPage(null);
         if (cancelled) return;
         const latest = new Map(page.results.map((r) => [r.id, r]));
-        const oldest = page.results[page.results.length - 1]?.created_at;
+        // A page may be re-ordered for display, so look for the earliest date.
+        const oldest = page.results.map((r) => r.created_at).sort()[0];
 
         setItems((current) => {
           const known = new Set(current.map((i) => i.id));

@@ -1,0 +1,50 @@
+/* The answer to a question, on one scrolling page. */
+.ca { position: relative; flex: 1; min-height: 100vh; min-height: 100dvh; color: var(--ink); overflow-wrap: break-word; }
+.ca button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.ca-wait { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 16px; color: #fff; }
+.ca-wait > .card { align-self: stretch; color: var(--ink); }
+
+.ca-track { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.ca-track::-webkit-scrollbar { display: none; }
+.ca-page { position: relative; flex: 0 0 100%; min-width: 0; height: 100%; padding-bottom: calc(116px + env(safe-area-inset-bottom)); overflow-x: hidden; overflow-y: auto; scroll-snap-align: start; scroll-snap-stop: always; overflow-wrap: break-word; }
+.ca-pad { padding: 104px 22px calc(116px + env(safe-area-inset-bottom)); }
+.ca-page h2 { font-size: 27px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; }
+.ca h2 { font-size: 25px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; }
+.ca-fade { position: absolute; inset: 0; }
+.ca-scene { position: relative; height: 265px; overflow: hidden; }
+/* The buttons sit over the picture and stay on screen while reading. */
+.ca-header { position: sticky; z-index: 10; top: calc(14px + env(safe-area-inset-top)); display: flex; gap: 8px; height: 44px; margin: -251px 16px 207px; pointer-events: none; }
+.ca-header button { pointer-events: auto; }
+.ca .ca-round { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--card); color: var(--green); box-shadow: 0 2px 10px rgba(8, 24, 20, 0.18); }
+.ca .ca-save { margin-left: auto; }
+
+.ca-verse { padding: 10px 22px 66px; color: #fff; }
+.ca-verse h1 { font-size: 15px; line-height: 1.45; font-weight: 500; color: #e4e9dc; }
+.ca-verse blockquote { margin: 14px 0 0; font: 400 21px/1.48 var(--reading); }
+.ca-verse sup { margin-right: 5px; font: 600 12px/1 var(--sans); color: var(--gold-soft); vertical-align: 7px; }
+.ca-verse cite { display: block; margin-top: 14px; font-size: 15px; font-style: normal; font-weight: 600; color: var(--gold-soft); }
+
+.ca-lead { margin-top: 18px; font: 400 25px/1.42 var(--reading); }
+.ca-body { margin-top: 20px; font: 400 18px/1.65 var(--reading); }
+
+.ca-sheet { position: relative; margin-top: -28px; overflow: hidden; border-radius: 28px 28px 0 0; }
+.ca-light { padding: 32px 22px 70px; background: var(--cream); }
+.ca-step { margin-top: 42px; }
+.ca-steps { display: grid; gap: 16px; margin: 24px 0 0; }
+.ca-steps li { display: flex; gap: 14px; font: 400 18px/1.5 var(--reading); }
+.ca-number { display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin-top: -2px; border-radius: 50%; font: 600 15px var(--sans); }
+
+.ca-prayer { padding: 0 22px 70px; background: #142a22; color: #fff; }
+.ca-candles { position: relative; height: 270px; margin: 0 -22px 6px; overflow: hidden; }
+.ca-prayer h2 { color: var(--gold-soft); }
+.ca-prayer p { margin-top: 14px; font: 400 19px/1.55 var(--reading); }
+
+.ca-end { display: flex; flex-direction: column; align-items: center; padding: 36px 22px calc(36px + env(safe-area-inset-bottom)); background: #fbeec9; text-align: center; }
+.ca-portrait { position: relative; flex: none; width: 210px; height: 210px; overflow: hidden; border: 6px solid var(--card); border-radius: 50%; }
+.ca-portrait > * { width: 100%; height: 100%; object-fit: cover; }
+.ca-end h2 { max-width: 290px; margin-top: 22px; }
+.ca-story { display: flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0 12px; font-size: 16px; font-weight: 600; color: #7a4a0c; text-decoration: underline; text-underline-offset: 4px; }
+.ca-next { display: grid; flex: none; gap: 10px; width: 100%; margin-top: 24px; }
+.ca-dark, .ca-line { display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; border-radius: 27px; font-size: 16px; font-weight: 600; }
+.ca-dark { background: var(--green); color: #fff; }
+.ca-line { border: 1.5px solid var(--green); color: var(--green); }

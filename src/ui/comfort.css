@@ -1,0 +1,66 @@
+/* Comfort and its "How you feel" screen. */
+.cf-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.cf-title h2 { font-size: 19px; line-height: 1.3; font-weight: 600; color: var(--green); }
+.cf-title p { margin-top: 2px; font-size: 15px; color: var(--gold-text); }
+.cf-title > span { padding: 6px 14px; border-radius: 16px; background: var(--gold-soft); color: var(--green); font-size: 14px; font-weight: 600; }
+
+.cf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cf-card { position: relative; height: 205px; overflow: hidden; padding: 0; border: 0; border-radius: 26px; background: var(--green); color: #fff; text-align: left; }
+.cf-card::after { content: ""; position: absolute; inset: 58% 0 0; background: linear-gradient(rgba(8, 24, 20, 0), rgba(8, 24, 20, 0.8)); }
+.cf-card > span { position: absolute; z-index: 1; left: 16px; right: 10px; bottom: 15px; font-size: 19px; line-height: 1.2; font-weight: 600; }
+
+.cf-banners { display: grid; gap: 10px; }
+.cf-banner { position: relative; display: block; overflow: hidden; border-radius: 26px; background: #143d33; color: #fff; }
+.cf-journeys { height: 220px; }
+.cf-talk { height: 200px; }
+.cf-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 24, 20, 0.78) 0%, rgba(8, 24, 20, 0.5) 42%, rgba(8, 24, 20, 0) 62%); }
+.cf-banner-text { position: absolute; z-index: 1; left: 18px; bottom: 20px; width: 50%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 15px; line-height: 1.4; }
+.cf-banner-text strong { font-size: 27px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+.cf-talk .cf-banner-text { width: 160px; }
+.cf-pill { display: flex; align-items: center; height: 40px; margin-top: 8px; padding: 0 20px; border-radius: 20px; background: var(--gold-soft); color: var(--green); font-weight: 600; }
+.cf-soon { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--gold-soft); }
+
+/* Inner pages */
+.cf-scene { position: relative; flex: none; height: calc(296px + env(safe-area-inset-top)); overflow: hidden; color: #fff; }
+.cf-scene-art { position: absolute; top: 0; right: 0; bottom: 0; width: 80%; animation: cf-in 0.4s ease-out; }
+.cf-scene-fade { position: absolute; inset: 0; }
+.cf-scene-header { position: absolute; left: 16px; right: 16px; top: calc(14px + env(safe-area-inset-top)); display: flex; align-items: center; justify-content: space-between; height: 48px; }
+.cf-scene-header .round { background: var(--card); color: var(--green); }
+.cf-center { display: flex; align-items: center; gap: 10px; text-align: center; }
+.cf-center > span:last-child { display: flex; flex-direction: column; }
+.cf-logo-badge { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--cream); }
+.cf-logo-badge img { width: 30px; height: 30px; object-fit: contain; }
+.cf-scene-text { position: absolute; left: 20px; bottom: 46px; width: 142px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
+.cf-scene-text h1 { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+.cf-scene-text p { margin-top: 8px; font-size: 15px; line-height: 1.4; }
+/* A chosen topic: taller cards, and the topic as the title. */
+.cf-scene-text.cf-topic { width: 158px; }
+.cf-topic span { color: var(--gold-soft); font-size: 14px; font-weight: 600; }
+.cf-topic h1 { margin-top: 4px; font-size: 26px; line-height: 1.18; }
+.cf-question.cf-topic-question { margin: 8px 0 0; }
+.cf-list.cf-topics { gap: 18px; margin-top: 20px; }
+.cf-topics button { min-height: 92px; gap: 16px; padding: 16px 14px 16px 20px; border-radius: 26px; font-size: 18px; line-height: 1.45; }
+.cf-topics .cf-arrow { width: 40px; height: 40px; }
+.cf-placeholder { height: 92px; border-radius: 26px; background: var(--sage); opacity: 0.7; }
+@keyframes cf-in { from { opacity: 0; transform: translateX(14px); } }
+
+.cf-sheet { position: relative; flex: 1; display: flex; flex-direction: column; margin-top: -28px; padding: 18px 16px 8px; border-radius: 28px 28px 0 0; background: var(--cream); }
+
+.cf-faces { position: relative; flex: none; display: flex; gap: 4px; margin: 0 -16px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+.cf-faces::-webkit-scrollbar { display: none; }
+.cf-faces button { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: none; min-width: 72px; padding: 2px 2px 4px; border: 0; border-radius: 16px; background: none; color: var(--muted); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.cf-faces button:focus-visible { outline-offset: -3px; }
+.cf-face { width: 62px; height: 62px; padding: 3px; border: 2px solid transparent; border-radius: 50%; }
+.cf-face > span { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; }
+.cf-faces button[aria-pressed="true"] { color: var(--green); font-weight: 600; }
+.cf-faces button[aria-pressed="true"] .cf-face { border-color: #c9982e; }
+
+.cf-question { margin: 20px 0 12px; font-size: 21px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+.cf-search { display: flex; align-items: center; gap: 10px; flex: none; height: 50px; padding: 0 16px; border: 1px solid var(--field); border-radius: 25px; background: var(--card); color: var(--muted); }
+.cf-search:focus-within { outline: 2px solid var(--green-2); outline-offset: 1px; }
+.cf-search input { flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; outline: 0; background: none; color: var(--ink); font: 400 16px var(--sans); }
+
+.cf-list { display: grid; flex: none; gap: 16px; margin-top: 16px; padding-bottom: 16px; }
+.cf-list button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 62px; padding: 10px 12px 10px 20px; border: 0; border-radius: 22px; background: var(--sage); font: 400 17px/1.35 var(--reading); text-align: left; }
+.cf-arrow { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--green); color: #fff; }
+.cf-list p { padding: 28px 20px; text-align: center; font-size: 15px; color: var(--muted); }

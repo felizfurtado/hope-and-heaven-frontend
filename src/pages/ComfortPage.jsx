@@ -1,9 +1,8 @@
 import Link from "../ui/Link";
-import FeelingGrid from "../ui/FeelingGrid";
-import { Icon } from "../ui/Icon";
 import { Band } from "../ui/ui";
-import { ComfortScene } from "../ui/art/Banners";
-import { JourneyScene } from "../ui/art/Scenes";
+import FeelingCards from "../components/comfort/FeelingCards";
+import { CatherineArt, XavierArt } from "../ui/art/HomeArt";
+import "../ui/comfort.css";
 
 export default function ComfortPage({ onNavigate }) {
   return (
@@ -13,36 +12,35 @@ export default function ComfortPage({ onNavigate }) {
         <cite>Matthew 11:28</cite>
       </Band>
 
-      <div className="body" style={{ gap: 26, paddingTop: 24 }}>
-        <section className="group" style={{ gap: 12 }}>
-          <div className="ask-head">
-            <span className="mark"><Icon name="heart" size={22} /></span>
-            <span className="grow">
+      <div className="body" style={{ gap: 24 }}>
+        <section>
+          <div className="cf-title">
+            <div>
               <h2>Choose a question</h2>
               <p>Start with how you feel</p>
-            </span>
-            <span className="free">Free</span>
+            </div>
+            <span>Free</span>
           </div>
-          <FeelingGrid onNavigate={onNavigate} />
+          <FeelingCards onNavigate={onNavigate} />
         </section>
 
-        <section className="stack">
-          <Link to="/journeys" className="home-banner">
-            <JourneyScene />
-            <div>
-              <p className="heading">Journeys</p>
-              <p className="small">A few quiet minutes, one day at a time</p>
-              <span className="pill light"><Icon name="path" size={15} />Open</span>
-            </div>
+        <section className="cf-banners">
+          <Link to="/journeys" className="cf-banner cf-journeys">
+            <XavierArt />
+            <span className="cf-banner-text">
+              <strong>Journeys</strong>
+              <span>A few quiet minutes, one day at a time</span>
+              <span className="cf-soon">Coming soon</span>
+            </span>
           </Link>
           {/* Not built yet: needs an AI service and membership on the backend. */}
-          <div className="home-banner" aria-disabled="true">
-            <ComfortScene />
-            <div>
-              <p className="heading">Talk freely with AI</p>
-              <p className="small">For members</p>
-              <span className="pill light"><Icon name="chat" size={15} />Coming soon</span>
-            </div>
+          <div className="cf-banner cf-talk">
+            <CatherineArt />
+            <span className="cf-banner-text">
+              <strong>Talk freely with AI</strong>
+              <span>For members</span>
+              <span className="cf-soon">Coming soon</span>
+            </span>
           </div>
         </section>
       </div>

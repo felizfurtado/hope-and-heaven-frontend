@@ -2,7 +2,8 @@ import Link from "./Link";
 import { Icon } from "./Icon";
 import BrandBar from "./BrandBar";
 import logo from "../assets/logo3.png";
-import * as Saints from "./art/Saints";
+import { createElement } from "react";
+import { ClareWindow, DymphnaWindow, FrancisWindow, JoanWindow, MaximilianWindow, RitaWindow } from "./art/StoriesArt";
 
 /* <Btn to="/home" kind="gold" icon="pen">Text</Btn>   kinds: green (default), gold, soft, white, deep, red */
 export function Btn({ to, href, kind = "", mid, icon, className = "", children, ...rest }) {
@@ -101,9 +102,18 @@ export function Toggle({ on, onChange, label, note }) {
 }
 
 /* A saint's drawing. size: Portrait (arch), Wide (card), Hero (top of a story) */
-export function SaintArt({ saint, size = "Portrait", ...rest }) {
-  const Art = Saints[saint.art + size];
-  return <Art {...rest} />;
+const SAINT_DRAWINGS = {
+  Dymphna: DymphnaWindow,
+  Rita: RitaWindow,
+  Francis: FrancisWindow,
+  Joan: JoanWindow,
+  Clare: ClareWindow,
+  Kolbe: MaximilianWindow,
+};
+
+// `size` "Wide" and "Hero" are landscape spaces, so they show a tighter part.
+export function SaintArt({ saint, size = "Portrait" }) {
+  return createElement(SAINT_DRAWINGS[saint.art], size === "Portrait" ? {} : { viewBox: "0 40 300 260" });
 }
 
 /* A heart that fills when something is saved. */

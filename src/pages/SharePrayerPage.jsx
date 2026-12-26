@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Link from "../ui/Link";
 import CategoryPick from "../ui/CategoryPick";
 import { Btn, Head, Toggle } from "../ui/ui";
 import { createPrayer } from "../services/prayers";
@@ -48,7 +47,6 @@ export default function SharePrayerPage({ onNavigate }) {
         <div className="rows"><Toggle on={anonymous} onChange={setAnonymous} label="Post anonymously" note="Others will see “Someone”. Admins can still tell who posted." /></div>
         <div className="actions push">
           <Btn type="submit" icon="pray" disabled={sending}>{sending ? "Sending…" : "Send request"}</Btn>
-          <Link to="/prayer-help" className="link red">I need help right now</Link>
         </div>
       </form>
     </>

@@ -4,15 +4,15 @@
 @import "./ui/design.css" layer(components);
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-serif: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Red Hat Text", system-ui, sans-serif;
+  --font-serif: "Red Hat Text", system-ui, sans-serif;
   --font-reading: "Lora", Georgia, serif;
 }
 
 /* The app's own fonts, in place of the design's Newsreader and Figtree. */
 :root {
-  --serif: "Plus Jakarta Sans", system-ui, sans-serif;
-  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --serif: "Red Hat Text", system-ui, sans-serif;
+  --sans: "Red Hat Text", system-ui, sans-serif;
   --reading: "Lora", Georgia, serif;
   /* One warm gold for buttons, the selected tab and soft backgrounds. */
   --gold-pale: #f0dca6;

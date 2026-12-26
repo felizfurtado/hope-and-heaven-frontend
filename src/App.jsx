@@ -6,21 +6,19 @@ import SubtopicPage from "./pages/SubtopicPage";
 import BlockedPage from "./pages/BlockedPage";
 import SavedPage from "./pages/SavedPage";
 import QuestionsPage from "./pages/QuestionsPage";
-import SplashScreen from "./components/layout/SplashScreen";
+import PageLoader from "./components/layout/PageLoader";
+import GetStartedPage from "./pages/GetStartedPage";
+import LoginPage from "./pages/LoginPage";
 import { apiUrl } from "./services/api";
 import { fromHash, toHash } from "./services/routes";
 import BibleVersePage from "./pages/BibleVersePage";
 import PrayerSentPage from "./pages/PrayerSentPage";
 import SaintPage from "./pages/SaintPage";
 import JourneysPage from "./pages/JourneysPage";
-import JourneyPage from "./pages/JourneyPage";
-import JourneyDayPage from "./pages/JourneyDayPage";
 import AboutPage from "./pages/AboutPage";
 import ComfortPage from "./pages/ComfortPage";
 import SupportPage from "./pages/SupportPage";
 import Shell from "./ui/Shell";
-import Link from "./ui/Link";
-import { WelcomeScene } from "./ui/art/Banners";
 import logo from "./assets/logo3.png";
 import { applyTextSize } from "./ui/lib";
 import { forgetAccount, loadAccount } from "./ui/account";
@@ -47,7 +45,7 @@ const PUBLIC_PAGES = [
   "saint", "journeys", "journey", "journey-day", "comfort",
 ];
 
-const SPLASH_KEY = "hh-splash-seen";
+const LOADER_TIME = 1000; // how long the loader stays after a refresh
 applyTextSize();
 
 function App() {
@@ -60,20 +58,18 @@ function App() {
   });
 
   const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
   const [mode, setMode] = useState("signin"); // signin | signup
-  const [form, setForm] = useState({ name: "", email: "", password: "" });
 
-  // Splash screen: only on the first open of a visit.
-  const [showSplash, setShowSplash] = useState(
-    () => !sessionStorage.getItem(SPLASH_KEY)
-  );
-  const hideSplash = useCallback(() => {
-    sessionStorage.setItem(SPLASH_KEY, "1");
-    setShowSplash(false);
+  // Page loader: each time the page is opened or refreshed, not between screens.
+  const [showLoader, setShowLoader] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => setShowLoader(false), LOADER_TIME);
+    return () => clearTimeout(timer);
   }, []);
 
-  // Page navigation
+  // "Get started" has been tapped, so show the sign-in screen.
+  const [started, setStarted] = useState(false);
+
   const [route, setRoute] = useState(() => fromHash(window.location.hash));
   const { page: currentPage, params } = route;
 
@@ -94,6 +90,7 @@ function App() {
   useEffect(() => {
     const expired = () => {
       setUser(null);
+      setStarted(true);
       setMessage("Please sign in again to continue.");
     };
     // Signing out in another tab signs out here too.
@@ -114,7 +111,6 @@ function App() {
     localStorage.setItem("user", JSON.stringify(data.user));
     setUser(data.user);
     setMessage("");
-    setForm({ name: "", email: "", password: "" });
     if (fromHash(window.location.hash).page === "login") {
       window.history.replaceState(null, "", "#/home");
       setRoute(fromHash("#/home"));
@@ -124,9 +120,12 @@ function App() {
   const showLogin =
     !user && (currentPage === "login" || !PUBLIC_PAGES.includes(currentPage));
 
+  // Before sign-in: the welcome page first, unless someone asked to sign in.
+  const showWelcome = showLogin && currentPage !== "login" && !started;
+
   // Google authentication
   useEffect(() => {
-    if (!showLogin) return;
+    if (!showLogin || showWelcome) return;
 
     let timer;
 
@@ -140,7 +139,6 @@ function App() {
         client_id: GOOGLE_CLIENT_ID,
 
         callback: async (response) => {
-          setLoading(true);
           setMessage("Verifying your account...");
 
           try {
@@ -163,8 +161,6 @@ function App() {
             finishLogin(data);
           } catch (error) {
             setMessage(error.message || "Something went wrong.");
-          } finally {
-            setLoading(false);
           }
         },
       });
@@ -191,42 +187,30 @@ function App() {
     }, 200);
 
     return () => clearInterval(timer);
-  }, [showLogin, finishLogin, mode]);
+  }, [showLogin, showWelcome, finishLogin, mode]);
 
-  const handleEmailSubmit = async (event) => {
-    event.preventDefault();
-    if (loading) return;
-    setLoading(true);
+  // Email sign-in and sign-up. A failure is thrown so the page can show it.
+  const submitAuth = async (path, body) => {
     setMessage("");
-
+    const fail = (userMessage) => Object.assign(new Error(userMessage), { userMessage });
+    let result;
     try {
-      const result = await fetch(
-        apiUrl(mode === "signup" ? "auth/register/" : "auth/login/"),
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(form),
-        }
-      );
-      const data = await result.json().catch(() => ({}));
-      if (!result.ok) {
-        throw new Error(
-          data.error ||
-            (result.status === 429
-              ? "Too many attempts. Please wait a moment."
-              : "Something went wrong.")
-        );
-      }
-      finishLogin(data);
-    } catch (error) {
-      setMessage(
-        error instanceof TypeError
-          ? "Can't reach the server. Please try again."
-          : error.message
-      );
-    } finally {
-      setLoading(false);
+      result = await fetch(apiUrl(path), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+    } catch {
+      throw fail("Can't reach the server. Please try again.");
     }
+    const data = await result.json().catch(() => ({}));
+    if (!result.ok) {
+      throw fail(
+        data.error ||
+          (result.status === 429 ? "Too many attempts. Please wait a moment." : "Something went wrong. Please try again.")
+      );
+    }
+    finishLogin(data);
   };
 
   // Go to a page. Going to the page we came from is a real "back".
@@ -264,60 +248,45 @@ function App() {
     forgetAccount();
 
     setUser(null);
+    setStarted(false);
     setMessage("");
     window.history.replaceState(null, "", "#/home");
     setRoute(fromHash("#/home"));
   };
 
   // Sign-in screen
-  const renderLogin = () => {
-    const signup = mode === "signup";
-    const field = (name, props) => (
-      <input className="input" value={form[name]} onChange={(e) => setForm({ ...form, [name]: e.target.value })} {...props} />
-    );
-
-    return (
-      <div className="auth">
-        <div className="auth-hero">
-          <WelcomeScene />
-          <Link to="/explore" className="auth-guest">Continue as guest</Link>
-          <div className="auth-brand">
-            <img src={logo} alt="" />
-            <p>Hope &amp; Heaven</p>
-          </div>
-        </div>
-
-        <div className="auth-sheet">
-          <div className="auth-title">
-            <h1>{signup ? "Create account" : "Welcome back"}</h1>
-            <p>{signup ? "Join us. You are never alone." : "You are never alone."}</p>
-          </div>
-
-          <form onSubmit={handleEmailSubmit} className="auth-form">
-            {signup && field("name", { type: "text", autoComplete: "name", placeholder: "Your name", "aria-label": "Your name", maxLength: 60 })}
-            {field("email", { type: "email", required: true, autoComplete: "email", placeholder: "Email", "aria-label": "Email" })}
-            {field("password", { type: "password", required: true, autoComplete: signup ? "new-password" : "current-password", placeholder: signup ? "Password (8+ characters)" : "Password", "aria-label": "Password" })}
-            {message && <p role="status" className="auth-message">{message}</p>}
-            <button type="submit" className="btn" disabled={loading}>{loading ? "Please wait…" : signup ? "Sign up" : "Sign in"}</button>
-          </form>
-
-          <p className="auth-or">or</p>
-          <div id="google-button" className="auth-google" />
-
-          <div className="auth-switch">
-            <span>{signup ? "Have an account?" : "New here?"}</span>
-            <button type="button" onClick={() => { setMode(signup ? "signin" : "signup"); setMessage(""); }}>
-              {signup ? "Sign in" : "Create account"}
-            </button>
-          </div>
-          <p className="auth-terms">By continuing, you agree to our <a href="#/terms">Terms</a> and <a href="#/privacy">Privacy Policy</a>.</p>
-        </div>
-      </div>
-    );
-  };
+  const renderLogin = () => (
+    <LoginPage
+      logoSrc={logo}
+      initialMode={mode === "signup" ? "signup" : "login"}
+      onModeChange={(next) => {
+        setMode(next === "signup" ? "signup" : "signin");
+        setMessage("");
+      }}
+      onLogin={(body) => submitAuth("auth/login/", body)}
+      onSignup={(body) => submitAuth("auth/register/", body)}
+      googleButton={<div id="google-button" className="auth-google" />}
+      notice={message}
+      onBack={() => {
+        // Someone who asked to sign in goes back where they were.
+        if (currentPage === "login") {
+          if (window.history.state?.from) window.history.back();
+          else handleNavigate("explore");
+        }
+        setMessage("");
+        setStarted(false);
+      }}
+      guestUrl="#/explore"
+      termsUrl="#/terms"
+      privacyUrl="#/privacy"
+    />
+  );
 
   // Render current page
   const renderPage = () => {
+    if (showWelcome) {
+      return <GetStartedPage logoSrc={logo} onGetStarted={() => setStarted(true)} termsUrl="#/terms" privacyUrl="#/privacy" />;
+    }
     if (showLogin) return renderLogin();
 
     const feeling = params.f
@@ -363,11 +332,9 @@ function App() {
       case "saint":
         return <SaintPage key={params.id} id={params.id} />;
       case "journeys":
-        return <JourneysPage />;
       case "journey":
-        return <JourneyPage id={params.id} />;
       case "journey-day":
-        return <JourneyDayPage key={`${params.id}-${params.day}`} id={params.id} day={params.day} {...go} />;
+        return <JourneysPage />;
       case "comfort":
         return <ComfortPage {...go} />;
       case "about":
@@ -420,7 +387,7 @@ function App() {
         {renderPage()}
       </Shell>
 
-      {showSplash && <SplashScreen onComplete={hideSplash} />}
+      {showLoader && <PageLoader logoSrc={logo} delay={0} />}
     </>
   );
 }

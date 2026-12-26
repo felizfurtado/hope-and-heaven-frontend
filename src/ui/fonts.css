@@ -1,0 +1,8 @@
+/* Headings use Red Hat Display on every page, as on Home. Body text is set by
+   --sans in index.css. Verses and prayers stay in Lora.
+   `:root` keeps this above each page's own heading rules. */
+:root :is(h1:not(.ca-verse h1, .head h1), h2:not(.pc-note h2, .pc-end h2), .display, .title, .heading, .card-title, .brand-name, .site-name) {
+  font-family: "Red Hat Display", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
