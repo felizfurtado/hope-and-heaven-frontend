@@ -3,8 +3,7 @@ import Link from "../ui/Link";
 import { drawnSaint } from "../ui/lib";
 import BrandBar from "../ui/BrandBar";
 import { Icon } from "../ui/Icon";
-import { TodayMaximilianArt } from "../ui/art/StoriesArt";
-import { Btn, Failed, Loading, SaintArt } from "../ui/ui";
+import { Btn, Failed, Loading } from "../ui/ui";
 import CategoryPick from "../ui/CategoryPick";
 import AllSaints from "../components/community/AllSaints";
 import saintPicture from "../components/community/saintPicture";
@@ -121,7 +120,6 @@ export default function StoriesPage({ kind }) {
   const [category, setCategory] = useState("");
   const [canModerate, setCanModerate] = useState(false);
   const allSaints = useSaints(saints);
-  const [today] = useState(() => SAINTS[Math.floor(Date.now() / 864e5) % SAINTS.length]);
 
   useEffect(() => {
     if (!saints) return undefined;
@@ -133,8 +131,6 @@ export default function StoriesPage({ kind }) {
       cancelled = true;
     };
   }, [saints]);
-
-  const wide = today.id === "kolbe";
 
   return (
     <div className="st">
@@ -151,19 +147,6 @@ export default function StoriesPage({ kind }) {
 
       {saints ? (
         <>
-          <Link to={`/saint?id=${today.id}`} className="st-today">
-            <span className={wide ? "st-today-wide" : "st-today-art"}>
-              {wide ? <TodayMaximilianArt /> : <SaintArt saint={today} />}
-            </span>
-            <span className={wide ? "st-today-fade" : "st-today-fade st-today-blend"} />
-            <span className="st-today-text">
-              <span className="st-today-label">Today’s saint</span>
-              <strong>{today.short}</strong>
-              <span>{today.helps}, 1 min read</span>
-              <span className="st-pill">Read</span>
-            </span>
-          </Link>
-
           <AllSaints
             saints={allSaints}
             renderPicture={saintPicture}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 
 import HomePage from "./pages/HomePage";
 import ExplorePage from "./pages/ExplorePage";
@@ -45,6 +45,9 @@ const PUBLIC_PAGES = [
   "saint", "journeys", "journey", "journey-day", "comfort",
 ];
 
+// The browser would otherwise put back the old scroll position on "back".
+window.history.scrollRestoration = "manual";
+
 const LOADER_TIME = 1000; // how long the loader stays after a refresh
 applyTextSize();
 
@@ -72,6 +75,11 @@ function App() {
 
   const [route, setRoute] = useState(() => fromHash(window.location.hash));
   const { page: currentPage, params } = route;
+
+  // Every page opens at the top.
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [route]);
 
   useEffect(() => {
     const sync = () => {
@@ -384,7 +392,7 @@ function App() {
   };
 
   // Which tab lights up, and whether the screen is the dark green one.
-  const shellPage = showLogin ? "login" : { community: "prayers" }[currentPage] || currentPage;
+  const shellPage = showLogin ? "login" : { community: "prayers", login: "home" }[currentPage] || currentPage;
 
   return (
     <>

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { CATEGORIES } from "../../services/community";
+import { tileShape } from "../prayer/PrayerGrid";
 
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 11; // fills five full rows of the mosaic
 
 export default function AllSaints({ saints, onOpenSaint, renderPicture }) {
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -21,7 +22,7 @@ export default function AllSaints({ saints, onOpenSaint, renderPicture }) {
 
   const search = (value) => {
     setQuery(value);
-    setLimit(PAGE_SIZE); // a new search starts from the first six
+    setLimit(PAGE_SIZE); // a new search starts from the first page
   };
 
   const pick = (key) => {
@@ -49,13 +50,15 @@ export default function AllSaints({ saints, onOpenSaint, renderPicture }) {
       </div>
 
       <div className="as-grid">
-        {shown.map((s) => (
-          <button key={s.id} className="as-saint" onClick={() => onOpenSaint?.(s)}>
+        {shown.map((s, i) => (
+          <button key={s.id} type="button" className={`as-saint as-${tileShape(i, shown.length)}`} onClick={() => onOpenSaint?.(s)}>
             <span className="as-window">
               {renderPicture ? renderPicture(s) : <img src={s.image} alt="" loading="lazy" />}
             </span>
-            <strong>{s.name}</strong>
-            <span className="as-theme">{s.theme}</span>
+            <span className="as-caption">
+              <strong>{s.name}</strong>
+              <span className="as-theme">{s.theme}</span>
+            </span>
           </button>
         ))}
       </div>
@@ -88,12 +91,18 @@ const CSS = `
 .as-search:focus-within { outline: 2px solid #2c614f; outline-offset: 1px; }
 .as-search input { flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; outline: 0; background: none; color: #1b2a24; font: 400 16px "Red Hat Text", system-ui, sans-serif; }
 .as .as-chips { margin: 0 -16px 18px; padding-left: 16px; padding-right: 16px; }
-.as-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 10px; }
-.as .as-saint { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.as-window { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; border: 3px solid #d9a93a; border-radius: 50% 50% 14px 14px / 37.5% 37.5% 14px 14px; overflow: hidden; background: #2c614f; box-shadow: 0 6px 14px rgba(27,53,44,0.16); }
-.as-window img { width: 100%; height: 100%; object-fit: cover; }
-.as-saint strong { margin-top: 10px; font: 800 15px/1.25 "Red Hat Display", sans-serif; }
-.as-theme { margin-top: 2px; font-size: 13px; color: #55645c; }
+/* An explore-style mosaic, edge to edge: one large tile, one tall, the rest small. */
+.as-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 160px; grid-auto-flow: dense; gap: 2px; margin: 0 -16px; }
+.as .as-saint { position: relative; min-width: 0; overflow: hidden; background: #2c614f; color: #fff; text-align: left; }
+.as .as-saint:focus-visible { outline: 3px solid #d9a93a; outline-offset: -3px; }
+.as-big { grid-column: span 2; grid-row: span 2; }
+.as-tall { grid-row: span 2; }
+.as-window, .as-window > img, .as-window > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.as-window > img { object-fit: cover; }
+.as-caption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; padding: 22px 8px 8px; background: linear-gradient(rgba(8, 24, 20, 0), rgba(8, 24, 20, 0.85)); }
+.as-caption strong { font: 800 13px/1.25 "Red Hat Display", sans-serif; }
+.as-big .as-caption strong { font-size: 19px; }
+.as-theme { font-size: 11px; color: #f0dca7; }
 .as-count { margin: 0; padding-top: 24px; text-align: center; font-size: 14px; color: #55645c; }
 .as .as-more { display: block; height: 48px; margin: 12px auto 0; padding: 0 24px; border: 1.5px solid #1b352c; border-radius: 24px; color: #1b352c; font-size: 15px; font-weight: 600; }
 `;

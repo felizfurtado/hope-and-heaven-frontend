@@ -1,0 +1,12 @@
+.jb { position: relative; display: block; width: 100%; height: 200px; overflow: hidden; border-radius: 26px; background: #06302a; color: #fff; }
+.jb > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 80% 30%; }
+.jb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 24, 20, 0.6) 0%, rgba(8, 24, 20, 0.35) 42%, rgba(8, 24, 20, 0) 62%); }
+.jb-text { position: absolute; z-index: 1; left: 18px; bottom: 18px; width: 52%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 15px; line-height: 1.4; }
+.jb-text strong { font-size: 27px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+.jb-soon { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--gold-soft, #f0dca7); }
+/* Bigger words that grow with the banner. */
+.jb { container-type: inline-size; }
+.jb-text { width: 60%; font-size: clamp(16px, 4.3cqw, 19px); }
+.jb-text strong { font-size: clamp(28px, 7.6cqw, 34px); }
+.jb-text .jb-soon { font-size: clamp(15px, 3.9cqw, 17px); }
+.jb-text > span { text-wrap: balance; }

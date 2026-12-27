@@ -2,7 +2,7 @@ import { Icon } from "../../ui/Icon";
 import { toneFor } from "./feed";
 
 // Every 11 prayers fill 5 full rows: one 2x2 tile, one tall tile, nine small ones.
-function tileShape(index, total) {
+export function tileShape(index, total) {
   const place = index % 11;
   const left = total - (index - place);
   if (place === 0 && left >= 3) return "big";

@@ -64,3 +64,15 @@
 /* Bell and profile look the same as on the other pages. */
 .hm .hm-top .hm-round, .hm header .hm-round { background: var(--green); border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; }
 .hm header .hm-round:hover { background: #2f6553; color: #fff; }
+
+/* Photo pictures */
+.hm-scene-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hm-scene-shade { position: absolute; inset: auto 0 0; height: 170px; background: linear-gradient(rgba(20,42,34,0), rgba(20,42,34,0.8)); }
+.hm-face > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* A card with a plain photo and real text, the same shape as the picture cards. */
+.hm .hm-photo { height: auto; aspect-ratio: 369 / 426; align-self: start; }
+.hm-photo .hm-card-art { height: 100%; }
+.hm-photo .hm-card-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hm .hm-photo { container-type: inline-size; }
+.hm-photo .hm-card-text { font-size: clamp(14px, 7.4cqw, 18px); }
+.hm-photo .hm-card-text strong { font-size: clamp(20px, 11.5cqw, 27px); }

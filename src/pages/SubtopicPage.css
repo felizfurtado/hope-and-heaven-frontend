@@ -1,0 +1,56 @@
+.cq { flex: 1; padding-bottom: 16px; background: #efe7d3; color: #1b2a24; font-family: "Red Hat Text", system-ui, sans-serif; }
+.cq * { box-sizing: border-box; }
+.cq button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.cq button:focus-visible { outline: 3px solid #c9982e; outline-offset: -3px; }
+.cq h1, .cq h2, .cq p, .cq ul { margin: 0; padding: 0; }
+.cq ul { list-style: none; }
+
+.cq-scene { position: relative; height: min(82vw, 390px); background: var(--bg); color: #fff; }
+.cq-scene > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; animation: cq-in 0.5s ease-out; }
+.cq-header { position: absolute; z-index: 1; top: calc(8px + env(safe-area-inset-top)); right: 14px; left: 14px; display: flex; align-items: center; justify-content: space-between; height: 48px; }
+.cq .cq-round { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #1b352c; }
+.cq-brand { display: flex; align-items: center; gap: 9px; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,0.75), 0 0 16px rgba(0,0,0,0.6); }
+.cq-logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #efe7d3; }
+.cq-logo img { width: 26px; height: 26px; object-fit: contain; }
+.cq-brand-name { font: 800 17px/1.2 "Red Hat Display", system-ui, sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
+.cq-brand-by { margin-top: 2px; font-size: 9px; font-weight: 600; letter-spacing: 0.24em; }
+/* The title sits on a cream tab that curves out of the page into the picture. */
+.cq-label { position: absolute; bottom: -1px; left: 0; max-width: 82%; padding: 16px 24px 10px 20px; border-radius: 0 30px 0 0; background: #efe7d3; color: #1b352c; }
+.cq-label::before, .cq-label::after { content: ""; position: absolute; width: 26px; height: 26px; }
+.cq-label::before { bottom: 100%; left: 0; background: radial-gradient(circle at 100% 0, transparent 25.5px, #efe7d3 26px); }
+.cq-label::after { bottom: 1px; left: 100%; background: radial-gradient(circle at 100% 0, transparent 25.5px, #efe7d3 26px); }
+.cq .cq-label h1 { font: 800 clamp(25px, 7.4vw, 32px)/1.08 "Red Hat Display", system-ui, sans-serif; letter-spacing: -0.035em; overflow-wrap: break-word; text-wrap: balance; }
+.cq-label span { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 600; color: #7c5a10; }
+
+.cq-main { padding: 22px 12px 0; }
+.cq-panel { padding: 16px 0 6px; border-radius: 22px; background: #fffdf7; box-shadow: 0 14px 34px rgba(27,42,36,0.14); }
+.cq-ask { display: flex; align-items: center; gap: 8px; padding: 0 8px 8px 20px; }
+.cq .cq-ask h2 { flex: 1; font: 800 22px/1.2 "Red Hat Display", system-ui, sans-serif; letter-spacing: -0.03em; color: #1b352c; text-wrap: balance; }
+.cq .cq-find { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-right: 6px; border-radius: 50%; background: #efe7d3; color: #1b352c; }
+.cq-search { display: block; width: calc(100% - 40px); height: 48px; margin: 4px 20px 10px; padding: 0 16px; border: 1px solid #8f8a72; border-radius: 12px; background: #fff; color: #1b2a24; font: 400 16px "Red Hat Text", system-ui, sans-serif; appearance: none; }
+.cq-search::-webkit-search-cancel-button { display: none; }
+.cq-panel li + li, .cq-loading + .cq-loading { border-top: 1px solid #e6dfcc; }
+.cq-panel li, .cq-loading { margin: 0 20px; }
+.cq .cq-panel li button { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 66px; padding: 14px 0; font: 400 20px/1.3 Lora, serif; transition: transform 0.15s; }
+.cq-panel li svg { flex: none; color: #9a6f14; }
+.cq .cq-panel li button:active { transform: translateX(5px); }
+.cq .cq-none { padding: 26px 20px 32px; font-size: 16px; color: #4c5a52; }
+.cq-loading { padding: 25px 0; }
+.cq-loading span { display: block; width: 62%; height: 16px; border-radius: 8px; background: #e6dfcc; animation: cq-pulse 1s ease-in-out infinite alternate; }
+.cq-loading:nth-child(odd) span { width: 46%; }
+
+.cq .cq-else { margin: 34px 8px 14px; font: 800 19px/1.25 "Red Hat Display", system-ui, sans-serif; letter-spacing: -0.02em; color: #1b352c; }
+.cq-others { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.cq .cq-others button { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 2px 0 6px; border-radius: 14px; font-size: 13px; font-weight: 600; line-height: 1.2; text-align: center; color: #1b352c; }
+.cq-others span { display: block; width: min(100%, 60px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+.cq-others img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+@keyframes cq-in { from { opacity: 0; } }
+@keyframes cq-pulse { to { opacity: 0.45; } }
+@media (max-width: 350px) { .cq .cq-ask h2 { font-size: 20px; } .cq .cq-panel li button { font-size: 18px; } .cq .cq-others button { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .cq * { animation: none !important; transition: none !important; } }
+
+/* Questions page: longer rows. */
+.cq.cq-questions .cq-ask { padding: 2px 20px 6px; }
+.cq.cq-questions .cq-ask h2 { font-size: 19.5px; }
+.cq.cq-questions .cq-panel li button { padding: 13px 0; font-size: 16.5px; line-height: 1.4; }

@@ -3,7 +3,11 @@ import logo from "../assets/logo3.png";
 import Link from "../ui/Link";
 import { Icon } from "../ui/Icon";
 import FeelingGrid from "../ui/FeelingGrid";
-import { CatherineArt, HomeSceneArt, PadrePioArt, TeresaArt, XavierArt } from "../ui/art/HomeArt";
+import scene from "../assets/home/scene.jpg";
+import JourneyBanner from "../components/common/JourneyBanner";
+import comfort from "../assets/home/comfort.png";
+import prayerCircle from "../assets/home/prayer_circle.png";
+import saintStories from "../assets/home/saint_stories.png";
 import { share, toast } from "../ui/lib";
 import { apiFetch, apiUrl } from "../services/api";
 import { getNotificationSummary } from "../services/notifications";
@@ -71,8 +75,9 @@ export default function HomePage({ user, onNavigate }) {
   return (
     <div className="hm">
       <section className="hm-scene">
-        <HomeSceneArt />
+        <img className="hm-scene-photo" src={scene} alt="" />
         <div className="hm-scene-fade" />
+        <div className="hm-scene-shade" />
         <header className="hm-header">
           <span className="hm-logo"><img src={logo} alt="" /></span>
           <div className="hm-brand">
@@ -124,27 +129,20 @@ export default function HomePage({ user, onNavigate }) {
         </div>
       </div>
       <div className="hm-explore">
-        <Link to="/journeys" className="hm-banner">
-          <XavierArt />
-          <span className="hm-banner-text">
-            <strong>Journeys</strong>
-            <span>A few quiet minutes, one day at a time</span>
-            <span className="hm-pill">Coming soon</span>
-          </span>
-        </Link>
+        <JourneyBanner to="/journeys" />
         <div className="hm-pair">
-          <Link to="/comfort" className="hm-card">
-            <span className="hm-card-art"><TeresaArt viewBox="0 41 400 345" /></span>
+          <Link to="/comfort" className="hm-card hm-photo">
+            <span className="hm-card-art"><img src={comfort} alt="" /></span>
             <span className="hm-card-text"><strong>Comfort</strong><span>A verse, a prayer, a quiet journey</span></span>
           </Link>
-          <Link to="/prayers" className="hm-card">
-            <span className="hm-card-art"><PadrePioArt viewBox="0 41 400 345" /></span>
+          <Link to="/prayers" className="hm-card hm-photo">
+            <span className="hm-card-art"><img src={prayerCircle} alt="" /></span>
             <span className="hm-card-text"><strong>Prayer Circle</strong><span>No one here prays alone</span></span>
           </Link>
         </div>
-        <Link to="/saint-stories" className="hm-banner">
-          <CatherineArt />
-          <span className="hm-banner-text">
+        <Link to="/saint-stories" className="jb">
+          <img src={saintStories} alt="" />
+          <span className="jb-text">
             <strong>Saint Stories</strong>
             <span>Lives of people who kept trusting God</span>
             <span className="hm-pill">Read</span>

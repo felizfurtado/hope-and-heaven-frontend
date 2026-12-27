@@ -1,0 +1,6 @@
+.fs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fs-grid .fs-tile { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0; padding: 14px 4px 13px; border: 0; border-radius: 22px; color: #fff; font: 600 14px/1.2 "Red Hat Text", system-ui, sans-serif; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.15s; }
+.fs-grid .fs-tile:focus-visible { outline: 3px solid #c9982e; outline-offset: 2px; }
+.fs-grid .fs-tile:active { transform: scale(0.96); }
+.fs-tile img { display: block; width: min(80%, 80px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 3px solid #d9a441; }
+@media (prefers-reduced-motion: reduce) { .fs-grid .fs-tile { transition: none; } }

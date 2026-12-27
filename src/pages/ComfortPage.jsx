@@ -1,7 +1,7 @@
-import Link from "../ui/Link";
+import JourneyBanner from "../components/common/JourneyBanner";
 import { Band } from "../ui/ui";
-import FeelingCards from "../components/comfort/FeelingCards";
-import { CatherineArt, XavierArt } from "../ui/art/HomeArt";
+import FeelingGrid from "../ui/FeelingGrid";
+import ai from "../assets/home/ai.jpg";
 import "../ui/comfort.css";
 
 export default function ComfortPage({ onNavigate }) {
@@ -21,21 +21,14 @@ export default function ComfortPage({ onNavigate }) {
             </div>
             <span>Free</span>
           </div>
-          <FeelingCards onNavigate={onNavigate} />
+          <div className="cf-two"><FeelingGrid onNavigate={onNavigate} /></div>
         </section>
 
         <section className="cf-banners">
-          <Link to="/journeys" className="cf-banner cf-journeys">
-            <XavierArt />
-            <span className="cf-banner-text">
-              <strong>Journeys</strong>
-              <span>A few quiet minutes, one day at a time</span>
-              <span className="cf-soon">Coming soon</span>
-            </span>
-          </Link>
+          <JourneyBanner />
           {/* Not built yet: needs an AI service and membership on the backend. */}
           <div className="cf-banner cf-talk">
-            <CatherineArt />
+            <img className="cf-photo cf-ai" src={ai} alt="" />
             <span className="cf-banner-text">
               <strong>Talk freely with AI</strong>
               <span>For members</span>

@@ -141,7 +141,7 @@ export default function BibleVersePage({ feeling, questionId, user, onNavigate }
   return (
     <div className="ca" style={{ background: bg }}>
       <div className="ca-scene">
-        <FeelingPicture name={feeling?.name || "Anxiety"} part="scene" />
+        <FeelingPicture name={feeling?.name || "Anxiety"} />
         <div className="ca-fade" style={{ background: `linear-gradient(${bg}66, ${bg}00 34%, ${bg}00 62%, ${bg})` }} />
       </div>
 
