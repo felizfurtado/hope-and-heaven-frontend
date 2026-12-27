@@ -1,3 +1,12 @@
+import shepherdPhoto from "../assets/shepherd.jpg";
+import prayerPhoto from "../assets/prayer-circle.jpg";
+import sadPhoto from "../assets/home/feeling-sad.jpg";
+import anxiousPhoto from "../assets/home/feeling-anxious.jpg";
+import angryPhoto from "../assets/home/feeling-anger.jpg";
+import gratefulPhoto from "../assets/home/feeling-grateful.jpg";
+import farPhoto from "../assets/home/feeling-far.jpg";
+import temptedPhoto from "../assets/home/feeling-tempted.jpg";
+import heroBanner from "../assets/hero.jpg";
 import { useRef, useState } from "react";
 
 /*
@@ -18,12 +27,12 @@ import { useRef, useState } from "react";
 */
 
 const FEELINGS = [
-  { id: "sad", name: "Sad", Art: (p) => <SadArt {...p} />, bg: "#102e2f", glow: "#2f7480", saint: "St. Monica wept and prayed for years. Her tears were not wasted.", line: "You are not alone in this." },
-  { id: "anxious", name: "Anxious", Art: (p) => <AnxiousArt {...p} />, bg: "#1a4f39", glow: "#3f9a6b", saint: "St. Dymphna is the saint many turn to when their mind will not rest.", line: "Take a breath. One thing at a time." },
-  { id: "angry", name: "Angry", Art: (p) => <AngryArt {...p} />, bg: "#4a1508", glow: "#b5431f", saint: "St. Jerome fought his own hot temper, and God still used him.", line: "You can bring this to God too." },
-  { id: "grateful", name: "Grateful", Art: (p) => <GratefulArt {...p} />, bg: "#6b420a", glow: "#c98a28", saint: "St. Francis thanked God for the sun, the birds and the smallest things.", line: "Let us give thanks together." },
-  { id: "far", name: "Far from God", Art: (p) => <FarFromGodArt {...p} />, bg: "#0b2a2c", glow: "#2c7278", saint: "St. Augustine ran from God for years before he came home.", line: "He is closer than it feels." },
-  { id: "tempted", name: "Tempted", Art: (p) => <TemptedArt {...p} />, bg: "#2b3611", glow: "#75862f", saint: "St. Michael is the one we ask to defend us in battle.", line: "You can begin again today." },
+  { id: "sad", name: "Sad", Art: () => <img className="lp-photo" src={sadPhoto} alt="" />, bg: "#102e2f", glow: "#2f7480", saint: "St. Monica wept and prayed for years. Her tears were not wasted.", line: "You are not alone in this." },
+  { id: "anxious", name: "Anxious", Art: () => <img className="lp-photo" src={anxiousPhoto} alt="" />, bg: "#1a4f39", glow: "#3f9a6b", saint: "St. Dymphna is the saint many turn to when their mind will not rest.", line: "Take a breath. One thing at a time." },
+  { id: "angry", name: "Angry", Art: () => <img className="lp-photo" src={angryPhoto} alt="" />, bg: "#4a1508", glow: "#b5431f", saint: "St. Jerome fought his own hot temper, and God still used him.", line: "You can bring this to God too." },
+  { id: "grateful", name: "Grateful", Art: () => <img className="lp-photo" src={gratefulPhoto} alt="" />, bg: "#6b420a", glow: "#c98a28", saint: "St. Francis thanked God for the sun, the birds and the smallest things.", line: "Let us give thanks together." },
+  { id: "far", name: "Far from God", Art: () => <img className="lp-photo" src={farPhoto} alt="" />, bg: "#0b2a2c", glow: "#2c7278", saint: "St. Augustine ran from God for years before he came home.", line: "He is closer than it feels." },
+  { id: "tempted", name: "Tempted", Art: () => <img className="lp-photo" src={temptedPhoto} alt="" />, bg: "#2b3611", glow: "#75862f", saint: "St. Michael is the one we ask to defend us in battle.", line: "You can begin again today." },
 ];
 const FACE = "86 76 228 228";
 
@@ -82,7 +91,7 @@ export default function LandingPage({
           <p>Tell us how your heart is today. We’ll give you a Bible verse, a prayer and a saint who went through it too.</p>
           <button className="lp-gold" onClick={start}>Get started free</button>
         </div>
-        <div className="lp-scene"><div className="lp-scene-in"><HeroArt /></div></div>
+        <div className="lp-scene"><img src={heroBanner} alt="" /></div>
       </div>
 
       <Feelings onGetStarted={onGetStarted} />
@@ -91,7 +100,7 @@ export default function LandingPage({
 
       <section className="lp-prayer" id="prayer">
         <div className="lp-wrap lp-prayer-in">
-          <div className="lp-pio"><PadrePioArt viewBox="0 20 400 440" /></div>
+          <div className="lp-pio"><img className="lp-photo" src={prayerPhoto} alt="" /></div>
           <div>
             <h2>No one here prays alone.</h2>
             <p>Share what you need, or light a candle for someone else. Try it on these examples.</p>
@@ -128,7 +137,7 @@ export default function LandingPage({
           </blockquote>
           <button className="lp-gold" onClick={start}>Get started free</button>
         </div>
-        <div className="lp-shepherd"><ShepherdArt /></div>
+        <div className="lp-shepherd"><img className="lp-photo" src={shepherdPhoto} alt="" /></div>
       </section>
 
       <footer className="lp-foot">
@@ -241,7 +250,7 @@ function MiniQuestions() {
   return (
     <div className="lp-mini">
       <div className="lp-mini-top" style={{ background: "#102e2f" }}>
-        <div className="lp-mini-art"><SadArt viewBox="-60 60 400 300" /></div>
+        <div className="lp-mini-art"><img className="lp-photo" src={sadPhoto} alt="" /></div>
         <span style={{ background: "linear-gradient(90deg, #102e2f 22%, #102e2f00 62%)" }} />
         <b>Feeling lonely</b>
       </div>
@@ -262,7 +271,7 @@ function MiniQuestions() {
 function MiniAnswer() {
   return (
     <div className="lp-mini lp-mini-dawn">
-      <div className="lp-mini-art lp-mini-tall"><HeroArt viewBox="500 58 440 330" /></div>
+      <div className="lp-mini-art lp-mini-tall"><img className="lp-photo" src={sadPhoto} alt="" /></div>
       <span className="lp-mini-fade" />
       <div className="lp-mini-pad lp-mini-verse">
         <p>Therefore, let us go forth with confidence toward the throne of grace, so that we may obtain mercy, and find grace, in a helpful time.</p>
@@ -391,6 +400,16 @@ const CSS = `
 .lp-scene { position: relative; z-index: 1; width: 100%; height: clamp(400px, 51.3vw, 820px); margin-top: 6px; }
 .lp-scene-in { position: relative; width: 100%; height: 100%; }
 .lp-scene svg { overflow: visible; }
+.lp .lp-hero { background: #022426; }
+.lp .lp-beams { display: none; }
+.lp .lp-scene { height: auto; margin-top: 0; }
+.lp-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lp-mini-top .lp-photo { margin-left: 32%; width: 68%; background-position: 50% 20%; object-position: 50% 20%; }
+.lp-mini-tall .lp-photo { background-position: 50% 18%; object-position: 50% 18%; }
+.lp-pio .lp-photo { background-position: 50% 20%; object-position: 50% 20%; }
+.lp .lp-shepherd { height: clamp(340px, 33.34vw, 900px); }
+.lp-shepherd .lp-photo { width: 100%; height: 100%; background-position: 50% 0; object-fit: cover; object-position: 50% 0; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+.lp-scene > img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 32%); mask-image: linear-gradient(transparent, #000 32%); }
 
 .lp-feel { padding-top: 40px; padding-bottom: 72px; text-align: center; }
 .lp-faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 6px; margin-top: 28px; }
@@ -544,6 +563,26 @@ const CSS = `
 @keyframes lp-tap { 0% { opacity: 0; transform: scale(1.5); } 8% { opacity: 1; transform: scale(0.85); } 14% { opacity: 1; transform: scale(1); } 30%, 100% { opacity: 0; transform: scale(1.9); } }
 @keyframes lp-in { from { opacity: 0; transform: translateX(18px); } }
 @keyframes lp-flame { 0%, 100% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(0.94, 1.1) rotate(3deg); } }
+.lp .lp-scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(22px, 3.4vw, 52px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23efe7d3' d='M0 38Q200 8 480 30T960 30T1440 22V60H0Z'/%3E%3C/svg%3E") center/100% 100%; }
+/* Phones and tablets: a little bigger; only the empty sides are trimmed. */
+@media (max-width: 899px) {
+  .lp .lp-scene > img { width: 155%; max-width: none; margin-left: -27.5%; }
+}
+@media (min-width: 900px) {
+  .lp .lp-hero { height: auto; min-height: 0; }
+  .lp .lp-scene { flex: none; height: auto; margin-top: -3vw; pointer-events: none; }
+}
+/* Closing verse and button sit in the sky of the picture. */
+.lp .lp-last { background: linear-gradient(#162a22 0, #01303c 130px); padding-top: clamp(64px, 7vw, 104px); }
+.lp .lp-last .lp-beams, .lp .lp-stage .lp-beams { display: none; }
+.lp .lp-last .lp-wrap { position: relative; z-index: 1; }
+.lp .lp-last blockquote { margin-bottom: 26px; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
+.lp .lp-last cite { color: #f0dca7; }
+.lp section.lp-last .lp-gold { background: #f0dca7; color: #1b352c; }
+.lp section.lp-last .lp-gold:hover { background: #f6e8be; }
+.lp .lp-last .lp-shepherd { margin-top: 0; }
+.lp .lp-shepherd .lp-photo { -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
+@media (max-width: 700px) { .lp .lp-foot .lp-wrap { flex-direction: column; justify-content: center; } .lp .lp-foot .lp-brand { margin-right: 0; } .lp .lp-foot .lp-links { justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .lp * { animation: none !important; transition: none !important; } }
 `;
 
