@@ -5,9 +5,9 @@ import { SideScene } from "./art/Scenes";
 
 const TABS = [
   { to: "/home", label: "Home", icon: "home", match: ["home", "saved", "notifications", "profile", "about", "support", "admin", "admin-user", "privacy", "terms", "prayer-help"] },
+  { to: "/saint-stories", label: "Stories", icon: "book", match: ["stories", "saint-stories", "story", "story-new", "saint-story-new"] },
   { to: "/comfort", label: "Comfort", icon: "heart", match: ["comfort", "explore", "subtopics", "questions", "journeys"] },
   { to: "/prayers", label: "Prayer", icon: "pray", match: ["prayers", "prayer-mine"] },
-  { to: "/saint-stories", label: "Stories", icon: "book", match: ["stories", "saint-stories", "story", "story-new", "saint-story-new"] },
 ];
 
 export default function Shell({ page, dark, children }) {

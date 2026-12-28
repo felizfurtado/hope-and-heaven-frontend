@@ -208,7 +208,7 @@ export default function BibleVersePage({ feeling, questionId, user, onNavigate }
         )}
         <div className="ca-next">
           <Link to="/prayer-new" className="ca-dark"><Icon name="pray" size={20} />Request prayer</Link>
-          <Link to="/journeys" className="ca-line">Journeys (coming soon)</Link>
+          <Link to="/home" className="ca-line"><Icon name="home" size={20} />Home</Link>
         </div>
       </section>
     </div>
