@@ -315,7 +315,7 @@ function App() {
         break;
       case "reflection":
         if (feeling && situation && params.q) {
-          return <BibleVersePage key={params.q} feeling={feeling} questionId={Number(params.q)} {...go} />;
+          return <BibleVersePage key={params.q} feeling={feeling} topic={situation.title} questionId={Number(params.q)} {...go} />;
         }
         break;
       case "privacy":
