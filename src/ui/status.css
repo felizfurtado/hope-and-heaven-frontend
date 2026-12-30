@@ -1,0 +1,5 @@
+.status { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; max-width: 480px; min-height: calc(100dvh - 120px); margin: 0 auto; padding: 32px 24px; box-sizing: border-box; text-align: center; color: #1b2a24; }
+.status-icon { display: grid; place-items: center; width: 132px; height: 152px; margin-bottom: 10px; border: 2px solid #ddb768; border-radius: 66px 66px 24px 24px; background: linear-gradient(165deg, #2c614f, #1b352c 85%); color: #f0dca7; font: 800 42px/1 "Red Hat Display", system-ui, sans-serif; }
+.status h1 { margin: 0; font: 800 28px/1.2 "Red Hat Display", system-ui, sans-serif; letter-spacing: -0.02em; color: #1b352c; }
+.status p { max-width: 300px; margin: 0 0 10px; font-size: 16px; line-height: 1.5; color: #55645c; }
+.status .btn { max-width: 280px; }

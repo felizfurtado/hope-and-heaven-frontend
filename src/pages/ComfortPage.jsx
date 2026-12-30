@@ -1,3 +1,4 @@
+import Link from "../ui/Link";
 import JourneyBanner from "../components/common/JourneyBanner";
 import { Band } from "../ui/ui";
 import FeelingGrid from "../ui/FeelingGrid";
@@ -25,16 +26,16 @@ export default function ComfortPage({ onNavigate }) {
         </section>
 
         <section className="cf-banners">
-          <JourneyBanner />
+          <JourneyBanner to="/journeys" />
           {/* Not built yet: needs an AI service and membership on the backend. */}
-          <div className="cf-banner cf-talk">
+          <Link to="/ai" className="cf-banner cf-talk">
             <img className="cf-photo cf-ai" src={ai} alt="" />
             <span className="cf-banner-text">
               <strong>Talk freely with AI</strong>
               <span>For members</span>
               <span className="cf-soon">Coming soon</span>
             </span>
-          </div>
+          </Link>
         </section>
       </div>
     </>

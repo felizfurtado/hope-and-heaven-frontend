@@ -34,6 +34,7 @@ import ShareStoryPage from "./pages/ShareStoryPage";
 import StoriesPage from "./pages/StoriesPage";
 import StoryPage from "./pages/StoryPage";
 import LegalPage from "./pages/LegalPage";
+import StatusPage from "./ui/StatusPage";
 
 const GOOGLE_CLIENT_ID =
   "795808189311-jv2367fj8ilv74cmo937ihu0tcgcunem.apps.googleusercontent.com";
@@ -42,7 +43,17 @@ const GOOGLE_CLIENT_ID =
 const PUBLIC_PAGES = [
   "explore", "subtopics", "questions", "reflection",
   "prayer-help", "privacy", "terms", "about", "support",
-  "saint", "journeys", "journey", "journey-day", "comfort",
+  "saint", "journeys", "journey", "journey-day", "comfort", "ai",
+];
+
+// Every address the app has. Anything else shows "Page not found".
+const PAGES = [
+  ...PUBLIC_PAGES,
+  "home", "login", "blocked", "saved", "profile", "notifications", "prayer-sent",
+  "prayers", "prayer-new", "prayer-mine", "community",
+  "stories", "saint-stories", "story", "saint-story", "story-new", "saint-story-new",
+  "admin", "admin-user",
+  "how", "prayer", "saints", // sections of the public landing page
 ];
 
 // The browser would otherwise put back the old scroll position on "back".
@@ -125,8 +136,10 @@ function App() {
     }
   }, []);
 
+  const notFound = !PAGES.includes(currentPage);
+
   const showLogin =
-    !user && (currentPage === "login" || !PUBLIC_PAGES.includes(currentPage));
+    !user && !notFound && (currentPage === "login" || !PUBLIC_PAGES.includes(currentPage));
 
   // Before sign-in: the public home page first, unless someone asked to sign in.
   const showWelcome = showLogin && currentPage !== "login" && !started;
@@ -302,6 +315,10 @@ function App() {
       : null;
     const go = { onNavigate: handleNavigate, user };
 
+    if (notFound) {
+      return <StatusPage user={user} code="404" title="Page not found" text="This page doesn’t exist or has moved." />;
+    }
+
     switch (currentPage) {
       case "explore":
         return <ExplorePage {...go} />;
@@ -339,7 +356,9 @@ function App() {
       case "journeys":
       case "journey":
       case "journey-day":
-        return <JourneysPage />;
+        return <JourneysPage {...go} />;
+      case "ai":
+        return <StatusPage user={user} icon="heart" title="Talk freely with AI is coming soon" text="This will be for members. We are still building it." />;
       case "comfort":
         return <ComfortPage {...go} />;
       case "about":
