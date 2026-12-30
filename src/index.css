@@ -108,7 +108,7 @@
   .verse-tools .round:not(:disabled):active { background: var(--gold-soft); }
 
   .verse-tools { display: flex; align-items: center; gap: 8px; }
-  .save-verse { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 16px; border: 0; border-radius: 20px; background: var(--gold-pale); color: var(--green); font-size: 0.8125rem; font-weight: 600; }
+  .save-verse { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 16px; border-radius: 20px; font-size: 0.8125rem; font-weight: 600; background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
   .save-verse.on { background: var(--green); color: #fff; }
   .save-verse:disabled { opacity: 0.55; }
 

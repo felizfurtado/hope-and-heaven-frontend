@@ -17,7 +17,7 @@
 .cf-banner-text { position: absolute; z-index: 1; left: 18px; bottom: 20px; width: 50%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 15px; line-height: 1.4; }
 .cf-banner-text strong { font-size: 27px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
 .cf-talk .cf-banner-text { width: 160px; }
-.cf-pill { display: flex; align-items: center; height: 40px; margin-top: 8px; padding: 0 20px; border-radius: 20px; background: var(--gold-soft); color: var(--green); font-weight: 600; }
+.cf-pill { display: flex; align-items: center; height: 40px; margin-top: 8px; padding: 0 20px; border-radius: 20px; font-weight: 600; background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 .cf-soon { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--gold-soft); }
 
 /* Inner pages */

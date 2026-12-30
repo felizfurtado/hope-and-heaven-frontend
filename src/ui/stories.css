@@ -20,7 +20,7 @@
 .st-today-text { position: absolute; left: 20px; bottom: 20px; width: 50%; display: flex; flex-direction: column; align-items: flex-start; font-size: 15px; line-height: 1.4; }
 .st-today-label { font-weight: 600; color: #f0dca7; }
 .st-today-text strong { margin: 4px 0 6px; font: 800 30px/1.08 "Red Hat Display", sans-serif; letter-spacing: -0.02em; }
-.st-pill { display: flex; align-items: center; height: 42px; margin-top: 14px; padding: 0 22px; border-radius: 21px; background: #f0dca7; color: #1b352c; font-weight: 600; }
+.st-pill { display: flex; align-items: center; height: 42px; margin-top: 14px; padding: 0 22px; border-radius: 21px; font-weight: 600; background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 
 
 .st .st-main { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 54px; margin-top: 30px; border-radius: 27px; background: #1b352c; color: #fff; font-size: 16px; font-weight: 600; }

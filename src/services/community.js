@@ -32,7 +32,7 @@ export const SAINTS = [
 ].map((name) => `st-${name}`);
 
 export const saintImage = (slug) =>
-  `${import.meta.env.BASE_URL}saints/${slug}.webp`;
+  `${import.meta.env.BASE_URL}saints/${slug}.svg`;
 
 export const getCommunityMe = () => request("community/me/");
 

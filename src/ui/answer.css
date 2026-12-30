@@ -36,7 +36,7 @@
 .ca-actions { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
 .ca .ca-save, .ca .ca-share { display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 23px; font-size: 15px; font-weight: 600; }
 .ca .ca-save { min-width: 112px; padding: 0 20px; background: #1b352c; color: #fff; }
-.ca .ca-save[aria-pressed="true"] { background: #f0dca7; color: #1b352c; }
+.ca .ca-save[aria-pressed="true"] { background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 .ca .ca-share { padding: 0 18px; background: #e1ebe2; color: #1b352c; }
 
 .ca-thought { padding: 40px 8px; }
@@ -57,7 +57,7 @@
 .ca .ca-next h2 { margin-bottom: 8px; }
 .ca .ca-next a { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border-radius: 27px; font-size: 16px; font-weight: 600; }
 .ca .ca-ask { background: #1b352c; color: #fff; }
-.ca .ca-home { background: #f0dca7; color: #1b352c; }
+.ca .ca-home { background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 
 .ca-loading { margin-top: 14px; }
 .ca-loading span { display: block; height: 16px; margin: 14px 0; border-radius: 8px; background: #e6dfcc; animation: ca-pulse 1s ease-in-out infinite alternate; }

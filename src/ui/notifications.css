@@ -20,15 +20,15 @@
 .nt-brand-name { font: 800 19px/1.2 "Red Hat Display", system-ui, sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
 .nt-brand-by { margin-top: 2px; font-size: 10px; font-weight: 600; letter-spacing: 0.24em; }
 .nt .nt-round { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #f8f4e9; color: #1b352c; }
-.nt .nt-round-on { background: #f0dca7; }
+.nt .nt-round-on { background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 .nt-hero { position: absolute; right: 20px; bottom: 44px; left: 20px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; }
 .nt-hero h1 { max-width: 330px; font: 800 29px/1.12 "Red Hat Display", system-ui, sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
-.nt .nt-gold { height: 48px; margin-top: 12px; padding: 0 26px; border-radius: 24px; background: #f0dca7; color: #1b352c; font-size: 16px; font-weight: 600; }
+.nt .nt-gold { height: 48px; margin-top: 12px; padding: 0 26px; border-radius: 24px; font-size: 16px; font-weight: 600; background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 
 .nt-sheet { position: relative; margin-top: -26px; padding: 22px 12px calc(110px + env(safe-area-inset-bottom)); border-radius: 30px 30px 0 0; background: #efe7d3; }
 .nt-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 8px; }
 .nt-title h2 { font: 800 24px/1.2 "Red Hat Display", system-ui, sans-serif; letter-spacing: -0.02em; color: #1b352c; }
-.nt .nt-all { display: flex; align-items: center; gap: 7px; flex: none; height: 44px; padding: 0 16px; border-radius: 22px; background: #f0dca7; color: #1b352c; font-size: 14px; font-weight: 600; }
+.nt .nt-all { display: flex; align-items: center; gap: 7px; flex: none; height: 44px; padding: 0 16px; border-radius: 22px; font-size: 14px; font-weight: 600; background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 .nt-sheet h3 { margin: 18px 8px 8px; font-size: 15px; font-weight: 600; color: #745812; }
 
 .nt .nt-row { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 36px 12px 12px; border-radius: 24px; transition: background 0.3s, transform 0.12s; }
@@ -68,7 +68,7 @@
 .nt-wait { padding: 36px 0; text-align: center; color: #66603f; }
 .nt-open .nt-text { display: block; -webkit-line-clamp: unset; white-space: pre-line; overflow-wrap: anywhere; }
 .nt-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 6px 6px 0; }
-.nt .nt-actions a, .nt .nt-actions button { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 20px; background: #f0dca7; color: #1b352c; font-size: 14px; font-weight: 600; text-decoration: none; }
+.nt .nt-actions a, .nt .nt-actions button { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 20px; font-size: 14px; font-weight: 600; text-decoration: none; background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 .nt .nt-actions button { background: #f6e2de; color: #8a2c1c; }
 .nt .nt-all:disabled { opacity: 0.5; cursor: default; transform: none; box-shadow: none; }
 

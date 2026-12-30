@@ -125,7 +125,7 @@ svg { display: block; }
 
 /* ---------- buttons ---------- */
 .btn { min-height: 54px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 24px; border: 0; border-radius: 27px; background: var(--green); color: #fff; font-size: 1.0625rem; font-weight: 600; line-height: 1.2; text-align: center; }
-.btn.gold { background: var(--gold-soft); color: var(--ink); }
+.btn.gold { background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 .btn.soft { background: var(--sage); color: var(--ink); }
 .btn.white { background: #fff; color: var(--ink); }
 .btn.deep { background: var(--green-2); }
@@ -168,7 +168,7 @@ a.card.line { display: flex; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips.scroll { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--gutter) * -1); padding: 2px var(--gutter); scrollbar-width: none; }
 .chips.scroll::-webkit-scrollbar { display: none; }
-.chip { flex: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 0; border-radius: 22px; background: var(--sage); font-size: var(--t-small); font-weight: 600; }
+.chip { flex: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 0; border-radius: 22px; background: #fff; color: #1b352c; font-size: var(--t-small); font-weight: 600; }
 .chip[aria-pressed="true"], .chip[aria-current] { background: var(--green); color: #fff; }
 
 /* ---------- forms ---------- */

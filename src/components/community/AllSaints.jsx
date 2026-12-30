@@ -33,8 +33,6 @@ export default function AllSaints({ saints, onOpenSaint, renderPicture }) {
   return (
     <section className="as">
       <style>{CSS}</style>
-      <h2>All saints</h2>
-
       <label className="as-search">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <circle cx="11" cy="11" r="7" />
@@ -86,8 +84,7 @@ const CSS = `
 .as { color: #1b2a24; font-family: "Red Hat Text", system-ui, sans-serif; }
 .as * { box-sizing: border-box; }
 .as button:where(:not(.chip)) { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.as h2 { margin: 28px 0 14px; font: 800 22px/1.3 "Red Hat Display", sans-serif; letter-spacing: -0.02em; color: #1b352c; }
-.as-search { display: flex; align-items: center; gap: 10px; height: 50px; margin-bottom: 12px; padding: 0 16px; border: 1px solid #a39c84; border-radius: 25px; background: #fffefa; color: #55645c; }
+.as-search { display: flex; align-items: center; gap: 10px; height: 50px; margin: 18px 0 12px; padding: 0 16px; border: 1px solid #a39c84; border-radius: 25px; background: #fffefa; color: #55645c; }
 .as-search:focus-within { outline: 2px solid #2c614f; outline-offset: 1px; }
 .as-search input { flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; outline: 0; background: none; color: #1b2a24; font: 400 16px "Red Hat Text", system-ui, sans-serif; }
 .as .as-chips { margin: 0 -16px 18px; padding-left: 16px; padding-right: 16px; }

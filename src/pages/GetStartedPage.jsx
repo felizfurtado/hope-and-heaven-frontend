@@ -125,7 +125,7 @@ const CSS = `
 .gs-panel { position: relative; flex: none; margin-top: -12px; background: #1b352c; padding: 14px 24px calc(24px + env(safe-area-inset-bottom)); text-align: center; }
 .gs h1 { font: 800 35px/1.1 "Red Hat Display", system-ui, sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
 .gs .gs-lead { margin: 12px auto 0; max-width: 330px; font-size: 17px; line-height: 1.5; color: #e0eadf; text-wrap: balance; }
-.gs .gs-main { display: block; width: 100%; height: 58px; margin: 24px 0 0; padding: 0 20px; border: 0; border-radius: 29px; background: #f0dca7; color: #1b352c; font: 600 18px "Red Hat Text", system-ui, sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gs .gs-main { display: block; width: 100%; height: 58px; margin: 24px 0 0; padding: 0 20px; border-radius: 29px; font: 600 18px "Red Hat Text", system-ui, sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 .gs .gs-main:active { transform: scale(0.985); }
 .gs .gs-main:disabled { opacity: 0.7; cursor: default; }
 .gs .gs-main:focus-visible, .gs a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }

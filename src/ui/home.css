@@ -24,14 +24,14 @@
 .hm-verse > p { margin: 12px 0 16px; font: 400 23px/1.4 Lora, serif; }
 .hm-verse-actions { display: flex; align-items: center; gap: 8px; }
 .hm .hm-save { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 22px; background: #1b352c; color: #fff; font-size: 15px; font-weight: 600; }
-.hm .hm-save[aria-pressed="true"] { background: #f0dca7; color: #1b352c; }
+.hm .hm-save[aria-pressed="true"] { background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 .hm .hm-share { background: #e0eadf; }
 .hm .hm-saved { min-height: 44px; margin-left: auto; padding: 0 4px; font-size: 14px; font-weight: 600; color: #1b352c; }
 
 .hm-title { display: flex; align-items: center; justify-content: space-between; margin: 28px 0 14px; }
 .hm-title h2 { font-size: 19px; line-height: 1.3; font-family: "Red Hat Display", sans-serif; font-weight: 800; color: #1b352c; }
 .hm-title p { margin-top: 2px; font-size: 15px; line-height: 1.35; color: #745812; }
-.hm .hm-all { flex: none; height: 44px; padding: 0 16px; border-radius: 22px; background: #f0dca7; color: #1b352c; font-size: 14px; font-weight: 600; }
+.hm .hm-all { flex: none; height: 44px; padding: 0 16px; border-radius: 22px; font-size: 14px; font-weight: 600; background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 
 .hm-faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; }
 .hm .hm-faces button { display: flex; flex-direction: column; align-items: center; gap: 8px; border-radius: 20px; font-size: 14px; font-weight: 600; white-space: nowrap; color: #1b352c; }
@@ -44,7 +44,7 @@
 .hm-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,24,20,0.72) 0%, rgba(8,24,20,0.45) 42%, rgba(8,24,20,0) 60%); }
 .hm-banner-text { position: absolute; z-index: 1; left: 18px; bottom: 18px; width: 52%; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; font-size: 15px; line-height: 1.4; }
 .hm-banner-text strong { font-size: 25px; line-height: 1.15; font-family: "Red Hat Display", sans-serif; font-weight: 800; letter-spacing: -0.02em; }
-.hm-pill { display: flex; align-items: center; height: 40px; margin-top: 8px; padding: 0 20px; border-radius: 20px; background: #f0dca7; color: #1b352c; font-weight: 600; }
+.hm-pill { display: flex; align-items: center; height: 40px; margin-top: 8px; padding: 0 20px; border-radius: 20px; font-weight: 600; background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 .hm .hm-card { position: relative; display: block; height: 205px; border-radius: 26px; overflow: hidden; background: #142a22; color: #fff; }
 .hm-card-art { position: absolute; inset: 0 0 auto; height: 150px; }
 .hm-card::after { content: ""; position: absolute; inset: auto 0 0; height: 122px; background: linear-gradient(rgba(20,42,34,0), #142a22 52%); }

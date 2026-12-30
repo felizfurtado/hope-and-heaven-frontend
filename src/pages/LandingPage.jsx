@@ -379,7 +379,7 @@ const CSS = `
 .lp h1, .lp h2, .lp h3 { font-family: "Red Hat Display", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
 .lp h2 { font-size: clamp(34px, 5vw, 60px); line-height: 1.04; color: #1b352c; }
 .lp .lp-sub { max-width: 560px; margin-top: 14px; font-size: clamp(17px, 1.6vw, 20px); text-wrap: balance; }
-.lp .lp-gold { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 34px; border-radius: 30px; background: #f0dca7; color: #1b352c; font-size: 18px; font-weight: 600; box-shadow: 0 10px 26px rgba(8,24,20,0.22); transition: background 0.15s, transform 0.15s; }
+.lp .lp-gold { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 34px; border-radius: 30px; font-size: 18px; font-weight: 600; box-shadow: 0 10px 26px rgba(8,24,20,0.22); transition: background 0.15s, transform 0.15s; background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 .lp .lp-gold:hover { background: #fae9bd; transform: translateY(-2px); }
 
 .lp-hero { position: relative; overflow: hidden; background: linear-gradient(#16332a 0%, #2c614f 46%, #8db088 100%); color: #fff; text-align: center; }
@@ -578,7 +578,7 @@ const CSS = `
 .lp .lp-last .lp-wrap { position: relative; z-index: 1; }
 .lp .lp-last blockquote { margin-bottom: 26px; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
 .lp .lp-last cite { color: #f0dca7; }
-.lp section.lp-last .lp-gold { background: #f0dca7; color: #1b352c; }
+.lp section.lp-last .lp-gold { background: #1b352c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 .lp section.lp-last .lp-gold:hover { background: #f6e8be; }
 .lp .lp-last .lp-shepherd { margin-top: 0; }
 .lp .lp-shepherd .lp-photo { -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
