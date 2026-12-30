@@ -1,23 +1,24 @@
 /* One saint story: the supplied design. */
-.ss { position: relative; width: 100%; max-width: 480px; margin: 0 auto; padding-bottom: calc(24px + env(safe-area-inset-bottom)); box-sizing: border-box; background: #efe7d3; color: #1b2a24; font-family: "Red Hat Text", system-ui, sans-serif; }
+.ss { position: relative; width: 100%; max-width: 480px; margin: 0 auto; padding-bottom: calc(24px + env(safe-area-inset-bottom)); box-sizing: border-box; background: #fffdf7; color: #1b2a24; font-family: "Red Hat Text", system-ui, sans-serif; }
 .ss * { box-sizing: border-box; }
 .ss h1, .ss p { margin: 0; }
 
-.ss-header { display: flex; align-items: center; justify-content: space-between; height: 66px; padding: 0 12px; }
+.ss-scene { position: relative; display: flex; flex-direction: column; min-height: 440px; padding: 0 0 58px; overflow: hidden; background: linear-gradient(var(--top) 34%, var(--deep) 82%); color: #fff; }
+.ss-photo { position: absolute; top: 40px; left: 50%; width: 330px; height: 330px; margin-left: -165px; object-fit: cover; object-position: 50% 20%; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+.ss-header { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; height: 66px; padding: 0 12px; }
 .ss .ss-round { display: grid; place-items: center; flex: none; width: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #fffefa; color: #1b352c; box-shadow: 0 1px 4px rgba(27,42,36,0.1); cursor: pointer; }
-.ss-brand { display: flex; align-items: center; gap: 10px; text-align: center; color: #1b352c; }
-.ss-logo { display: block; width: 28px; height: 28px; }
-.ss-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ss-brand { display: flex; align-items: center; gap: 10px; text-align: center; color: var(--brand); }
+.ss-logo { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #f8f4e9; }
+.ss-logo img { width: 27px; height: 27px; object-fit: contain; }
 .ss-brand-name { font: 800 17px/1.2 "Red Hat Display", system-ui, sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
 .ss-brand-by { margin-top: 2px; font-size: 9px; font-weight: 600; letter-spacing: 0.24em; }
-.ss-banner { margin: 0 10px; padding: 16px 18px; border-radius: 22px; background: linear-gradient(135deg, #2c6350, #1d4537 42%, #1f4838 55%, #6b7a5a); box-shadow: 0 12px 24px rgba(27,42,36,0.18); color: #fff; font: 800 25px/1.2 "Red Hat Display", system-ui, sans-serif; letter-spacing: -0.03em; }
+.ss-title { position: relative; margin-top: auto; padding: 296px 22px 0; text-align: center; }
+.ss-title-only { margin: auto 0; padding-top: 0; }
+.ss-title p { font-size: 15px; font-weight: 600; color: #f7e6b8; }
+.ss .ss-title h1 { margin-top: 5px; font: 800 clamp(26px, 7.8vw, 34px)/1.12 "Red Hat Display", system-ui, sans-serif; letter-spacing: -0.035em; color: #fff; text-wrap: balance; overflow-wrap: anywhere; }
 
-.ss-card { margin: 16px 10px 0; border-radius: 24px; overflow: hidden; background: #fffdf7; box-shadow: 0 14px 34px rgba(27,42,36,0.14); }
-.ss-photo { display: block; width: 100%; height: min(86vw, 410px); object-fit: cover; object-position: 50% 25%; background: #dfe6d3; }
-.ss-body { padding: 22px 20px 20px; }
-.ss-saint { font-size: 15px; font-weight: 600; color: #7c5a10; }
-.ss .ss-body h1 { margin-top: 6px; font: 800 clamp(26px, 7.8vw, 34px)/1.12 "Red Hat Display", system-ui, sans-serif; letter-spacing: -0.035em; color: #1b352c; text-wrap: balance; overflow-wrap: anywhere; }
-.ss .ss-meta { margin-top: 12px; padding-bottom: 18px; border-bottom: 1px solid #e6dfcc; font-size: 14px; color: #5d665b; }
+.ss-sheet { position: relative; min-height: 50vh; margin-top: -30px; padding: 24px 20px 26px; border-radius: 30px 30px 0 0; background: #fffdf7; box-shadow: 0 -8px 26px rgba(27,42,36,0.09); }
+.ss-meta { padding-bottom: 16px; border-bottom: 1px solid #e6dfcc; font-size: 14px; text-align: center; color: #5d665b; }
 .ss .ss-text p { margin-top: 18px; font: 400 18px/1.65 Lora, serif; color: #1b2a24; overflow-wrap: anywhere; }
 .ss .ss-text p:first-child { font-size: 20px; line-height: 1.5; color: #1f5a47; }
 .ss-end { display: grid; gap: 8px; margin-top: 30px; }
