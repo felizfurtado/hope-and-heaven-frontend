@@ -6,7 +6,7 @@ const TOP = {
   "st-monica": 60,
   ...Object.fromEntries(
     [
-      "augustine-of-hippo", "catherine-laboure", "charles-borromeo", "devasahayam-pillai",
+      "augustine-of-hippo", "catherine-laboure", "catherine-of-alexandria", "charles-borromeo", "devasahayam-pillai",
       "dymphna", "elizabeth-of-hungary", "homobonus", "john-paul-ii", "jude",
       "michael-the-archangel", "philip-neri", "raphael-the-archangel", "thomas-more",
       "zelie-martin",

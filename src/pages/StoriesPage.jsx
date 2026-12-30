@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "../ui/Link";
-import { drawnSaint } from "../ui/lib";
 import BrandBar from "../ui/BrandBar";
 import { Icon } from "../ui/Icon";
 import { Btn, Failed, Loading } from "../ui/ui";
@@ -12,7 +11,6 @@ import PrayerGrid from "../components/prayer/PrayerGrid";
 import { openAt } from "../components/prayer/feed";
 import { useStored } from "../ui/account";
 import "../ui/prayer-circle.css";
-import { SAINTS } from "../ui/data";
 import usePagedPrayers from "../components/prayer/usePagedPrayers";
 import { getCommunityMe, listSaintStories, listStories } from "../services/community";
 import "../ui/stories.css";
@@ -57,24 +55,18 @@ function People({ category }) {
   );
 }
 
-// Left out of the grid for now; their stories are still saved.
-const HIDDEN = ["st-josephine-bakhita", "st-therese-of-lisieux"];
-
 // The categories each saint is listed under (keys from CATEGORIES). A saint who
 // is not here shows under "All" only.
 const TAGS = {
-  dymphna: ["health", "anxiety"],
-  rita: ["family", "grief", "relationships"],
-  francis: ["relationships", "faith"],
-  joan: ["anxiety", "faith"],
-  clare: ["faith"],
-  kolbe: ["faith"],
+  "st-maximilian-kolbe": ["faith"],
+  "st-maria-goretti": ["family", "faith"],
+  "st-catherine-of-alexandria": ["faith"],
+  "st-teresa-of-calcutta": ["faith"],
+  "st-francis-xavier": ["faith"],
   "st-padre-pio": ["health", "faith"],
-  "st-monica": ["family", "relationships"],
 };
 
-// Every saint for the grid: the drawn ones first, then the other saints who
-// have a story posted in the app.
+// The grid shows the saints who have a story posted in the app.
 function useSaints(enabled) {
   const [posted, setPosted] = useState(NONE);
 
@@ -90,17 +82,17 @@ function useSaints(enabled) {
         cursor = page.cursor;
       } while (cursor && !cancelled);
       if (!cancelled) setPosted(all);
-    })().catch(() => {}); // the drawn saints still show
+    })().catch(() => {});
     return () => {
       cancelled = true;
     };
   }, [enabled]);
 
-  const saints = SAINTS.map((x) => ({ id: x.id, name: x.short, theme: x.helps, tags: TAGS[x.id], drawn: x, to: `/saint?id=${x.id}` }));
-  const seen = new Set(SAINTS.map((x) => x.id));
+  const saints = [];
+  const seen = new Set();
   for (const story of posted) {
-    const key = drawnSaint(story.saint_slug)?.id || story.saint_slug || story.saint_name;
-    if (seen.has(key) || HIDDEN.includes(story.saint_slug)) continue;
+    const key = story.saint_slug || story.saint_name;
+    if (seen.has(key)) continue;
     seen.add(key);
     saints.push({
       id: key,
